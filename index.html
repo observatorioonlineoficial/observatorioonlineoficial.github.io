@@ -4006,11 +4006,14 @@
       })();
 
       // Contador de visitas ATIVO (autorizado pelo dono em 22/12/2026):
-      // o totalizador de audiência NÃO é texto parado — toda vez que o
-      // bloco entra na tela, o número arranca do start (0) e conta de
-      // forma animada e visível até o total real acumulado de 972.779
-      // (trajetória Notícias Maracás + Observatório Online). Ao sair da
-      // tela, o contador se rearma: na próxima aparição, conta de novo.
+      // o totalizador de audiência NÃO é texto parado — na PRIMEIRA vez
+      // que o bloco entra na tela, o número arranca do start (0) e conta
+      // de forma animada e visível até o total real acumulado de 972.779
+      // (trajetória Notícias Maracás + Observatório Online) — e PARA no
+      // total. Conta UMA vez só: o observer é desconectado e o número
+      // nunca mais volta a 0 nem reconta ao sair/reentrar na tela
+      // (correção de 22/12/2026: o rearme a cada aparição fazia o
+      // contador "disparar" repetidas vezes ao rolar a página).
       // Com "reduzir movimento" ligado no aparelho, mostra o total
       // direto, sem animação. Sem JavaScript, o HTML já traz 972.779.
       (function(){
@@ -4046,8 +4049,13 @@
           num.textContent = fmt(START);
           var io = new IntersectionObserver(function(lista){
             lista.forEach(function(item){
-              if (item.isIntersecting){ if (!rodando) contar(); }
-              else { parar(); num.textContent = fmt(START); }
+              if (item.isIntersecting){
+                // Conta UMA vez só: dispara a contagem e desconecta o
+                // observer — o número assenta no total e NÃO volta a 0
+                // nem reconta quando o bloco sai e reentra na tela.
+                io.disconnect();
+                contar();
+              }
             });
           }, { threshold: 0.35 });
           io.observe(bloco);
@@ -4138,15 +4146,39 @@
         // desistia na primeira rejeição), sem retentativa. Stream ao
         // vivo de Shoutcast recusa/corta conexões de vez em quando;
         // uma falha só não é sinal morto. Correção: conectar() com
-        // retentativas automáticas limitadas (até 4, espaçadas de
-        // 2,5s) e reconexão quando a conexão cai no meio. SEMPRE sob
+        // retentativas automáticas limitadas (até 4, com espera
+        // crescente — 2,5s, 5s, 10s, 20s) e reconexão quando a
+        // conexão cai no meio. SEMPRE sob
         // as travas da casa: com userPaused ou videoBlocked, nenhuma
         // retentativa roda e nada toca sozinho — pause é pause.
+        // SEGUNDA CORREÇÃO (22/12/2026, teste do dono no aparelho:
+        // "o play fica parando... disparando"): o 'playing' zerava o
+        // contador de tentativas na hora — se a conexão tocava poucos
+        // segundos e caía, o crédito renovava e o ciclo de reconexão
+        // virava INFINITO. A fonte foi testada por fora (45s contínuos
+        // sem queda): o defeito era desta lógica. Agora o crédito só
+        // volta depois de 20s TOCANDO sem cair (timer de saúde,
+        // armarSaude); queda rápida seguida esgota as 4 tentativas e
+        // o player assenta em "Sinal indisponível no momento".
         var querendoTocar = false; // a rádio deveria estar tocando/conectando
         var tentativas = 0;
         var retryTimer = null;
+        var saudeTimer = null;
         function pararRetry(){
           if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }
+        }
+        function cancelarSaude(){
+          if (saudeTimer){ clearTimeout(saudeTimer); saudeTimer = null; }
+        }
+        function armarSaude(){
+          cancelarSaude();
+          saudeTimer = setTimeout(function(){
+            saudeTimer = null;
+            // 20s tocando sem cair = conexão saudável: só agora o
+            // crédito de tentativas é restaurado. Se caiu ou pausou
+            // antes, o timer já foi cancelado e o crédito NÃO volta.
+            if (!audio.paused && querendoTocar && !userPaused && !videoBlocked) tentativas = 0;
+          }, 20000);
         }
         function agendarRetry(){
           if (userPaused || videoBlocked || !querendoTocar) return;
@@ -4154,7 +4186,12 @@
           if (tentativas >= 4){ querendoTocar = false; setState(false, 'Sinal indisponível no momento'); return; }
           tentativas++;
           setState(false, 'Conectando…');
-          retryTimer = setTimeout(function(){ retryTimer = null; conectar(); }, 2500);
+          // Espera crescente por tentativa (2,5s, 5s, 10s, 20s):
+          // insistir rápido demais num stream que está recusando
+          // só multiplica os cortes audíveis para o visitante.
+          var esperas = [2500, 5000, 10000, 20000];
+          var espera = esperas[Math.min(tentativas - 1, esperas.length - 1)];
+          retryTimer = setTimeout(function(){ retryTimer = null; conectar(); }, espera);
         }
         function conectar(){
           pararRetry();
@@ -4177,6 +4214,7 @@
           userPaused = true;
           querendoTocar = false;
           pararRetry();
+          cancelarSaude();
           disarmGesture();
           if (!audio.paused) audio.pause();
           setState(false, 'Pausado — um vídeo está tocando');
@@ -4251,14 +4289,18 @@
             userPaused = true;
             querendoTocar = false;
             pararRetry();
+            cancelarSaude();
             disarmGesture();
             audio.pause();
           }
         });
         audio.addEventListener('playing', function(){
           if (videoBlocked){ audio.pause(); return; }
-          tentativas = 0;
           pararRetry();
+          // NÃO zera o contador aqui: o crédito de tentativas só
+          // volta após 20s tocando sem cair (timer de saúde) —
+          // queda rápida seguida tem que esgotar o limite de 4.
+          armarSaude();
           setState(true, 'Tocando ao vivo'); disarmGesture();
         });
         audio.addEventListener('pause', function(){
@@ -4266,6 +4308,7 @@
           else if (userPaused) setState(false, 'Pausado — toque no play para voltar ao vivo');
         });
         audio.addEventListener('error', function(){
+          cancelarSaude(); // caiu: o crédito de tentativas NÃO volta
           // Erro de carga do stream: se a rádio deveria estar
           // tocando, é queda/recusa de conexão — retenta (até 4x)
           // em vez de declarar o sinal morto na primeira falha.
@@ -4274,6 +4317,7 @@
           setState(false, 'Toque no play para ouvir');
         });
         audio.addEventListener('ended', function(){
+          cancelarSaude(); // caiu: o crédito de tentativas NÃO volta
           // Stream ao vivo não "termina": se o servidor encerrou a
           // conexão, reconecta na ponta ao vivo (sob as travas).
           if (querendoTocar && !userPaused && !videoBlocked) agendarRetry();
