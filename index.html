@@ -1370,6 +1370,41 @@
       .grid-politica{display:grid;gap:18px;grid-template-columns:1fr}
       @media(min-width:640px){.grid-politica{grid-template-columns:1fr 1fr}}
 
+      /* VITRINE DAS EDITORIAS NOVAS (diretrizes do dono, 22/12/2026):
+         Canaã, Utilidade, Polícia, Mineração e Regional funcionam
+         como a grade de uma playlist do YouTube — fileiras de
+         cartões com capa e título; o clique abre a matéria dentro
+         do portal (painel de leitura, retenção). Grade mais densa
+         que a de Últimas/Política: 2 colunas a partir de 480px e
+         3 colunas nas telas largas, reorganizando as colunas
+         conforme a largura (celular, PC e TV), no mesmo
+         comportamento responsivo das demais grades do portal.
+         CAPAS RESPONSIVAS: o conteúdo chega em formatos
+         diferentes (retrato 4:5, vertical 9:16, paisagem 16:9,
+         quadrado) — dentro das vitrines a capa NÃO usa o recorte
+         fixo 16:9 do cartão padrão: a imagem entra na proporção
+         natural do seu formato, sem esticar, sem esmagar e sem
+         corte forçado, e a altura do cartão acompanha o formato
+         de cada capa. */
+      .grid-mineracao{display:grid;gap:18px;grid-template-columns:1fr}
+      @media(min-width:480px){.grid-mineracao{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.grid-mineracao{grid-template-columns:repeat(3,1fr)}}
+      .grid-regional{display:grid;gap:18px;grid-template-columns:1fr}
+      @media(min-width:480px){.grid-regional{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.grid-regional{grid-template-columns:repeat(3,1fr)}}
+      .grid-utilidade{display:grid;gap:18px;grid-template-columns:1fr}
+      @media(min-width:480px){.grid-utilidade{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.grid-utilidade{grid-template-columns:repeat(3,1fr)}}
+      .grid-canaa{display:grid;gap:18px;grid-template-columns:1fr}
+      @media(min-width:480px){.grid-canaa{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.grid-canaa{grid-template-columns:repeat(3,1fr)}}
+      .grid-policia{display:grid;gap:18px;grid-template-columns:1fr}
+      @media(min-width:480px){.grid-policia{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.grid-policia{grid-template-columns:repeat(3,1fr)}}
+      .grid-mineracao .card .ph,.grid-regional .card .ph,.grid-utilidade .card .ph,.grid-canaa .card .ph,.grid-policia .card .ph{aspect-ratio:auto}
+      .grid-mineracao .card .ph img,.grid-regional .card .ph img,.grid-utilidade .card .ph img,.grid-canaa .card .ph img,.grid-policia .card .ph img{width:100%;height:auto}
+      .sec-vazia{margin:0;font-family:"Source Serif 4",serif;font-size:.98rem;line-height:1.55;color:var(--muted)}
+
       /* ---------- vídeos ---------- */
       .videos{
         background:var(--navy);border-radius:14px;padding:22px 18px;margin-top:30px;color:#fff;
@@ -1935,16 +1970,16 @@
         <a href="#" class="on">Início</a>
         <a href="#youtube">YouTube</a>
         <a href="#tv">TV ao vivo</a>
-        <a href="#ultimas">Canaã</a>
+        <a href="#canaa">Canaã</a>
         <a href="#politica">Política</a>
         <a href="#emprego" data-open-emprego data-track="emprego-abrir-painel">Emprego</a>
         <a href="#servicos" data-open-servicos data-track="servicos-abrir-painel">Serviços Públicos</a>
         <a href="#documentos" data-open-docs data-track="documentos-abrir-painel">Documentos</a>
-        <a href="#ultimas">Utilidade</a>
-        <a href="#ultimas">Polícia</a>
-        <a href="#ultimas">Mineração</a>
+        <a href="#utilidade">Utilidade</a>
+        <a href="#policia">Polícia</a>
+        <a href="#mineracao">Mineração</a>
         <a href="#tempo" data-open-tempo class="nav-tempo" data-track="tempo-abrir-painel">Tempo</a>
-        <a href="#ultimas">Regional</a>
+        <a href="#regional">Regional</a>
         <form id="busca" role="search">
           <input type="search" id="buscaTxt" placeholder="Buscar notícia" aria-label="Buscar notícia nesta página" />
           <button type="submit">Buscar</button>
@@ -2476,6 +2511,89 @@
             </div>
           </section>
 
+          <!-- MINERAÇÃO -->
+          <section id="mineracao" aria-label="Mineração">
+            <div class="sec-head"><h2>Mineração</h2><span class="when">Vale · Carajás · Canaã</span></div>
+            <div class="grid-mineracao">
+              <a class="card" href="#mineracao" data-t="vale mineracao emprego vagas canaa carajas" data-track="noticia-2-vagas-da-vale-em-canaa-encerram-hoje-20">
+                <span class="ph"><img src="assets/emprego-vale.jpg" alt="Vista aérea do complexo de mineração de Carajás, da Vale, no Pará" /></span>
+                <span class="bd">
+                  <h3>2 vagas da Vale em Canaã encerram hoje (20)</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- POLÍCIA -->
+          <section id="policia" aria-label="Polícia">
+            <div class="sec-head"><h2>Polícia</h2><span class="when">Canaã dos Carajás e região</span></div>
+            <p class="sec-vazia">Ainda não há matéria de Polícia publicada no portal. As próximas edições entram aqui, nesta editoria.</p>
+          </section>
+
+          <!-- REGIONAL -->
+          <section id="regional" aria-label="Regional">
+            <div class="sec-head"><h2>Regional</h2><span class="when">Sudeste do Pará</span></div>
+            <div class="grid-regional">
+              <a class="card" href="#regional" data-t="parauapebas upa greve justica regional saude" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica">
+                <span class="ph"><img src="assets/upa.jpg" alt="Fachada de uma Unidade de Pronto Atendimento, a UPA 24h" /></span>
+                <span class="bd">
+                  <h3>Parauapebas: UPA não para na greve, diz a Justiça</h3>
+                  <span class="meta"><b>Parauapebas</b> · Edição de 20/12</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- UTILIDADE -->
+          <section id="utilidade" aria-label="Utilidade pública">
+            <div class="sec-head"><h2>Utilidade</h2><span class="when">Dia a dia em Canaã dos Carajás</span></div>
+            <div class="grid-utilidade">
+              <a class="card" href="#utilidade" data-t="chuva tempo utilidade prefeitura canaa fechada domingo" data-track="noticia-chuva-das-10h-as-13h-e-prefeitura-fechada-neste-domingo-em">
+                <span class="ph"><img src="assets/chuva.jpg" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" /></span>
+                <span class="bd">
+                  <h3>Chuva das 10h às 13h e Prefeitura fechada neste domingo em Canaã</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- CANAÃ -->
+          <section id="canaa" aria-label="Canaã dos Carajás">
+            <div class="sec-head"><h2>Canaã</h2><span class="when">Canaã dos Carajás · PA</span></div>
+            <div class="grid-canaa">
+              <a class="card" href="#canaa" data-t="indio vale canaa perfil associacao moradores" data-track="noticia-indio-a-voz-do-vale-canaa">
+                <span class="ph"><img src="assets/hero-canaa.jpg" alt="Vista aérea do centro de Canaã dos Carajás, no Pará" /></span>
+                <span class="bd">
+                  <h3>Índio: a voz do Vale Canaã</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+              <a class="card" href="#canaa" data-t="vila natalina desfiles natal canaa cidade festa" data-track="noticia-vila-natalina-e-desfiles-de-natal-movimentam-canaa-dos">
+                <span class="ph"><img src="assets/vila-natal.jpg" alt="Vila natalina iluminada à noite, com árvore de Natal verde e arcos de luzes" /></span>
+                <span class="bd">
+                  <h3>Vila Natalina e desfiles de Natal movimentam Canaã dos Carajás</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+              <a class="card" href="#canaa" data-t="funcel cultura canaa recursos cidade" data-track="noticia-funcel-recursos-para-a-cultura-de-canaa-em-pauta">
+                <span class="ph"><img src="assets/cultura.jpg" alt="Grupo de artistas em apresentação cultural no palco, com música e percussão" /></span>
+                <span class="bd">
+                  <h3>FUNCEL: recursos para a cultura de Canaã em pauta</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+              <a class="card" href="#canaa" data-t="chuva tempo utilidade prefeitura canaa fechada domingo" data-track="noticia-chuva-das-10h-as-13h-e-prefeitura-fechada-neste-domingo-em">
+                <span class="ph"><img src="assets/chuva.jpg" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" /></span>
+                <span class="bd">
+                  <h3>Chuva das 10h às 13h e Prefeitura fechada neste domingo em Canaã</h3>
+                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
           <!-- PUBLICIDADE — TESTE 3: cartão experimental (lanchonete) -->
           <article class="loja-teste" data-nome="Lanchonete Sabor da Praça — Loja Exemplo" data-endereco="Rua do Comércio, 315 — Centro, Canaã dos Carajás (PA)" data-mapa-q="Rua do Comércio, 315, Centro, Canaã dos Carajás, PA" data-mapa-img="assets/mapa-lanchonete.jpg" data-lat="-6.54607" data-lng="-49.84505" aria-label="Publicidade experimental: Lanchonete Sabor da Praça, loja exemplo. Toque para ver no mapa" data-track-view="loja-lanchonete-sabor-da-praca">
             <button type="button" class="ph" aria-label="Ver a Lanchonete Sabor da Praça no mapa" data-track="loja-lanchonete-sabor-da-praca-mapa">
@@ -2684,11 +2802,11 @@
           <div>
             <h4>Editorias</h4>
             <ul class="foot-links">
-              <li><a href="#ultimas">Canaã dos Carajás</a></li>
+              <li><a href="#canaa">Canaã dos Carajás</a></li>
               <li><a href="#politica">Política</a></li>
-              <li><a href="#ultimas">Emprego e Mineração</a></li>
-              <li><a href="#ultimas">Utilidade pública</a></li>
-              <li><a href="#ultimas">Regional — Sudeste do Pará</a></li>
+              <li><a href="#mineracao">Emprego e Mineração</a></li>
+              <li><a href="#utilidade">Utilidade pública</a></li>
+              <li><a href="#regional">Regional — Sudeste do Pará</a></li>
               <li><a href="#videos">Vídeos</a></li>
               <li><a href="#tv">TV ao vivo · Streaming</a></li>
               <li><a href="#servicos" data-open-servicos data-track="servicos-abrir-painel">Serviços Públicos · 2ª via e gov</a></li>
