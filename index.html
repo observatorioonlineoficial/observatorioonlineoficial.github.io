@@ -1893,7 +1893,7 @@
 
     <header class="masthead">
       <div class="wrap masthead-in">
-        <a class="brand" href="#" aria-label="Observatório Online — página inicial">
+        <a class="brand" id="brandHome" href="#" aria-label="Observatório Online — página inicial">
           <img src="assets/logo.png" alt="Logo oficial do Observatório Online" />
           <span>
             <span class="brand-name">Observatório <span>Online</span></span>
@@ -6212,6 +6212,55 @@
           eventos: function () { return eventos.slice(); },
           ligada: function () { return !!CONFIG.ENDPOINT; }
         };
+      })();
+    </script>
+    <script>
+      // Logomarca do cabeçalho = voltar para a tela inicial do portal:
+      // fecha qualquer popup/painel aberto (usando o botão Fechar de
+      // cada um, para valer a limpeza própria de cada painel — parar
+      // a TV, devolver a rolagem etc.) e rola para o topo da página.
+      (function () {
+        var brand = document.getElementById('brandHome');
+        if (!brand) return;
+        var pares = [
+          ['tvModal', 'tvClose'],
+          ['docModal', 'docClose'],
+          ['servModal', 'servClose'],
+          ['mapaModal', 'mapaClose'],
+          ['loja', 'lojaClose'],
+          ['empregoModal', 'empregoClose'],
+          ['tempoModal', 'tempoClose'],
+          ['reader', 'readerClose']
+        ];
+        var classes = ['reader-open', 'tempo-open-body', 'emprego-open', 'loja-open', 'mapa-open', 'serv-open', 'doc-open', 'tv-open'];
+        function fecharTudo() {
+          for (var pass = 0; pass < 2; pass++) {
+            var algum = false;
+            pares.forEach(function (p) {
+              var modal = document.getElementById(p[0]);
+              if (modal && !modal.hidden) {
+                algum = true;
+                var btn = document.getElementById(p[1]);
+                if (btn) btn.click();
+              }
+            });
+            if (!algum) break;
+          }
+          pares.forEach(function (p) {
+            var modal = document.getElementById(p[0]);
+            if (modal) modal.hidden = true;
+          });
+          classes.forEach(function (c) { document.body.classList.remove(c); });
+        }
+        brand.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          fecharTudo();
+          window.scrollTo(0, 0);
+          if (window.history && history.replaceState) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          }
+          if (brand.focus) brand.focus({ preventScroll: true });
+        });
       })();
     </script>
   </body>
