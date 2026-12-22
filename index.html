@@ -343,6 +343,20 @@
       }
       .vid-facade:hover .yt-play,.vid-facade:focus-visible .yt-play{background:var(--red-grad-hover)}
       .yt-facade:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+      /* Botão PRÓPRIO de pausar/continuar dos vídeos da vitrine e da
+         seção Vídeos (correção de 22/12/2026): o player incorporado
+         dos Shorts só mostra o botão de som — sem pause visível, o
+         vídeo não parava. O botão do portal comanda o player pela
+         API oficial (pauseVideo/playVideo). Paleta da casa. */
+      .vid-toggle{
+        align-self:flex-start;margin-top:8px;padding:7px 14px;
+        border:1px solid var(--line,rgba(255,255,255,.3));border-radius:999px;
+        background:#081028;color:#fff;font-weight:700;font-size:.78rem;
+        letter-spacing:.02em;cursor:pointer;
+      }
+      .vid-toggle:hover{border-color:#E02028;color:#fff}
+      .vid-toggle:focus-visible{outline:3px solid #E02028;outline-offset:2px}
+      .vid-embed .vid-toggle{margin-top:2px}
       .vid-facade .yt-play svg{width:22px;height:22px;fill:#fff;margin-left:2px}
       .live-short figcaption{
         font-weight:700;font-size:.85rem;line-height:1.35;color:#fff;max-width:100%;
@@ -2034,7 +2048,7 @@
 
     <div class="datebar">
       <div class="wrap datebar-in">
-        <span style="display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill:var(--red);flex:none"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg><span><strong>domingo, 20 de dezembro de 2026</strong> · Canaã dos Carajás — PA</span></span>
+        <span style="display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill:var(--red);flex:none"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg><span><strong id="dataHoje">domingo, 20 de dezembro de 2026</strong> · Canaã dos Carajás — PA</span></span>
         <div class="edicoes" aria-label="Horários das edições do dia">
           <span class="lbl">Edições de hoje</span>
           <span class="hora" data-h="7">7h</span>
@@ -3947,6 +3961,20 @@
         if (t) t.innerHTML += t.innerHTML;
       })();
 
+      // Data do cabeçalho AUTOMÁTICA (correção de 22/12/2026 —
+      // auditorias das 13h e das 16h): o texto era FIXO ("domingo,
+      // 20 de dezembro de 2026") e ficou errado nos dias seguintes.
+      // Agora a data é a do dia da visita, por extenso em pt-BR,
+      // no fuso America/Belem — o mesmo formato da casa. O texto
+      // no HTML é só o reserva para quando o script não roda.
+      (function(){
+        var el = document.getElementById('dataHoje');
+        if (!el) return;
+        try{
+          el.textContent = new Intl.DateTimeFormat('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'America/Belem' }).format(new Date());
+        }catch(e){}
+      })();
+
       // Marca a próxima edição do dia (horário de Belém)
       (function(){
         try{
@@ -4099,11 +4127,56 @@
         // Exclusão mútua de áudio: enquanto um vídeo do YouTube estiver
         // tocando, a rádio NÃO toca (nem pelo autoplay do primeiro toque).
         var videoBlocked = false;
+        // CONEXÃO RESILIENTE (correção de 22/12/2026 — auditorias das
+        // 13h e das 16h: "Não foi possível conectar" já no primeiro
+        // clique e "Sinal indisponível" sem nenhuma nova tentativa).
+        // Diagnóstico: o endereço do stream está certo e a fonte está
+        // no ar (HTTP 200, audio/aacp, conferido na origem); o que
+        // quebrava era a LÓGICA DE ERRO do player — QUALQUER falha de
+        // carga/play era tratada como definitiva (o evento error
+        // marcava "Sinal indisponível" na hora e a promessa do play
+        // desistia na primeira rejeição), sem retentativa. Stream ao
+        // vivo de Shoutcast recusa/corta conexões de vez em quando;
+        // uma falha só não é sinal morto. Correção: conectar() com
+        // retentativas automáticas limitadas (até 4, espaçadas de
+        // 2,5s) e reconexão quando a conexão cai no meio. SEMPRE sob
+        // as travas da casa: com userPaused ou videoBlocked, nenhuma
+        // retentativa roda e nada toca sozinho — pause é pause.
+        var querendoTocar = false; // a rádio deveria estar tocando/conectando
+        var tentativas = 0;
+        var retryTimer = null;
+        function pararRetry(){
+          if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }
+        }
+        function agendarRetry(){
+          if (userPaused || videoBlocked || !querendoTocar) return;
+          if (retryTimer) return; // já há uma retentativa agendada
+          if (tentativas >= 4){ querendoTocar = false; setState(false, 'Sinal indisponível no momento'); return; }
+          tentativas++;
+          setState(false, 'Conectando…');
+          retryTimer = setTimeout(function(){ retryTimer = null; conectar(); }, 2500);
+        }
+        function conectar(){
+          pararRetry();
+          // Conectar = conectar NO AO VIVO: load() descarta o áudio
+          // atrasado acumulado no buffer e busca a ponta ao vivo.
+          try{ audio.load(); }catch(e){}
+          var p = audio.play();
+          if (p && p.catch) p.catch(function(err){
+            // NotAllowedError = o navegador barrou o som automático
+            // (falta o gesto do visitante) — NÃO é falha de conexão:
+            // insistir não resolve; espera o toque no play.
+            if (err && err.name === 'NotAllowedError'){ setState(false, 'Toque no play para ouvir'); return; }
+            agendarRetry();
+          });
+        }
         function pauseForVideo(){
           // Pausar por causa de vídeo/comercial trava igual ao pause
           // do botão: desarma o início por gesto e marca a trava, para
           // a rádio continuar inerte quando o vídeo acabar.
           userPaused = true;
+          querendoTocar = false;
+          pararRetry();
           disarmGesture();
           if (!audio.paused) audio.pause();
           setState(false, 'Pausado — um vídeo está tocando');
@@ -4138,9 +4211,13 @@
         }
         function tryPlay(fromGesture){
           if (!audio.paused || userPaused || videoBlocked) return;
+          querendoTocar = true;
           var p = audio.play();
-          if (p && p.catch) p.catch(function(){
-            if (!fromGesture) setState(false, 'Toque no play para ouvir');
+          if (p && p.catch) p.catch(function(err){
+            if (err && err.name === 'NotAllowedError'){ setState(false, 'Toque no play para ouvir'); return; }
+            // Falha de conexão de verdade: entra no ciclo de
+            // retentativas em vez de desistir na primeira.
+            agendarRetry();
           });
         }
         function onFirstGesture(ev){
@@ -4161,28 +4238,46 @@
             if (window.__pauseYouTubeVideos) window.__pauseYouTubeVideos();
             videoBlocked = false;
             userPaused = false;
+            querendoTocar = true;
+            tentativas = 0;
             setState(false, 'Conectando…');
-            // Voltar = voltar AO VIVO: reconecta no stream (load()
-            // descarta o áudio atrasado do buffer) em vez de retomar
-            // o ponto em que o pause aconteceu.
-            try{ audio.load(); }catch(e){}
-            var p = audio.play();
-            if (p && p.catch) p.catch(function(){ setState(false, 'Não foi possível conectar — tente de novo'); });
+            // Voltar = voltar AO VIVO: conectar() reconecta no
+            // stream (load() descarta o áudio atrasado do buffer)
+            // em vez de retomar o ponto em que o pause aconteceu —
+            // e, se a conexão falhar, retenta sozinha (até 4x)
+            // antes de declarar o sinal indisponível.
+            conectar();
           } else {
             userPaused = true;
+            querendoTocar = false;
+            pararRetry();
             disarmGesture();
             audio.pause();
           }
         });
         audio.addEventListener('playing', function(){
           if (videoBlocked){ audio.pause(); return; }
+          tentativas = 0;
+          pararRetry();
           setState(true, 'Tocando ao vivo'); disarmGesture();
         });
         audio.addEventListener('pause', function(){
           if (videoBlocked) setState(false, 'Pausado — um vídeo está tocando');
           else if (userPaused) setState(false, 'Pausado — toque no play para voltar ao vivo');
         });
-        audio.addEventListener('error', function(){ setState(false, 'Sinal indisponível no momento'); });
+        audio.addEventListener('error', function(){
+          // Erro de carga do stream: se a rádio deveria estar
+          // tocando, é queda/recusa de conexão — retenta (até 4x)
+          // em vez de declarar o sinal morto na primeira falha.
+          // Pausada ou bloqueada por vídeo: fica inerte (trava).
+          if (querendoTocar && !userPaused && !videoBlocked){ agendarRetry(); return; }
+          setState(false, 'Toque no play para ouvir');
+        });
+        audio.addEventListener('ended', function(){
+          // Stream ao vivo não "termina": se o servidor encerrou a
+          // conexão, reconecta na ponta ao vivo (sob as travas).
+          if (querendoTocar && !userPaused && !videoBlocked) agendarRetry();
+        });
         tryPlay(false);
       })();
     </script>
@@ -4223,7 +4318,57 @@
         function pauseLocalVideos(){
           localVideos.forEach(function(v){ try{ v.pause(); }catch(e){} });
         }
+        // PAUSE DA VITRINE (correção de 22/12/2026 — auditorias das
+        // 13h e das 16h: "cliquei pause e não pausou", "não há botão
+        // de pause visível no player incorporado, só o de som"): os
+        // vídeos da vitrine e da seção Vídeos são Shorts no player
+        // incorporado do YouTube, cuja interface visível traz só o
+        // botão de som — sem um pause alcançável, o vídeo segue
+        // tocando e o tempo avança. O portal ganha um botão PRÓPRIO
+        // de pausar/continuar para cada player, ligado na API
+        // oficial (pauseVideo/playVideo), com o rótulo sincronizado
+        // pelo onStateChange. Regra do dono: pause é pause — pausou,
+        // fica pausado; nada retoma o vídeo sem o toque dele.
+        // (Os vídeos LOCAIS da vitrine usam o player nativo com
+        // controles do navegador, que já traz o botão de pause —
+        // nenhum código do portal volta a dar play neles.)
+        var togglePairs = [];
+        function syncToggle(p, estado){
+          for (var i = 0; i < togglePairs.length; i++){
+            if (togglePairs[i].p !== p) continue;
+            var b = togglePairs[i].btn;
+            if (estado === 1 || estado === 3){ b.textContent = '❚❚ Pausar vídeo'; b.setAttribute('aria-pressed', 'false'); }
+            else if (estado === 2){ b.textContent = '▶ Continuar vídeo'; b.setAttribute('aria-pressed', 'true'); }
+            else if (estado === 0){ b.textContent = '↻ Assistir de novo'; b.setAttribute('aria-pressed', 'true'); }
+          }
+        }
+        function makeToggleBtn(){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vid-toggle';
+          b.textContent = '❚❚ Pausar vídeo';
+          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', 'Pausar ou continuar o vídeo');
+          b.addEventListener('click', function(){
+            for (var i = 0; i < togglePairs.length; i++){
+              if (togglePairs[i].btn !== b) continue;
+              var p = togglePairs[i].p;
+              try{
+                var st = p.getPlayerState ? p.getPlayerState() : -99;
+                if (st === 1 || st === 3){ p.pauseVideo(); syncToggle(p, 2); }
+                else {
+                  // Continuar um vídeo cala a rádio na hora (mesma
+                  // exclusão mútua das fachadas).
+                  if (window.__videoPlaybackStarting) window.__videoPlaybackStarting();
+                  p.playVideo(); syncToggle(p, 1);
+                }
+              }catch(e){}
+            }
+          });
+          return b;
+        }
         function onStateChange(ev){
+          syncToggle(ev.target, ev.data);
           if (ev.data === 1){ // PLAYING
             players.forEach(function(p){
               if (p !== ev.target){ try{ p.pauseVideo(); }catch(e){} }
@@ -4236,7 +4381,7 @@
             }, 0);
           }
         }
-        function makePlayer(el){
+        function makePlayer(el, toggleBtn){
           try{
             var p = new YT.Player(el, { events: {
               // VOLUME INICIAL = 10% (regra do usuário, 22/12/2026):
@@ -4244,12 +4389,12 @@
               onReady: function(ev){ try{ ev.target.setVolume(10); }catch(e){} },
               onStateChange: onStateChange
             } });
-            if (p) players.push(p);
+            if (p){ players.push(p); if (toggleBtn) togglePairs.push({ p: p, btn: toggleBtn }); }
           }catch(e){}
         }
-        function registerPlayer(el){
-          if (apiReady) makePlayer(el);
-          else pending.push(el);
+        function registerPlayer(el, toggleBtn){
+          if (apiReady) makePlayer(el, toggleBtn);
+          else pending.push({ el: el, btn: toggleBtn || null });
         }
         window.__pauseYouTubeVideos = function(){
           players.forEach(function(p){ try{ p.pauseVideo(); }catch(e){} });
@@ -4258,7 +4403,7 @@
         };
         window.onYouTubeIframeAPIReady = function(){
           apiReady = true;
-          while (pending.length) makePlayer(pending.shift());
+          while (pending.length){ var item = pending.shift(); makePlayer(item.el, item.btn); }
         };
         var tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
@@ -4269,7 +4414,14 @@
         // Vídeo já incorporado na seção Vídeos (iframe no HTML, com
         // enablejsapi=1): registra para ouvir/comandar o estado dele.
         var existing = document.getElementById('videoIndioPlayer');
-        if (existing) registerPlayer(existing);
+        if (existing){
+          // O player do Índio ganha o mesmo botão próprio de
+          // pausar/continuar da vitrine (correção de 22/12/2026).
+          var indioFig = existing.closest ? existing.closest('figure') : null;
+          var indioBtn = null;
+          if (indioFig){ indioBtn = makeToggleBtn(); indioFig.appendChild(indioBtn); }
+          registerPlayer(existing, indioBtn);
+        }
 
         // Fachadas da vitrine: ao tocar, pausa a rádio imediatamente e
         // troca pelo player com enablejsapi=1, registrado na API.
@@ -4287,7 +4439,16 @@
             f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
             f.allowFullscreen = true;
             btn.replaceWith(f);
-            registerPlayer(f);
+            // Botão PRÓPRIO de pausar/continuar do portal, sob a
+            // capa (o pause do player incorporado dos Shorts não
+            // aparece — correção de 22/12/2026, ver nota acima).
+            var fig = f.closest ? f.closest('figure') : null;
+            var toggleBtn = makeToggleBtn();
+            if (fig){
+              var cap = fig.querySelector('figcaption');
+              if (cap) fig.insertBefore(toggleBtn, cap); else fig.appendChild(toggleBtn);
+            }
+            registerPlayer(f, toggleBtn);
           });
         });
 
@@ -5927,6 +6088,20 @@
       //    não há transmissão: erro explícito da API (onError) ou
       //    ausência total de vídeo depois da espera inteira, ou o
       //    iframe que nem carrega (sem rede para o YouTube).
+      // SEGUNDA CORREÇÃO (22/12/2026 — auditorias das 13h e das
+      // 16h): MESMO com a correção acima, os 42/43 canais caíam
+      // TODOS na tela "Esse canal não está ao vivo agora." O que
+      // restou de destrutivo: (a) a confirmação em duas checagens
+      // (confirmarLiveTv) ainda DESTRUÍA o player quando
+      // getVideoData() voltava sem video_id e o estado não era
+      // 1/2/3 em ~12s — mas player "na fila" (autoplay barrado,
+      // rede lenta, tela de consentimento do YouTube) é player
+      // VÁLIDO esperando o toque do visitante, não canal fora do
+      // ar; (b) QUALQUER onError da API chamava a tela offline na
+      // hora, inclusive erro transitório de início de live. Agora:
+      // sem prova de erro, o embed é REVELADO e fica — quem manda
+      // é o player oficial; o onError ganha UMA recarga automática
+      // e só o erro REPETIDO chama a tela offline da casa.
       // EXCLUSÃO MÚTUA: abrir a TV pausa a rádio e os vídeos da página
       // (window.__videoPlaybackStarting / __pauseYouTubeVideos, do
       // módulo de vídeos); fechar o popup limpa o iframe (a
@@ -5970,6 +6145,7 @@
         var AVISO_RECENTES = MSG_OFFLINE;
         // estado do player ligado à API do YouTube
         var tvPlayer = null;
+        var tvErrosSeguidos = 0; // erros da API nesta abertura (1 recarga antes da tela offline)
         var tvModo = 'live'; // 'live' | 'offline'
         var tvSeq = 0;       // invalida vigias/tentativas antigas
         var tvFrameCarregou = false; // o iframe disparou "load"
@@ -6070,10 +6246,11 @@
           // "na fila" (autoplay barrado) é um player VÁLIDO que o
           // visitante liga com um toque. Regra nova: havendo vídeo
           // (tocando, carregando, pausado ou na fila), o player é
-          // REVELADO e fica. Só a AUSÊNCIA TOTAL de vídeo depois da
-          // espera inteira (duas checagens, ~12s) confirma o canal
-          // fora do ar e chama a tela offline da casa — é o caso da
-          // live inexistente que não dispara onError.
+          // REVELADO e fica. E a AUSÊNCIA TOTAL de vídeo depois da
+          // espera inteira (duas checagens, ~12s) NÃO condena mais
+          // o canal: sem prova de erro, o embed é REVELADO do mesmo
+          // jeito e o visitante assume o player oficial (segunda
+          // correção de 22/12/2026 — ver o fim de checar() abaixo).
           function checar(etapa){
             if (!atual || seq !== tvSeq || tvModo !== 'live' || !tvPlayer) return;
             try{
@@ -6085,7 +6262,16 @@
               }
             }catch(e){}
             if (etapa < 2) setTimeout(function(){ checar(etapa + 1); }, 6000);
-            else mostrarOfflineTv();
+            // NA DÚVIDA, O EMBED FICA (segunda correção de
+            // 22/12/2026): sem video_id e sem estado de reprodução
+            // depois da espera inteira NÃO é prova de canal fora
+            // do ar — é o player "na fila", válido, esperando o
+            // toque do visitante. Revela e NÃO destrói. A tela
+            // offline da casa fica só para o erro explícito
+            // REPETIDO da API (onError, em ligarApiTv) e para o
+            // iframe que nem carrega (cronômetro de reserva em
+            // carregar()).
+            else esconderTelaTv();
           }
           setTimeout(function(){ checar(1); }, 6000);
         }
@@ -6137,7 +6323,25 @@
                       }catch(e){}
                     }
                   },
-                  onError: function(){ trocarParaRecentesTv(); }
+                  onError: function(){
+                    // Erro da API NÃO é mais sentença imediata
+                    // (segunda correção de 22/12/2026): erro
+                    // transitório no início da live derrubava canal
+                    // sabidamente no ar. A 1ª falha recarrega o
+                    // stream uma vez; só o erro REPETIDO (2ª falha
+                    // na mesma abertura) chama a tela offline da
+                    // casa — o caso da live inexistente (ex.:
+                    // CazéTV fora de evento), que erra sempre.
+                    if (tvErrosSeguidos < 1 && atual && tvModo === 'live'){
+                      tvErrosSeguidos++;
+                      var seqErro = tvSeq;
+                      setTimeout(function(){
+                        if (atual && seqErro === tvSeq && tvModo === 'live') carregar();
+                      }, 3000);
+                      return;
+                    }
+                    trocarParaRecentesTv();
+                  }
                 }});
               }catch(e){}
               return;
@@ -6223,6 +6427,7 @@
           atualizarShare();
           modal.hidden = false;
           document.body.classList.add('tv-open');
+          tvErrosSeguidos = 0;
           carregar();
           closeBtn.focus();
         }
@@ -6243,8 +6448,8 @@
         });
         // (o evento "load" do iframe é ligado em novoFrameTv/
         // aoCarregarFrameTv, porque o iframe é recriado a cada carga)
-        if (retry) retry.addEventListener('click', carregar);
-        if (reloadBtn) reloadBtn.addEventListener('click', carregar);
+        if (retry) retry.addEventListener('click', function(){ tvErrosSeguidos = 0; carregar(); });
+        if (reloadBtn) reloadBtn.addEventListener('click', function(){ tvErrosSeguidos = 0; carregar(); });
         // Som no primeiro toque DENTRO do player: clicar/tocar no
         // iframe do YouTube move o foco para dentro dele (a janela
         // do portal "desfoca" e o elemento ativo vira o iframe) —
