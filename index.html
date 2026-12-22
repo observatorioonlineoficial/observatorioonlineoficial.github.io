@@ -1405,6 +1405,67 @@
       .grid-mineracao .card .ph img,.grid-regional .card .ph img,.grid-utilidade .card .ph img,.grid-canaa .card .ph img,.grid-policia .card .ph img{width:100%;height:auto}
       .sec-vazia{margin:0;font-family:"Source Serif 4",serif;font-size:.98rem;line-height:1.55;color:var(--muted)}
 
+      /* DESTAQUE NAS VITRINES NOVAS (autorizado pelo dono, 22/12/2026):
+         nas cinco vitrines — Canaã, Utilidade, Polícia, Mineração e
+         Regional — um item pode ser marcado como DESTAQUE no
+         cadastro/upload com a classe .card--destaque (e, quando o
+         cadastro definir um tamanho próprio, com as variáveis
+         --destaque-ratio e/ou --destaque-maxw no próprio cartão).
+         O destaque ocupa a JANELA MAIOR da grade: a vitrine é que
+         se ajeita ao tamanho definido para ele, e a grade se
+         reorganiza ao redor (grid-auto-flow:dense) em celular, PC
+         e TV. O conteúdo NUNCA é deformado: a capa mantém o
+         formato e a resolução originais (proporção natural, sem
+         esticar, sem esmagar e sem corte forçado — mesma regra das
+         capas responsivas acima); quando --destaque-ratio é
+         informado, a janela usa exatamente essa proporção com
+         object-fit:contain. Os demais cartões seguem o tamanho
+         normal da vitrine. Só um destaque por vitrine por vez. */
+      .grid-mineracao,.grid-regional,.grid-utilidade,.grid-canaa,.grid-policia{grid-auto-flow:dense}
+      .grid-mineracao .card--destaque,.grid-regional .card--destaque,.grid-utilidade .card--destaque,.grid-canaa .card--destaque,.grid-policia .card--destaque{
+        position:relative;border:2px solid var(--red);
+        box-shadow:0 2px 4px rgba(8,16,40,.08),0 14px 34px rgba(8,16,40,.14);
+      }
+      /* selo do destaque: sobre o canto da capa, sem tapar o centro */
+      .destaque-badge{
+        position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;
+        display:inline-flex;align-items:center;gap:6px;
+        background:var(--red-grad);color:#fff;font-weight:900;
+        font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+        padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);
+      }
+      .destaque-badge svg{width:12px;height:12px;fill:#fff;flex:none}
+      .grid-mineracao .card--destaque .ph,.grid-regional .card--destaque .ph,.grid-utilidade .card--destaque .ph,.grid-canaa .card--destaque .ph,.grid-policia .card--destaque .ph{position:relative}
+      /* tamanho definido no cadastro: se --destaque-ratio vier no
+         cartão, a janela assume essa proporção exata e a imagem
+         entra inteira (contain), sem deformar; sem a variável,
+         vale a proporção natural da imagem (height:auto). */
+      .grid-mineracao .card--destaque .ph:has(> img),.grid-regional .card--destaque .ph:has(> img),.grid-utilidade .card--destaque .ph:has(> img),.grid-canaa .card--destaque .ph:has(> img),.grid-policia .card--destaque .ph:has(> img){background:var(--surface-2)}
+      .card--destaque[style*="--destaque-ratio"] .ph{aspect-ratio:var(--destaque-ratio)}
+      .card--destaque[style*="--destaque-ratio"] .ph img{width:100%;height:100%;object-fit:contain}
+      .card--destaque[style*="--destaque-maxw"]{max-width:var(--destaque-maxw);justify-self:center;width:100%}
+      /* janela maior: no celular (1 coluna) o destaque já ocupa a
+         fileira inteira, com título maior; a partir de 480px
+         (2 colunas) ocupa a fileira toda; nas telas largas
+         (3 colunas) ocupa 2 colunas e os demais cartões fluem ao
+         redor dele; sendo o ÚNICO item da vitrine, ocupa a
+         fileira inteira também nas telas largas. */
+      .grid-mineracao .card--destaque h3,.grid-regional .card--destaque h3,.grid-utilidade .card--destaque h3,.grid-canaa .card--destaque h3,.grid-policia .card--destaque h3{font-size:1.22rem;line-height:1.25}
+      .grid-mineracao .card--destaque .bd,.grid-regional .card--destaque .bd,.grid-utilidade .card--destaque .bd,.grid-canaa .card--destaque .bd,.grid-policia .card--destaque .bd{padding:16px 18px 18px}
+      @media(min-width:480px){
+        .grid-mineracao .card--destaque,.grid-regional .card--destaque,.grid-utilidade .card--destaque,.grid-canaa .card--destaque,.grid-policia .card--destaque{grid-column:1 / -1}
+      }
+      @media(min-width:1100px){
+        .grid-mineracao .card--destaque,.grid-regional .card--destaque,.grid-utilidade .card--destaque,.grid-canaa .card--destaque,.grid-policia .card--destaque{grid-column:span 2}
+        .grid-mineracao .card--destaque:only-child,.grid-regional .card--destaque:only-child,.grid-utilidade .card--destaque:only-child,.grid-canaa .card--destaque:only-child,.grid-policia .card--destaque:only-child{grid-column:1 / -1}
+        .grid-mineracao .card--destaque h3,.grid-regional .card--destaque h3,.grid-utilidade .card--destaque h3,.grid-canaa .card--destaque h3,.grid-policia .card--destaque h3{font-size:1.38rem}
+      }
+      /* TV / telas muito largas: a janela do destaque acompanha a escala */
+      @media(min-width:1600px){
+        .grid-mineracao .card--destaque h3,.grid-regional .card--destaque h3,.grid-utilidade .card--destaque h3,.grid-canaa .card--destaque h3,.grid-policia .card--destaque h3{font-size:1.5rem}
+        .destaque-badge{font-size:.72rem;padding:7px 12px}
+      }
+
       /* ---------- vídeos ---------- */
       .videos{
         background:var(--navy);border-radius:14px;padding:22px 18px;margin-top:30px;color:#fff;
@@ -2515,8 +2576,8 @@
           <section id="mineracao" aria-label="Mineração">
             <div class="sec-head"><h2>Mineração</h2><span class="when">Vale · Carajás · Canaã</span></div>
             <div class="grid-mineracao">
-              <a class="card" href="#mineracao" data-t="vale mineracao emprego vagas canaa carajas" data-track="noticia-2-vagas-da-vale-em-canaa-encerram-hoje-20">
-                <span class="ph"><img src="assets/emprego-vale.jpg" alt="Vista aérea do complexo de mineração de Carajás, da Vale, no Pará" /></span>
+              <a class="card card--destaque" href="#mineracao" data-t="vale mineracao emprego vagas canaa carajas" data-track="noticia-2-vagas-da-vale-em-canaa-encerram-hoje-20" aria-label="Destaque de Mineração: 2 vagas da Vale em Canaã encerram hoje (20)">
+                <span class="ph"><img src="assets/emprego-vale.jpg" alt="Vista aérea do complexo de mineração de Carajás, da Vale, no Pará" /><span class="destaque-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Destaque</span></span>
                 <span class="bd">
                   <h3>2 vagas da Vale em Canaã encerram hoje (20)</h3>
                   <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
@@ -2528,6 +2589,11 @@
           <!-- POLÍCIA -->
           <section id="policia" aria-label="Polícia">
             <div class="sec-head"><h2>Polícia</h2><span class="when">Canaã dos Carajás e região</span></div>
+            <!-- Vitrine de Polícia: mesma grade das demais vitrines
+                 novas (grid-policia), já com suporte a DESTAQUE —
+                 a primeira matéria marcada com .card--destaque no
+                 cadastro entra aqui na janela maior da grade. -->
+            <div class="grid-policia"></div>
             <p class="sec-vazia">Ainda não há matéria de Polícia publicada no portal. As próximas edições entram aqui, nesta editoria.</p>
           </section>
 
@@ -2535,8 +2601,8 @@
           <section id="regional" aria-label="Regional">
             <div class="sec-head"><h2>Regional</h2><span class="when">Sudeste do Pará</span></div>
             <div class="grid-regional">
-              <a class="card" href="#regional" data-t="parauapebas upa greve justica regional saude" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica">
-                <span class="ph"><img src="assets/upa.jpg" alt="Fachada de uma Unidade de Pronto Atendimento, a UPA 24h" /></span>
+              <a class="card card--destaque" href="#regional" data-t="parauapebas upa greve justica regional saude" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica" aria-label="Destaque Regional: Parauapebas: UPA não para na greve, diz a Justiça">
+                <span class="ph"><img src="assets/upa.jpg" alt="Fachada de uma Unidade de Pronto Atendimento, a UPA 24h" /><span class="destaque-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Destaque</span></span>
                 <span class="bd">
                   <h3>Parauapebas: UPA não para na greve, diz a Justiça</h3>
                   <span class="meta"><b>Parauapebas</b> · Edição de 20/12</span>
@@ -2549,8 +2615,8 @@
           <section id="utilidade" aria-label="Utilidade pública">
             <div class="sec-head"><h2>Utilidade</h2><span class="when">Dia a dia em Canaã dos Carajás</span></div>
             <div class="grid-utilidade">
-              <a class="card" href="#utilidade" data-t="chuva tempo utilidade prefeitura canaa fechada domingo" data-track="noticia-chuva-das-10h-as-13h-e-prefeitura-fechada-neste-domingo-em">
-                <span class="ph"><img src="assets/chuva.jpg" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" /></span>
+              <a class="card card--destaque" href="#utilidade" data-t="chuva tempo utilidade prefeitura canaa fechada domingo" data-track="noticia-chuva-das-10h-as-13h-e-prefeitura-fechada-neste-domingo-em" aria-label="Destaque de Utilidade: Chuva das 10h às 13h e Prefeitura fechada neste domingo em Canaã">
+                <span class="ph"><img src="assets/chuva.jpg" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" /><span class="destaque-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Destaque</span></span>
                 <span class="bd">
                   <h3>Chuva das 10h às 13h e Prefeitura fechada neste domingo em Canaã</h3>
                   <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
@@ -2563,8 +2629,8 @@
           <section id="canaa" aria-label="Canaã dos Carajás">
             <div class="sec-head"><h2>Canaã</h2><span class="when">Canaã dos Carajás · PA</span></div>
             <div class="grid-canaa">
-              <a class="card" href="#canaa" data-t="indio vale canaa perfil associacao moradores" data-track="noticia-indio-a-voz-do-vale-canaa">
-                <span class="ph"><img src="assets/hero-canaa.jpg" alt="Vista aérea do centro de Canaã dos Carajás, no Pará" /></span>
+              <a class="card card--destaque" href="#canaa" data-t="indio vale canaa perfil associacao moradores" data-track="noticia-indio-a-voz-do-vale-canaa" aria-label="Destaque de Canaã: Índio: a voz do Vale Canaã">
+                <span class="ph"><img src="assets/hero-canaa.jpg" alt="Vista aérea do centro de Canaã dos Carajás, no Pará" /><span class="destaque-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Destaque</span></span>
                 <span class="bd">
                   <h3>Índio: a voz do Vale Canaã</h3>
                   <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
