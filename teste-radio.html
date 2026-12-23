@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Teste — Rádio Garra News (stream puro)</title></head>
+<body style="font-family:sans-serif;background:#111;color:#eee;padding:20px">
+<h1>Rádio Garra News — stream puro, sem o código do portal</h1>
+<audio id="a" controls preload="none" src="https://stm2.matutos.com.br:10840/stream" style="width:90%"></audio>
+<pre id="log" style="white-space:pre-wrap;font-size:15px;margin-top:16px">aguardando…</pre>
+<script>
+var a=document.getElementById('a'),log=document.getElementById('log'),linhas=[];
+function anota(msg){ linhas.push(new Date().toLocaleTimeString('pt-BR')+' — '+msg); log.textContent=linhas.join('\n'); }
+['loadstart','loadedmetadata','canplay','playing','pause','error','stalled','suspend','waiting','ended','abort','emptied'].forEach(function(ev){ a.addEventListener(ev,function(){ var e=a.error?(' erro codigo '+a.error.code+' msg '+(a.error.message||'')):''; anota(ev+' readyState='+a.readyState+' networkState='+a.networkState+' currentTime='+a.currentTime.toFixed(1)+e); }); });
+setInterval(function(){ anota('estado: readyState='+a.readyState+' networkState='+a.networkState+' currentTime='+a.currentTime.toFixed(1)+' paused='+a.paused); },4000);
+anota('pagina pronta — clique no play do player acima');
+</script>
+</body></html>
