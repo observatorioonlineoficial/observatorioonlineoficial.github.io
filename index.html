@@ -321,18 +321,26 @@
       @media(min-width:768px){.dia{padding:28px}}
       .dia h2{margin:0;font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
       .dia h2 em{font-style:normal;color:#ff4d55}
-      /* fileira do seletor de dias + bloco compacto da Climatempo:
-         no desktop o bloco ocupa o espaço vazio à DIREITA dos botões
-         dos dias (lugar apontado e aprovado pelo dono em 23/12/2026);
-         no celular ele desce para logo abaixo dos botões, sem quebrar
-         a seção. O clique abre o painel interno da previsão completa
+      /* fileira do seletor de dias + contador + bloco compacto da
+         Climatempo: TUDO NUMA LINHA SÓ em qualquer tela (pedido do
+         dono em 23/12/2026) — os quatro botões dos dias, o contador
+         compacto e o bloco do tempo lado a lado, sem empilhar e sem
+         rolagem lateral; nas telas estreitas os três grupos encolhem
+         (regras compactas logo abaixo do contador). No desktop o
+         bloco do tempo ocupa o espaço vazio à DIREITA dos botões dos
+         dias (lugar apontado e aprovado pelo dono em 23/12/2026).
+         O clique abre o painel interno da previsão completa
          (data-open-tempo, mesmo comportamento do bloco da lateral). */
-      .dia-topo{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:16px}
-      .dia-dias{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+      .dia-topo{display:flex;gap:10px;flex-wrap:nowrap;align-items:stretch;margin-top:16px}
+      .dia-dias{display:flex;gap:8px;flex-wrap:nowrap;flex:none}
       .dia-btn{
         display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-        min-width:78px;min-height:62px;padding:8px 16px;border-radius:12px;cursor:pointer;font:inherit;
+        min-width:66px;min-height:62px;padding:8px 11px;border-radius:12px;cursor:pointer;font:inherit;
         background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff;
+      }
+      @media(max-width:480px){
+        .dia-btn{min-width:58px;padding:8px 7px}
+        .dia-btn .dn{font-size:1.3rem}
       }
       .dia-btn .dw{font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;line-height:1}
       .dia-btn .dn{font-size:1.5rem;font-weight:900;line-height:1}
@@ -340,7 +348,7 @@
       .dia-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
       .dia-btn[aria-pressed="true"]{background:var(--red-grad);border-color:var(--red)}
       .dia-tempo{
-        flex:1 1 320px;max-width:520px;margin-left:auto;
+        flex:1 1 auto;max-width:none;margin-left:0;min-width:0;
         display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit;
         background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff;
         border-radius:12px;padding:9px 14px;min-height:62px;min-width:0;
@@ -364,8 +372,74 @@
       .dia-tempo-fonte{white-space:nowrap}
       .dia-tempo-fonte b{color:#ff8a8f}
       .dia-tempo-seta{flex:none;font-size:1.35rem;font-weight:900;line-height:1;color:#ff4d55}
-      @media(max-width:720px){
-        .dia-tempo{flex:1 1 100%;max-width:none;margin-left:0}
+      /* contador de visitas NA FAIXA DOS DIAS (decisão do dono em
+         23/12/2026 às 14:23): o bloco #totalizador saiu da lateral e
+         subiu para esta faixa, ao lado dos botões dos dias e na mesma
+         área do bloco da Climatempo. Número, animação e contagem são
+         os mesmos (base 972.779 + CounterAPI, ver o script do
+         contador); aqui ele ganha só o encaixe compacto da faixa —
+         mesmo fundo/borda dos vizinhos da faixa, mantendo a borda
+         superior vermelha e a tipografia do contador original. */
+      .dia-topo .totalizador{
+        flex:0 1 178px;max-width:190px;min-width:148px;margin:0;
+        display:flex;align-items:center;justify-content:center;
+        padding:6px 12px;text-align:center;
+        background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);
+        border-top:5px solid var(--red);border-radius:12px;box-shadow:none;
+      }
+      .dia-topo .totalizador .tot-num{font-size:1.6rem;margin:0;white-space:nowrap}
+      /* FAIXA DOS DIAS EM UMA LINHA SÓ NO CELULAR (correção de
+         23/12/2026): abaixo de 900px nada mais ocupa a largura
+         inteira — botões, contador e tempo encolhem lado a lado.
+         Entre 641–899px os textos do tempo ganham reticências em vez
+         de quebrar a fileira; até 640px o bloco do tempo vira só
+         ícone + temperatura (o rótulo acessível do botão e o painel
+         completo da previsão seguem intactos no toque); até 400px
+         tudo encolhe mais um ponto para caber nas telas estreitas. */
+      @media(max-width:899px){
+        .dia-topo{gap:8px}
+        .dia-dias{gap:6px}
+        .dia-btn{min-width:56px;padding:8px 8px}
+        .dia-btn .dn{font-size:1.25rem}
+        .dia-topo .totalizador{flex:0 1 138px;min-width:0;max-width:none;padding:6px 8px}
+        .dia-topo .totalizador .tot-num{font-size:1.3rem}
+        .dia-tempo{flex:1 1 auto;min-width:0;gap:10px;padding:8px 12px}
+        .dia-tempo-icon{width:38px;height:38px}
+        .dia-tempo-icon svg{width:24px;height:24px}
+        .dia-tempo-main{flex-wrap:nowrap}
+        .dia-tempo-main strong{font-size:1.3rem}
+        .dia-tempo-local{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .dia-tempo-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      }
+      @media(max-width:640px){
+        .dia-topo{gap:6px}
+        .dia-dias{flex:1 1 auto;min-width:0;gap:4px}
+        .dia-btn{flex:1 1 0;min-width:0;min-height:52px;padding:6px 2px;border-radius:10px}
+        .dia-btn .dw{font-size:.56rem;letter-spacing:.05em}
+        .dia-btn .dn{font-size:1.08rem}
+        .dia-topo .totalizador{flex:0 0 auto;padding:4px 8px;border-radius:10px}
+        .dia-topo .totalizador .tot-num{font-size:1rem}
+        .dia-tempo{flex:0 1 auto;gap:6px;padding:6px 8px;min-height:52px;border-radius:10px}
+        .dia-tempo-icon{width:30px;height:30px}
+        .dia-tempo-icon svg{width:19px;height:19px}
+        .dia-tempo-local{display:none}
+        .dia-tempo-main span{display:none}
+        .dia-tempo-main strong{font-size:1.08rem}
+        .dia-tempo-mm{display:none}
+        .dia-tempo-seta{display:none}
+      }
+      @media(max-width:400px){
+        .dia-topo{gap:5px}
+        .dia-dias{gap:3px}
+        .dia-btn{min-height:48px;padding:5px 1px}
+        .dia-btn .dw{font-size:.5rem;letter-spacing:.03em}
+        .dia-btn .dn{font-size:.98rem}
+        .dia-topo .totalizador{padding:4px 6px}
+        .dia-topo .totalizador .tot-num{font-size:.88rem}
+        .dia-tempo{gap:5px;padding:5px 7px;min-height:48px}
+        .dia-tempo-icon{width:24px;height:24px}
+        .dia-tempo-icon svg{width:16px;height:16px}
+        .dia-tempo-main strong{font-size:.95rem}
       }
       .dia-status{margin:14px 0 0;font-size:.86rem;font-weight:700;color:#fff;min-height:1.2em}
       .dia-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:16px}
@@ -1471,7 +1545,7 @@
       @media(min-width:768px){.mapa-status{padding:6px 26px 16px}}
       body.mapa-open{overflow:hidden}
 
-      /* ---------- totalizador de audiência (lateral, junto aos anúncios) ---------- */
+      /* ---------- totalizador de audiência (faixa dos dias, desde 23/12/2026) ---------- */
       .totalizador{
         background:var(--navy);color:#fff;border-radius:12px;
         border-top:5px solid var(--red);
@@ -2321,7 +2395,17 @@
           <button type="button" class="dia-btn" data-dia="2026-12-21" aria-pressed="false"><span class="dw">Seg</span><span class="dn">21</span></button>
           <button type="button" class="dia-btn" data-dia="2026-12-20" aria-pressed="false"><span class="dw">Dom</span><span class="dn">20</span></button>
         </div>
-        <!-- TOTALIZADOR (audiência acumulada) — número consolidado pela redação; o totalizador fica na faixa dos botões dos dias, ao lado do bloco do Climatempo. Atualização: se a contagem voltar a 0 e NUNCA mais voltar a 972.779, o problema é no script de animação do rodapé da página (script logo após a seção) — que já deixa o valor final escrito no HTML para não ficar tela em branco. --> <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani"> <span class="tot-lbl">Audiência acumulada</span> <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div> <div class="tot-unit">visualizações</div> <p class="tot-sub">nos veículos de Giovani — Notícias Maracás + Observatório Online</p> </div> <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
+        <!-- TOTALIZADOR DE AUDIÊNCIA — trajetória acumulada dos veículos
+             de Giovani (número histórico do contador do Notícias Maracás,
+             somado ao Observatório Online). Na faixa dos dias, entre os
+             botões dos dias e o bloco da Climatempo, na mesma linha:
+             bloco compacto, só com o número (decisão do dono em
+             23/12/2026). Número, animação e contagem intactos
+             (base 972.779 + CounterAPI — ver o script do contador). -->
+        <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
+          <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
+        </div>
+        <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
              (espaço apontado e aprovado pelo dono em 23/12/2026):
              dados reais já conferidos — 28°C agora, mín 23° / máx 33°
              hoje, mesma fonte do bloco da lateral e do painel. O
@@ -3762,7 +3846,6 @@
             <p class="votou" id="votouMsg" role="status"></p>
           </div>
 
-          
           <!-- PUBLICIDADE — TESTE 4 (lateral): cartão experimental (loja de roupas) -->
           <article class="loja-teste loja-teste--side" data-nome="Moda Canaã Roupas — Loja Exemplo" data-endereco="Av. Weyne Cavalcante, 2075 — Centro, Canaã dos Carajás (PA)" data-mapa-q="Avenida Weyne Cavalcante, 2075, Centro, Canaã dos Carajás, PA" data-mapa-img="assets/mapa-bompreco.jpg" data-lat="-6.52564" data-lng="-49.85247" aria-label="Publicidade experimental: Moda Canaã Roupas, loja exemplo. Toque para ver no mapa">
             <button type="button" class="ph" aria-label="Ver a Moda Canaã Roupas no mapa">
@@ -7245,10 +7328,10 @@
           "UCvdwhh_fDyWccR42-rReZLw": "b7q4uY7C0O4",
           "UC7MUmXqD_kEChxYFME0bdtg": "pKa1cybPt2c",
           "UCLA_DiR1FfKNvjuUpBHmylQ": "-7rurBIgjgw",
-          "UCP391YRAjSOdM_bwievgaZA": "t2VDtJIxLao",
-          "UC376n347Ob5Lwzq2WGzF1AA": "pQs03jGRxEk",
+          "UCP391YRAjSOdM_bwievgaZA": "ko70ZIGz0Y8",
+          "UC376n347Ob5Lwzq2WGzF1AA": "VO8ezEwGMZk",
           "UCwQ6N3gJGWFG8bXgaxkedIw": "Nr9muBR6v9Y",
-          "UCGm27Ndv8a-0yUJFVpRwkDQ": "D2FS4Y2N404",
+          "UCSv9d0kQegylHWpP83jWSQg": "QoeWmgDl_Hw",
           "UCDqQY7P_5eVPR1JctquwpPQ": "6NocD2RQQOw",
           "UCjaWLFTNqLkq3ZY2BJ4NYRg": "N_mB1gg8uGY",
           "UC0qlZ5jxxueKNzUERcrllNw": "aVnJsjJx1co",
@@ -7257,7 +7340,9 @@
           "UCumLnAQDlMZ_CVbuGNwkgBg": "_4XT92o4LyI",
           "UCsW4QSB1USsu9ouuFUWe4Iw": "kCyGQEcQv6c",
           "UCXo2rqv4LNLnwX11kfYsoig": "TPqVKTjI-YQ",
-                // MAPA DA LIVE (4a correcao, 23/12/2026): a rota
+          "UCcmbSgSpK0dQhw3IBaBGo-g": "5KjYIt6yUL0",
+          "UCumKvcgpO2MCQ45pi-fXf_g": "6qaZN8xol50"
+        };      // MAPA DA LIVE (4a correcao, 23/12/2026): a rota
         // live_stream do YouTube quebrou (Erro 153 em todos os
         // aparelhos — teste do dono na TV, no PC e no celular);
         // o que toca e o embed pelo ID real do video ao vivo
@@ -7292,7 +7377,7 @@
           "UCd7VVhgnd2eCv9JEghvR_1w": true,
           "UCKdKqdPhuSzEmiYiM1bQ89w": true,
           "UCg7OGZm5onXJ-RDeGW6c7YQ": true,
-          "UCSv9d0kQegylHWpP83jWSQg": true, "UCcmbSgSpK0dQhw3IBaBGo-g": true, "UCumKvcgpO2MCQ45pi-fXf_g": true
+          "UCGm27Ndv8a-0yUJFVpRwkDQ": true
         };
         var tvVeioDeId = false;  // o iframe atual nasceu de um endereço direto (cache ou troca)
         var tvReResolucoes = 0;  // re-resoluções após erro 100 no endereço direto (máx. 1 por abertura)
