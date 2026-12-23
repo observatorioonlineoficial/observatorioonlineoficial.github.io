@@ -5199,23 +5199,27 @@
       // o totalizador mostra a base histórica autorizada de 972.779
       // (trajetória Notícias Maracás + Observatório Online) SOMADA às
       // visitas reais contadas a partir de agora. O incremento é de
-      // NO MÁXIMO 1 por sessão do visitante (sessionStorage): navegar
-      // dentro do portal na mesma sessão NÃO infla o número — nas
-      // demais aberturas da mesma sessão o valor é só LIDO, sem novo
-      // incremento (ou reaproveitado do cache da própria sessão).
-      // Serviço: CounterAPI, namespace "observatorio-online",
-      // contador "visitas", endpoint de incremento
-      // https://api.counterapi.dev/v1/observatorio-online/visitas/up
-      // NOTA TÉCNICA (conferida ao vivo em 23/12/2026): esse endpoint
-      // v1 responde 410 — a documentação oficial do CounterAPI diz
-      // que a v1 foi descontinuada (07/08/2026) e que a v2 é a única
-      // ativa, mas a v2 exige um workspace criado em conta, que ainda
-      // não existe para "observatorio-online" (responde 404). A
-      // cadeia tenta o v1 especificado e, em seguida, a v2 do MESMO
-      // serviço (mesmo namespace/contador) — assim, quando o
-      // workspace for criado, a contagem real passa a valer sozinha.
-      // Enquanto o CounterAPI não responder, vale o fallback
-      // autorizado: exibe só a base 972.779, sem nenhum erro visível.
+      // NO MÁXIMO 1 por sessão do visitante (sessionStorage, chave
+      // "obsContou"): navegar dentro do portal na mesma sessão NÃO
+      // infla o número — o total exibido fica guardado na sessão
+      // (chave "obsTotal") e é reusado nas navegações seguintes, sem
+      // novas chamadas; sem o total guardado, o valor atual é só
+      // LIDO (GET), sem novo incremento.
+      // Serviço: CounterAPI v2, workspace
+      // "observatorio-oficials-team-6624", contador
+      // "first-counter-6624". O contador é PÚBLICO: as chamadas são
+      // GET simples, SEM nenhuma chave ou token no código.
+      // Incremento:
+      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624/up
+      // Leitura:
+      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624
+      // NOTA (verificada em 23/12/2026): a resposta do /up traz o
+      // up_count de ANTES do incremento (respondeu 0 e a leitura
+      // seguinte mostrou 1) — por isso o total exibido na primeira
+      // visita da sessão é base + up_count retornado + 1.
+      // Se qualquer chamada falhar (sem rede, erro da API), vale o
+      // fallback autorizado: exibe só a base 972.779, sem nenhum
+      // erro visível — o contador nunca aparece quebrado ou vazio.
       // Visual e animação INALTERADOS: na PRIMEIRA vez que o bloco
       // entra na tela, o número arranca do start (0) e conta animado
       // até o total (base + visitas reais) — UMA vez só: o observer
@@ -5237,62 +5241,46 @@
         function fmt(n){ return n.toLocaleString('pt-BR'); }
 
         // --- sessão: no máximo 1 incremento por sessão ---
-        var FLAG = 'ooVisitaContada';
-        var CACHE = 'ooVisitasReais';
+        // "obsContou" marca que esta sessão já incrementou;
+        // "obsTotal" guarda o total já exibido nesta sessão, para
+        // reusar nas navegações seguintes SEM novas chamadas.
+        var FLAG = 'obsContou';
+        var TOTAL_KEY = 'obsTotal';
         function sessGet(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
         function sessSet(k, v){ try { window.sessionStorage.setItem(k, v); } catch(e){} }
         var jaContou = sessGet(FLAG) === '1';
-        var cacheVal = parseInt(sessGet(CACHE) || '', 10);
-        if (!(cacheVal >= 0)) cacheVal = null;
+        var totalSalvo = parseInt(sessGet(TOTAL_KEY) || '', 10);
+        if (!(totalSalvo >= BASE)) totalSalvo = null;
 
-        // --- leitura do número real em qualquer formato conhecido ---
-        function extrair(d){
+        // --- contador real no CounterAPI (público, sem token) ---
+        var UP_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624/up';
+        var GET_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624';
+        function extrairUp(d){
           if (!d) return null;
-          if (typeof d.count === 'number') return d.count;
-          if (typeof d.value === 'number') return d.value;
           var dd = d.data || d;
-          if (dd){
-            if (typeof dd.count === 'number') return dd.count;
-            if (typeof dd.value === 'number') return dd.value;
-            if (typeof dd.up_count === 'number'){
-              var dn = typeof dd.down_count === 'number' ? dd.down_count : 0;
-              return dd.up_count - dn;
-            }
-          }
+          if (dd && typeof dd.up_count === 'number') return dd.up_count;
+          if (typeof d.up_count === 'number') return d.up_count;
           return null;
         }
         function buscar(url){
           return fetch(url, { method: 'GET', cache: 'no-store' })
             .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
             .then(function(d){
-              var v = extrair(d);
-              if (v === null || !(v >= 0)) throw new Error('sem count');
+              var v = extrairUp(d);
+              if (v === null || !(v >= 0)) throw new Error('sem up_count');
               return v;
             });
         }
-        function tentar(urls){
-          var p = Promise.reject(new Error('inicio'));
-          urls.forEach(function(u){ p = p.catch(function(){ return buscar(u); }); });
-          return p;
-        }
-        var UP_URLS = [
-          'https://api.counterapi.dev/v1/observatorio-online/visitas/up',
-          'https://api.counterapi.dev/v2/observatorio-online/visitas/up'
-        ];
-        var GET_URLS = [
-          'https://api.counterapi.dev/v1/observatorio-online/visitas',
-          'https://api.counterapi.dev/v2/observatorio-online/visitas'
-        ];
 
-        // --- total final = base + visitas reais (ou só a base) ---
+        // --- total final = base + up_count real (ou só a base) ---
         var totalFinal = BASE;
         var resolvido = false;
         var esperando = [];
         function aoResolver(fn){ if (resolvido) fn(totalFinal); else esperando.push(fn); }
-        function resolver(extra){
-          if (typeof extra === 'number' && extra >= 0){
-            totalFinal = BASE + extra;
-            sessSet(CACHE, String(extra));
+        function resolverTotal(total){
+          if (typeof total === 'number' && total >= BASE){
+            totalFinal = total;
+            sessSet(TOTAL_KEY, String(total));
           }
           if (!resolvido){
             resolvido = true;
@@ -5303,21 +5291,38 @@
             num.textContent = fmt(totalFinal);
           }
         }
-        if (window.fetch && window.Promise){
+        if (totalSalvo !== null){
+          // mesma sessão: reusa o total já exibido, sem novas chamadas
+          resolverTotal(totalSalvo);
+        } else if (window.fetch && window.Promise){
           // Teto de espera: se o serviço demorar demais, a animação
-          // não fica presa — resolve com o cache da sessão ou a base
-          // e a resposta, quando chegar, corrige o número exibido.
-          var teto = setTimeout(function(){ resolver(cacheVal); }, 4000);
-          tentar(jaContou ? GET_URLS : UP_URLS).then(function(extra){
-            clearTimeout(teto);
-            if (!jaContou) sessSet(FLAG, '1');
-            resolver(extra);
-          }).catch(function(){
-            clearTimeout(teto);
-            resolver(cacheVal);
-          });
+          // não fica presa — resolve com a base e a resposta, quando
+          // chegar, corrige o número exibido.
+          var teto = setTimeout(function(){ resolverTotal(null); }, 4000);
+          if (jaContou){
+            // já contou nesta sessão: só LÊ o valor atual, sem /up
+            buscar(GET_URL).then(function(up){
+              clearTimeout(teto);
+              resolverTotal(BASE + up);
+            }).catch(function(){
+              clearTimeout(teto);
+              resolverTotal(null);
+            });
+          } else {
+            // primeira visita da sessão: incrementa UMA vez. A
+            // resposta do /up traz o valor de ANTES do incremento
+            // (verificado em 23/12/2026), por isso soma +1.
+            buscar(UP_URL).then(function(up){
+              clearTimeout(teto);
+              sessSet(FLAG, '1');
+              resolverTotal(BASE + up + 1);
+            }).catch(function(){
+              clearTimeout(teto);
+              resolverTotal(null);
+            });
+          }
         } else {
-          resolver(cacheVal);
+          resolverTotal(null);
         }
 
         function parar(){ if (raf) cancelAnimationFrame(raf); raf = null; rodando = false; }
