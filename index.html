@@ -321,9 +321,6 @@
       @media(min-width:768px){.dia{padding:28px}}
       .dia h2{margin:0;font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
       .dia h2 em{font-style:normal;color:#ff4d55}
-      .dia-data{
-        margin:8px 0 0;font-family:"Source Serif 4",serif;font-size:1.05rem;line-height:1.5;color:#fff;
-      }
       /* fileira do seletor de dias + bloco compacto da Climatempo:
          no desktop o bloco ocupa o espaço vazio à DIREITA dos botões
          dos dias (lugar apontado e aprovado pelo dono em 23/12/2026);
@@ -2297,9 +2294,9 @@
     <main class="wrap">
       <!-- NOTÍCIAS DO DIA — PRÉVIA aprovada pelo dono em 23/12/2026.
            Seção dinâmica por data no TOPO da página inicial, logo
-           abaixo do cabeçalho e antes das editorias: cabeçalho com a
-           data de hoje por extenso (fuso America/Belem, data do
-           aparelho do visitante), seletor de dias em botões grandes e
+           abaixo do cabeçalho e antes das editorias: seletor de dias
+           em botões grandes (a linha de data por extenso foi removida
+           pelo dono em 23/12/2026 — os botões já dizem o dia) e
            grade SÓ com as notícias do dia escolhido (dia cheio = 30
            notícias: 6 edições × 5 posts), agrupadas por edição com
            separadores ("10H — Segunda Edição", "7H — Primeira
@@ -2317,7 +2314,6 @@
            10h) e de 22/12 (7h, 10h, 13h e 19h). -->
       <section class="dia" id="noticias-do-dia" aria-label="Notícias do dia — escolha o dia e veja as notícias de cada edição">
         <h2>Notícias <em>do dia</em></h2>
-        <p class="dia-data" id="diaData">Hoje — quarta-feira, 23 de dezembro de 2026</p>
         <div class="dia-topo">
         <div class="dia-dias" id="diaDias" role="group" aria-label="Escolha o dia das notícias">
           <button type="button" class="dia-btn" data-dia="2026-12-23" aria-pressed="true"><span class="dw">Hoje</span><span class="dn">23</span></button>
@@ -2481,20 +2477,19 @@
         <p class="dia-vazio" id="diaVazio" hidden>As notícias deste dia entram a cada edição, a partir das 7h.</p>
       </section>
       <script>
-        // NOTÍCIAS DO DIA: cabeçalho com a data de hoje por extenso e
-        // seletor de dias, sempre pela data do aparelho do visitante
-        // no fuso America/Belem. Os cartões da grade carregam data-dia
+        // NOTÍCIAS DO DIA: seletor de dias, sempre pela data do
+        // aparelho do visitante no fuso America/Belem. Os cartões
+        // da grade carregam data-dia
         // (ISO) e data-edicao — ao escolher um dia, a grade mostra SÓ
         // os cartões daquele dia; dia sem cartão mostra o estado vazio
         // honesto. À meia-noite (conferência a cada minuto), o dia
         // novo vira "Hoje" e o anterior desce para o seletor.
         (function(){
-          var dataEl = document.getElementById('diaData');
           var diasEl = document.getElementById('diaDias');
           var statusEl = document.getElementById('diaStatus');
           var vazioEl = document.getElementById('diaVazio');
           var grid = document.getElementById('diaGrid');
-          if (!dataEl || !diasEl || !grid) return;
+          if (!diasEl || !grid) return;
           var TZ = 'America/Belem';
           var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-dia]'));
           var itens = Array.prototype.slice.call(grid.querySelectorAll('[data-dia]'));
@@ -2514,7 +2509,6 @@
           function curto(dt){
             return new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' }).format(dt).replace(/\./g, '');
           }
-          function maiuscula(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
           var hojeISO = '';
           var selecionado = '';
           function selecionar(alvo, dt, ehHoje){
@@ -2526,7 +2520,6 @@
               if (mostra && c.classList.contains('card')) n++;
             });
             if (vazioEl) vazioEl.hidden = n > 0;
-            dataEl.textContent = ehHoje ? ('Hoje — ' + extenso(dt)) : maiuscula(extenso(dt));
             if (statusEl) statusEl.textContent = n ? (n + (n === 1 ? ' notícia neste dia' : ' notícias neste dia')) : '';
             diasEl.querySelectorAll('.dia-btn').forEach(function(b){
               b.setAttribute('aria-pressed', b.getAttribute('data-dia') === alvo ? 'true' : 'false');
