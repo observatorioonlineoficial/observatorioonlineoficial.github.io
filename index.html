@@ -97,7 +97,7 @@
         }
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--radio-h) + 28px)}
       body{
         margin:0;background:var(--bg);color:var(--ink);
         font-family:"Libre Franklin",system-ui,sans-serif;
@@ -302,6 +302,73 @@
       }
       .tag.navy{background:var(--navy)}
       .tag.line{background:rgba(8,16,40,.75)}
+
+      /* ---------- notícias do dia (prévia aprovada em 23/12/2026) ----------
+         Seção dinâmica por data no TOPO da página inicial, logo abaixo
+         do cabeçalho e antes das editorias. Paleta da casa (navy
+         #081028, vermelho, branco), grade 1→2→3 colunas e cartões no
+         padrão do portal (capa em cima, título embaixo, selo do horário
+         da edição sobre a capa). Cada cartão carrega data-dia (ISO) e
+         data-edicao: é assim que a rotina das edições alimenta a seção
+         e que, à meia-noite, o dia novo vira "Hoje" e o anterior desce
+         para o seletor (script no fim da seção). O clique no cartão
+         abre a matéria no painel de leitura do portal — retenção,
+         nada sai do portal. */
+      .dia{
+        background:var(--navy);border-radius:14px;padding:22px 18px;color:#fff;
+        box-shadow:var(--shadow);border-top:5px solid var(--red);margin-bottom:22px;
+      }
+      @media(min-width:768px){.dia{padding:28px}}
+      .dia h2{margin:0;font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+      .dia h2 em{font-style:normal;color:#ff4d55}
+      .dia-data{
+        margin:8px 0 0;font-family:"Source Serif 4",serif;font-size:1.05rem;line-height:1.5;color:#fff;
+      }
+      .dia-dias{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+      .dia-btn{
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+        min-width:78px;min-height:62px;padding:8px 16px;border-radius:12px;cursor:pointer;font:inherit;
+        background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff;
+      }
+      .dia-btn .dw{font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;line-height:1}
+      .dia-btn .dn{font-size:1.5rem;font-weight:900;line-height:1}
+      .dia-btn:hover{border-color:#ff4d55}
+      .dia-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      .dia-btn[aria-pressed="true"]{background:var(--red-grad);border-color:var(--red)}
+      .dia-status{margin:14px 0 0;font-size:.86rem;font-weight:700;color:#fff;min-height:1.2em}
+      .dia-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:16px}
+      @media(min-width:640px){.dia-grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:1100px){.dia-grid{grid-template-columns:repeat(3,1fr)}}
+      .dia-grid .card .ph{position:relative}
+      .dia-off{display:none !important}
+      .dia-selo{
+        position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;
+        background:var(--red-grad);color:#fff;font-weight:900;font-size:.68rem;
+        letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;
+        box-shadow:0 4px 14px rgba(0,0,0,.35);
+      }
+      .dia-selo.dest{left:auto;right:10px;background:var(--navy)}
+      .dia-grid .card.destaque{border:2px solid var(--red)}
+      @media(min-width:1100px){.dia-grid .card.destaque{grid-column:span 2}}
+      /* separador de edição: fileira inteira da grade, com o horário
+         e o nome da edição — os cartões de cada edição ficam agrupados
+         sob o seu separador, da edição mais recente para a mais antiga */
+      .dia-sep{
+        grid-column:1 / -1;display:flex;align-items:center;gap:10px;
+        margin-top:8px;font-size:.8rem;font-weight:900;letter-spacing:.13em;
+        text-transform:uppercase;color:#fff;
+      }
+      .dia-sep:first-child{margin-top:0}
+      .dia-sep::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.28)}
+      .dia-sep .hora-selo{
+        background:var(--red-grad);border-radius:999px;padding:5px 12px;letter-spacing:.08em;flex:none;
+      }
+      .dia-vazio{
+        margin:16px 0 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+        border-radius:12px;padding:18px;font-family:"Source Serif 4",serif;font-size:1rem;
+        line-height:1.55;color:#fff;
+      }
+      .dia-vazio[hidden]{display:none}
 
       /* ---------- vitrine do YouTube ---------- */
       .live{
@@ -2141,6 +2208,262 @@
     </div>
 
     <main class="wrap">
+      <!-- NOTÍCIAS DO DIA — PRÉVIA aprovada pelo dono em 23/12/2026.
+           Seção dinâmica por data no TOPO da página inicial, logo
+           abaixo do cabeçalho e antes das editorias: cabeçalho com a
+           data de hoje por extenso (fuso America/Belem, data do
+           aparelho do visitante), seletor de dias em botões grandes e
+           grade SÓ com as notícias do dia escolhido (dia cheio = 30
+           notícias: 6 edições × 5 posts), agrupadas por edição com
+           separadores ("10H — Segunda Edição", "7H — Primeira
+           Edição"), da edição mais recente para a mais antiga, e cada
+           cartão com o selo do horário da edição. A home ABRE na
+           vista de hoje — a antiga grade mista de "Últimas notícias"
+           foi removida neste refino; abaixo da vista do dia vêm
+           direto as editorias. Os cartões carregam data-dia (ISO) e
+           data-edicao — é por esses dados que a rotina alimenta a
+           seção a cada edição e que, à meia-noite, o dia novo vira
+           "Hoje" e o anterior desce para o seletor (script logo após
+           a seção). O clique abre a matéria no painel de leitura do
+           portal (retenção: nada sai do portal), igual às demais
+           grades. Conteúdo da prévia: edições reais de 23/12 (7h e
+           10h) e de 22/12 (7h, 10h, 13h e 19h). -->
+      <section class="dia" id="noticias-do-dia" aria-label="Notícias do dia — escolha o dia e veja as notícias de cada edição">
+        <h2>Notícias <em>do dia</em></h2>
+        <p class="dia-data" id="diaData">Hoje — quarta-feira, 23 de dezembro de 2026</p>
+        <div class="dia-dias" id="diaDias" role="group" aria-label="Escolha o dia das notícias">
+          <button type="button" class="dia-btn" data-dia="2026-12-23" aria-pressed="true"><span class="dw">Hoje</span><span class="dn">23</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-22" aria-pressed="false"><span class="dw">Ter</span><span class="dn">22</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-21" aria-pressed="false"><span class="dw">Seg</span><span class="dn">21</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-20" aria-pressed="false"><span class="dw">Dom</span><span class="dn">20</span></button>
+        </div>
+        <p class="dia-status" id="diaStatus" role="status"></p>
+        <div class="dia-grid" id="diaGrid">
+          <!-- DIA 23/12/2026 — EDIÇÃO DAS 10H -->
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="ultimo dia concurso ufra 19 vagas parauapebas" data-track="noticia-do-dia-ultimo-dia-concurso-da-ufra-tem-19-vagas-em-parauapebas">
+            <span class="ph"><img src="assets/parauapebas.jpg?v=20261223" alt="Vista aérea de Parauapebas, no Pará, com lago e área urbana" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Emprego</span>
+              <h3>Último dia: concurso da UFRA tem 19 vagas em Parauapebas</h3>
+              <p>Termina hoje o prazo do concurso da UFRA: são 19 vagas em Parauapebas.</p>
+              <span class="meta"><b>Parauapebas</b> · Edição das 10h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="ipca-15 previa inflacao economia" data-track="noticia-do-dia-ipca-15-a-previa-da-inflacao">
+            <span class="ph"><img src="assets/supermercado.jpg?v=20261223" alt="Corredor de supermercado, com prateleiras cheias e um carrinho de compras" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Economia</span>
+              <h3>IPCA-15: a prévia da inflação</h3>
+              <p>O IPCA-15, a prévia da inflação oficial, é o destaque da economia nesta edição.</p>
+              <span class="meta"><b>Brasil</b> · Edição das 10h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="pf policia federal operacao aposta fugaz" data-track="noticia-do-dia-pf-operacao-aposta-fugaz">
+            <span class="ph"><img src="assets/pf-operacao.jpg?v=20261223" alt="Agentes da Polícia Federal de costas ao lado de viatura oficial da PF durante operação" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Polícia</span>
+              <h3>PF: Operação Aposta Fugaz</h3>
+              <p>A Operação Aposta Fugaz, da Polícia Federal, é o destaque policial desta edição.</p>
+              <span class="meta"><b>Brasil</b> · Edição das 10h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="pesquisa quaest politica" data-track="noticia-do-dia-pesquisa-quaest">
+            <span class="ph"><img src="assets/congresso2.jpg?v=20261223" alt="Congresso Nacional em Brasília em dia ensolarado" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Política</span>
+              <h3>Pesquisa Quaest</h3>
+              <p>A nova pesquisa Quaest é o destaque da política nesta edição.</p>
+              <span class="meta"><b>Brasil</b> · Edição das 10h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="tempo canaa quarta 22 32 chuva tarde" data-track="noticia-do-dia-tempo-em-canaa-dos-carajas-10h">
+            <span class="ph"><img src="assets/hero-canaa.jpg?v=20261223" alt="Vista aérea do centro de Canaã dos Carajás, no Pará" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Tempo</span>
+              <h3>Tempo em Canaã dos Carajás</h3>
+              <p>Quarta (23) de 22°C a 32°C em Canaã dos Carajás, com chance de chuva de até 35% à tarde.</p>
+              <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 23/12</span>
+            </span>
+          </a>
+          <!-- DIA 23/12/2026 — EDIÇÃO DAS 7H -->
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="07h"><span class="hora-selo">7H</span> Primeira Edição</div>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="parada natal utilidade publica canaa weyne cavalcante" data-track="noticia-do-dia-parada-de-natal-e-utilidade-publica-em-canaa">
+            <span class="ph"><img src="assets/vila-natal.jpg?v=20261223" alt="Vila natalina iluminada à noite, com árvore de Natal verde e arcos de luzes" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Utilidade</span>
+              <h3>Parada de Natal é utilidade pública em Canaã</h3>
+              <p>Hoje (23), a Parada de Natal sai às 19h na Av. Weyne Cavalcante — programa gratuito para toda a família.</p>
+              <span class="meta"><b>Canaã dos Carajás</b> · Edição das 7h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="republicanos pomini ministerios portos aeroportos" data-track="noticia-do-dia-republicanos-pomini-na-definicao-dos-ministerios">
+            <span class="ph"><img src="assets/congresso.jpg?v=20261223" alt="Prédio do Congresso Nacional, em Brasília, com as torres e as cúpulas" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Política</span>
+              <h3>Republicanos: Pomini na definição dos ministérios</h3>
+              <p>O Republicanos segue na definição dos ministérios do novo governo; o partido quer a pasta de Portos e Aeroportos para Anderson Pomini.</p>
+              <span class="meta"><b>Brasília</b> · Edição das 7h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="brasil eua estados unidos novo embaixador" data-track="noticia-do-dia-brasil-eua-novo-embaixador">
+            <span class="ph"><img src="assets/congresso2.jpg?v=20261223" alt="Congresso Nacional em Brasília em dia ensolarado" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Política</span>
+              <h3>Brasil–EUA: novo embaixador</h3>
+              <p>Brasil e Estados Unidos: a escolha do novo embaixador é destaque desta edição.</p>
+              <span class="meta"><b>Brasil</b> · Edição das 7h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="trabuco fazenda ministerio economia" data-track="noticia-do-dia-trabuco-e-a-fazenda">
+            <span class="ph"><img src="assets/congresso.jpg?v=20261223" alt="Prédio do Congresso Nacional, em Brasília, com as torres e as cúpulas" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Economia</span>
+              <h3>Trabuco e a Fazenda</h3>
+              <p>O nome de Trabuco volta à pauta do Ministério da Fazenda nesta edição.</p>
+              <span class="meta"><b>Brasília</b> · Edição das 7h — 23/12</span>
+            </span>
+          </a>
+          <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="tempo canaa quarta 22 32 chuva tarde" data-track="noticia-do-dia-tempo-em-canaa-dos-carajas-7h">
+            <span class="ph"><img src="assets/chuva.jpg?v=20261223" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Tempo</span>
+              <h3>Tempo em Canaã dos Carajás</h3>
+              <p>Quarta (23) de 22°C a 32°C em Canaã dos Carajás, com chance de chuva de até 35% à tarde.</p>
+              <span class="meta"><b>Canaã dos Carajás</b> · Edição das 7h — 23/12</span>
+            </span>
+          </a>
+          <!-- DIA 22/12/2026 — EDIÇÕES DAS 19H, 13H (destaque do dia), 10H E 7H -->
+          <div class="dia-sep dia-off" data-dia="2026-12-22" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <a class="card dia-off" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="19h" data-t="parauapebas camara cobra saude explicacoes sobre credenciamento milhoes" data-track="noticia-do-dia-parauapebas-camara-cobra-da-saude-explicacoes-sobre">
+            <span class="ph"><img src="assets/portal-2026-12-22-19h-post04.jpg?v=20261223" alt="Card regional de saúde: vista de Parauapebas; manchete sobre a cobrança da Câmara à Saúde e o credenciamento de médicos de R$ 64,6 milhões por ano." loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Regional</span>
+              <h3>Parauapebas: Câmara cobra da Saúde explicações sobre credenciamento de R$ 64,6 milhões</h3>
+              <p>Câmara cobra da Saúde explicações sobre câncer, terceirização e o credenciamento de médicos estimado em R$ 64,6 milhões por ano.</p>
+              <span class="meta"><b>Parauapebas</b> · Edição das 19h — 22/12</span>
+            </span>
+          </a>
+          <div class="dia-sep dia-off" data-dia="2026-12-22" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <a class="card destaque dia-off" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="13h" data-t="maraba trio preso mil operacao policia civil" data-track="noticia-do-dia-maraba-trio-e-preso-com-mais-de-r-42-mil-em-operacao-da-policia">
+            <span class="ph"><img src="assets/portal-2026-12-22-13h-post01.jpg?v=20261223" alt="Card de polícia regional: foto de policiais civis com suspeitos algemados de costas; manchete sobre o trio preso em Marabá com mais de R$ 42 mil apreendidos." loading="lazy" /><span class="dia-selo">Edição 13h</span><span class="dia-selo dest">Destaque do dia</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Polícia</span>
+              <h3>Marabá: trio é preso com mais de R$ 42 mil em operação da Polícia Civil</h3>
+              <p>Trio é preso com mais de R$ 42 mil em espécie em operação da Polícia Civil que investiga homicídio de junho e disputa por pontos de tráfico; buscas no bairro Belo Horizonte, Cidade Nova.</p>
+              <span class="meta"><b>Marabá</b> · Edição das 13h — 22/12</span>
+            </span>
+          </a>
+          <div class="dia-sep dia-off" data-dia="2026-12-22" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <a class="card dia-off" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="10h" data-t="jornada 5x2 comeca 500 denuncias" data-track="noticia-do-dia-jornada-5x2-comeca-com-mais-de-1-500-denuncias-no-1-dia">
+            <span class="ph"><img src="assets/portal-2026-12-22-10h-post03.jpg?v=20261223" alt="Card de trabalho: trabalhadores em obra; manchete sobre as mais de 1.500 denúncias no primeiro dia da jornada 5x2." loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Política</span>
+              <h3>Jornada 5x2 começa com mais de 1.500 denúncias no 1º dia</h3>
+              <p>Nova jornada 5x2 começou com mais de 1.500 denúncias no 1º dia e 17.365 acordos coletivos incompatíveis com as novas regras.</p>
+              <span class="meta"><b>Brasília</b> · Edição das 10h — 22/12</span>
+            </span>
+          </a>
+          <div class="dia-sep dia-off" data-dia="2026-12-22" data-edicao="07h"><span class="hora-selo">7H</span> Primeira Edição</div>
+          <a class="card dia-off" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="07h" data-t="acordo lula mdb ministerios partido novo governo" data-track="noticia-do-dia-acordo-lula-mdb-da-3-ministerios-ao-partido-no-novo-governo">
+            <span class="ph"><img src="assets/portal-2026-12-22-07h-post02.jpg?v=20261223" alt="Acordo Lula–MDB dá 3 ministérios ao partido no novo governo" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
+            <span class="bd">
+              <span class="tag line" style="align-self:flex-start">Política</span>
+              <h3>Acordo Lula–MDB dá 3 ministérios ao partido no novo governo</h3>
+              <p>Acordo com Lula dá 3 ministérios ao MDB; Isnaldo Bulhões assume a pasta que comanda as emendas no Congresso.</p>
+              <span class="meta"><b>Brasília</b> · Edição das 7h — 22/12</span>
+            </span>
+          </a>
+        </div>
+        <p class="dia-vazio" id="diaVazio" hidden>As notícias deste dia entram a cada edição, a partir das 7h.</p>
+      </section>
+      <script>
+        // NOTÍCIAS DO DIA: cabeçalho com a data de hoje por extenso e
+        // seletor de dias, sempre pela data do aparelho do visitante
+        // no fuso America/Belem. Os cartões da grade carregam data-dia
+        // (ISO) e data-edicao — ao escolher um dia, a grade mostra SÓ
+        // os cartões daquele dia; dia sem cartão mostra o estado vazio
+        // honesto. À meia-noite (conferência a cada minuto), o dia
+        // novo vira "Hoje" e o anterior desce para o seletor.
+        (function(){
+          var dataEl = document.getElementById('diaData');
+          var diasEl = document.getElementById('diaDias');
+          var statusEl = document.getElementById('diaStatus');
+          var vazioEl = document.getElementById('diaVazio');
+          var grid = document.getElementById('diaGrid');
+          if (!dataEl || !diasEl || !grid) return;
+          var TZ = 'America/Belem';
+          var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-dia]'));
+          var itens = Array.prototype.slice.call(grid.querySelectorAll('[data-dia]'));
+          function hojeBelem(){
+            var partes = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+            var o = {};
+            partes.forEach(function(p){ o[p.type] = p.value; });
+            return new Date(Date.UTC(+o.year, +o.month - 1, +o.day, 12));
+          }
+          function iso(dt){
+            function z(n){ return (n < 10 ? '0' : '') + n; }
+            return dt.getUTCFullYear() + '-' + z(dt.getUTCMonth() + 1) + '-' + z(dt.getUTCDate());
+          }
+          function extenso(dt){
+            return new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
+          }
+          function curto(dt){
+            return new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' }).format(dt).replace(/\./g, '');
+          }
+          function maiuscula(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+          var hojeISO = '';
+          var selecionado = '';
+          function selecionar(alvo, dt, ehHoje){
+            selecionado = alvo;
+            var n = 0;
+            itens.forEach(function(c){
+              var mostra = c.getAttribute('data-dia') === alvo;
+              c.classList.toggle('dia-off', !mostra);
+              if (mostra && c.classList.contains('card')) n++;
+            });
+            if (vazioEl) vazioEl.hidden = n > 0;
+            dataEl.textContent = ehHoje ? ('Hoje — ' + extenso(dt)) : maiuscula(extenso(dt));
+            if (statusEl) statusEl.textContent = n ? (n + (n === 1 ? ' notícia neste dia' : ' notícias neste dia')) : '';
+            diasEl.querySelectorAll('.dia-btn').forEach(function(b){
+              b.setAttribute('aria-pressed', b.getAttribute('data-dia') === alvo ? 'true' : 'false');
+            });
+          }
+          function montar(){
+            var base = hojeBelem();
+            hojeISO = iso(base);
+            diasEl.innerHTML = '';
+            for (var i = 0; i < 4; i++){
+              (function(i){
+                var dt = new Date(base.getTime() - i * 86400000);
+                var alvo = iso(dt);
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'dia-btn';
+                b.setAttribute('data-dia', alvo);
+                b.setAttribute('aria-pressed', 'false');
+                b.setAttribute('aria-label', 'Notícias de ' + extenso(dt));
+                var dw = document.createElement('span');
+                dw.className = 'dw';
+                dw.textContent = i === 0 ? 'Hoje' : curto(dt);
+                var dn = document.createElement('span');
+                dn.className = 'dn';
+                dn.textContent = dt.getUTCDate();
+                b.appendChild(dw);
+                b.appendChild(dn);
+                b.addEventListener('click', function(){ selecionar(alvo, dt, alvo === hojeISO); });
+                diasEl.appendChild(b);
+              })(i);
+            }
+            selecionar(hojeISO, base, true);
+          }
+          montar();
+          setInterval(function(){
+            if (iso(hojeBelem()) !== hojeISO) montar();
+          }, 60000);
+        })();
+      </script>
+
       <!-- DESTAQUE -->
       <section class="hero-grid" aria-label="Manchete principal">
         <a class="hero" id="destaque" href="#video-indio" data-track="noticia-indio-a-voz-do-vale-canaa">
@@ -2153,14 +2476,14 @@
           </span>
         </a>
         <div class="hero-side">
-          <a class="side-card" href="#ultimas" data-track="noticia-2-vagas-da-vale-em-canaa-encerram-hoje-20">
+          <a class="side-card" href="#noticias-do-dia" data-track="noticia-2-vagas-da-vale-em-canaa-encerram-hoje-20">
             <img class="ph" src="assets/emprego-vale.jpg?v=20261223" alt="Vista aérea do complexo de mineração de Carajás, da Vale, no Pará" />
             <span class="txt">
               <span class="tag">Emprego</span>
               <h3>2 vagas da Vale em Canaã encerram hoje (20)</h3>
             </span>
           </a>
-          <a class="side-card" href="#ultimas" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica">
+          <a class="side-card" href="#noticias-do-dia" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica">
             <img class="ph" src="assets/parauapebas.jpg?v=20261223" alt="Vista aérea de Parauapebas, no Pará, com lago e área urbana" />
             <span class="txt">
               <span class="tag navy">Regional</span>
@@ -2570,328 +2893,9 @@
         <div>
           <p class="busca-msg" id="buscaMsg" role="status"></p>
 
-          <!-- ÚLTIMAS -->
-          <section id="ultimas" aria-label="Últimas notícias">
-            <div class="sec-head"><h2>Últimas <em>notícias</em></h2><span class="when">Edições de 20 a 22/12/2026</span></div>
-            <div class="grid-cards">
-              <a class="card" href="#ultimas" data-t="parada natal pioneiros vila natalina lago prefeitura canaa" data-track="noticia-parada-de-natal-na-av-pioneiros-e-vila-natalina-reaberta-no-lago">
-                <span class="ph"><img src="assets/portal-2026-12-22-22h-post01.jpg?v=20261223" alt="Card de vida da cidade: desfile natalino noturno; manchete sobre a Parada de hoje na Av. Pioneiros e a reabertura da Vila Natalina no Lago da Prefeitura." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Canaã</span>
-                  <h3>Parada de Natal na Av. Pioneiros e Vila Natalina reaberta no Lago</h3>
-                  <p>Parada de hoje às 19h na Av. Pioneiros; Vila Natalina reaberta às 20h no Lago da Prefeitura, até meia-noite, e segue até domingo (27). Amanhã (23), Parada às 19h na Av. Weyne Cavalcante.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="congresso recesso parlamentar fevereiro guimaraes frente ampla lula" data-track="noticia-congresso-entra-em-recesso-nesta-quarta-23-e-volta-so-em-fevereiro">
-                <span class="ph"><img src="assets/portal-2026-12-22-22h-post02.jpg?v=20261223" alt="Card de política nacional: plenário do Congresso; manchete sobre o início do recesso parlamentar nesta quarta (23) e a montagem do novo governo." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Congresso entra em recesso nesta quarta (23) e volta só em fevereiro</h3>
-                  <p>Recesso parlamentar de 23/12 a fevereiro de 2027; Guimarães defendeu frente ampla com lealdade a Lula e o MDB ficou com três ministérios no acordo do governo.</p>
-                  <span class="meta"><b>Brasília</b> · Edição das 22h — 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="anm repassa 651 milhoes cfem municipios mineracao parauapebas" data-track="noticia-anm-repassa-r-651-4-milhoes-de-cfem-e-parauapebas-cobra-saude">
-                <span class="ph"><img src="assets/portal-2026-12-22-22h-post03.jpg?v=20261223" alt="Card de balanço de dinheiro público: área de mineração; manchete sobre os R$ 651,4 milhões de CFEM e a cobrança de R$ 64,6 milhões na saúde de Parauapebas." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Mineração</span>
-                  <h3>ANM repassa R$ 651,4 milhões de CFEM a municípios da mineração</h3>
-                  <p>Repasse da ANM aos municípios afetados pela mineração; em Parauapebas, a Câmara cobrou o credenciamento de médicos de R$ 64,6 milhões por ano; CNM aponta 1.007 prefeituras sem fechar 2026 sem déficit.</p>
-                  <span class="meta"><b>Região</b> · Edição das 22h — 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="vagas vale sossego encerraram concurso guarda maraba ate 28 dezembro" data-track="noticia-vagas-da-vale-fecharam-hoje-concurso-da-guarda-de-maraba-ate-28-12">
-                <span class="ph"><img src="assets/portal-2026-12-22-22h-post04.jpg?v=20261223" alt="Card de prazos: trabalhador em área industrial; manchete sobre as vagas da Vale até 28 de dezembro e o concurso da Guarda de Marabá." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Utilidade</span>
-                  <h3>Vagas da Vale fecharam hoje; concurso da Guarda de Marabá vai até 28/12</h3>
-                  <p>Requisitos 8894/8845 da Vale no Sossego encerraram hoje (22); seguem abertos até 28/12 o requisito 9061 e o concurso da Guarda de Marabá: 60 vagas, taxa de R$ 115 e prova em 24/01/2027.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="tempo canaa terca 25 quarta 22 32 chuva tarde" data-track="noticia-terca-fecha-a-25-c-sem-chuva-quarta-vai-de-22-c-a-32-c-em-canaa">
-                <span class="ph"><img src="assets/portal-2026-12-22-22h-post05.jpg?v=20261223" alt="Card de tempo: céu ao entardecer; previsão da noite a 25°C e da quarta de 22°C a 32°C em Canaã." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Tempo</span>
-                  <h3>Terça fecha a 25°C sem chuva; quarta vai de 22°C a 32°C em Canaã</h3>
-                  <p>Noite de terça a 25°C, sensação de 30°C e umidade de 91%, sem chuva; quarta (23) de 22°C a 32°C, com chance de chuva de até 35% à tarde.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="007 prefeituras nao fecham 2026 sem deficit diz levantamento" data-track="noticia-1-007-prefeituras-nao-fecham-2026-sem-deficit-diz-levantamento-da">
-                <span class="ph"><img src="assets/portal-2026-12-22-19h-post01.jpg?v=20261223" alt="Card de dinheiro público: prédio de câmara municipal; manchete sobre as 1.007 prefeituras que não fecham 2026 sem déficit, segundo a CNM." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>1.007 prefeituras não fecham 2026 sem déficit, diz levantamento da CNM</h3>
-                  <p>Estudo da CNM com 4.410 municípios: 1.007 prefeituras (22,8%) não fecham 2026 sem déficit, 36,7% atrasam pagamentos a fornecedores e 38,7% deixarão restos a pagar sem recurso garantido para 2027.</p>
-                  <span class="meta"><b>Brasil</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="guimaraes defende frente ampla lealdade lula proximo mandato" data-track="noticia-guimaraes-defende-frente-ampla-com-lealdade-a-lula-no-proximo">
-                <span class="ph"><img src="assets/portal-2026-12-22-19h-post02.jpg?v=20261223" alt="Card de política nacional: plenário do Congresso; manchete sobre a defesa de frente ampla com lealdade a Lula feita pelo ministro José Guimarães." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Guimarães defende frente ampla com lealdade a Lula no próximo mandato</h3>
-                  <p>O ministro José Guimarães, de saída das Relações Institucionais, defendeu frente ampla com lealdade a Lula: “quem está no governo é para votar com o governo”.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="maraba concurso guarda municipal tem vagas inscricoes ate dezembro" data-track="noticia-maraba-concurso-da-guarda-municipal-tem-60-vagas-inscricoes-ate">
-                <span class="ph"><img src="assets/portal-2026-12-22-19h-post03.jpg?v=20261223" alt="Card regional de concurso: vista de Marabá; manchete sobre as 60 vagas da Guarda Municipal, com inscrições até 28 de dezembro." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Marabá: concurso da Guarda Municipal tem 60 vagas; inscrições até 28 de dezembro</h3>
-                  <p>Concurso da Guarda Municipal com 60 vagas e salário de R$ 2.076,40: inscrições só até 28 de dezembro, prova em 24 de janeiro de 2027.</p>
-                  <span class="meta"><b>Marabá</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parauapebas camara cobra saude explicacoes sobre credenciamento milhoes" data-track="noticia-parauapebas-camara-cobra-da-saude-explicacoes-sobre">
-                <span class="ph"><img src="assets/portal-2026-12-22-19h-post04.jpg?v=20261223" alt="Card regional de saúde: vista de Parauapebas; manchete sobre a cobrança da Câmara à Saúde e o credenciamento de médicos de R$ 64,6 milhões por ano." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Parauapebas: Câmara cobra da Saúde explicações sobre credenciamento de R$ 64,6 milhões</h3>
-                  <p>Câmara cobra da Saúde explicações sobre câncer, terceirização e o credenciamento de médicos estimado em R$ 64,6 milhões por ano.</p>
-                  <span class="meta"><b>Parauapebas</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="tempo canaa terca sensacao chuva comeco noite" data-track="noticia-tempo-em-canaa-terca-de-24-c-a-32-c-sensacao-de-33-c-e-chuva-de">
-                <span class="ph"><img src="assets/portal-2026-12-22-19h-post05.jpg?v=20261223" alt="Card de tempo: céu ao entardecer; previsão de 24°C a 32°C, sensação de 33°C, ar bom e chuva de 4% no começo da noite." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Tempo · Utilidade</span>
-                  <h3>Tempo em Canaã: terça de 24°C a 32°C, sensação de 33°C e chuva de só 4% no começo da noite</h3>
-                  <p>Terça de 24°C a 32°C, 28°C agora com sensação de 33°C, ar bom e chance de chuva de só 4% no começo da noite.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="anm repassa 651 milhoes cfem municipios afetados pela mineracao" data-track="noticia-anm-repassa-r-651-4-milhoes-da-cfem-a-municipios-afetados-pela">
-                <span class="ph"><img src="assets/portal-2026-12-22-16h-post01.jpg?v=20261223" alt="Card de mineração: foto de área de mineração; manchete sobre o repasse de R$ 651,4 milhões da CFEM pela ANM a municípios afetados, maior volume mensal em três anos." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Mineração</span>
-                  <h3>ANM repassa R$ 651,4 milhões da CFEM a municípios afetados pela mineração</h3>
-                  <p>A ANM repassou R$ 651,4 milhões da CFEM a municípios afetados pela mineração e cidades vizinhas das áreas de produção: é o maior volume mensal dos últimos três anos e alcançou 4.960 municípios.</p>
-                  <span class="meta"><b>Brasil</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="operacao nemesis policia civil prende homicidio canaa" data-track="noticia-operacao-nemesis-policia-civil-prende-3-por-homicidio-em-canaa">
-                <span class="ph"><img src="assets/portal-2026-12-22-16h-post02.jpg?v=20261223" alt="Card de polícia: viaturas da Polícia Civil do Pará; manchete sobre a Operação Nêmesis em Canaã, com três presos por homicídio de agosto e um morto em intervenção." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Polícia</span>
-                  <h3>Operação Nêmesis: Polícia Civil prende 3 por homicídio em Canaã</h3>
-                  <p>Operação Nêmesis confirmada pela Polícia Civil: três presos por um homicídio de agosto, pistola apreendida e um homem morto após reagir à abordagem.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="congresso derruba vetos lula ultima sessao conjunta ano" data-track="noticia-congresso-derruba-18-vetos-de-lula-na-ultima-sessao-conjunta-do">
-                <span class="ph"><img src="assets/portal-2026-12-22-16h-post03.jpg?v=20261223" alt="Card de política nacional: plenário do Congresso; manchete sobre a derrubada de 18 vetos de Lula e o custo estimado de R$ 2,2 bilhões dos reajustes em 2027." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Congresso derruba 18 vetos de Lula na última sessão conjunta do ano</h3>
-                  <p>Deputados e senadores derrubaram 18 vetos de Lula na última sessão conjunta do ano: voltam os reajustes de servidores do Judiciário e do MPU, com custo estimado de R$ 2,2 bilhões em 2027.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="educacao canaa fecha 2026 447 premiacoes selo ouro mec" data-track="noticia-educacao-de-canaa-fecha-2026-com-1-447-premiacoes-e-o-selo-ouro">
-                <span class="ph"><img src="assets/portal-2026-12-22-16h-post04.jpg?v=20261223" alt="Card de educação: vista aérea de Canaã dos Carajás; manchete sobre as 1.447 premiações de alunos da rede municipal e o Selo Ouro do MEC." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>Educação de Canaã fecha 2026 com 1.447 premiações e o Selo Ouro do MEC</h3>
-                  <p>Canaã fecha 2026 com 1.447 premiações de alunos em olimpíadas do conhecimento, avanço no Ideb e o Selo Ouro do MEC pela segunda vez.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="professor preso suspeito aliciar dois alunos canaa" data-track="noticia-professor-e-preso-suspeito-de-aliciar-dois-alunos-em-canaa">
-                <span class="ph"><img src="assets/portal-2026-12-22-extra-post01.jpg?v=20261223" alt="Card de polícia: foto de arquivo de viaturas da Polícia Civil; manchete sobre a prisão preventiva de um professor suspeito de aliciar dois alunos adolescentes em Canaã dos Carajás, com a orientação da polícia para que outras possíveis vítimas procurem a delegacia." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Polícia</span>
-                  <h3>Professor é preso suspeito de aliciar dois alunos em Canaã</h3>
-                  <p>Um professor foi preso preventivamente, suspeito de aliciar dois alunos adolescentes em Canaã dos Carajás. Ele foi localizado em São Félix do Xingu por uma equipe da DEACA de Canaã.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="maraba trio preso mil operacao policia civil" data-track="noticia-maraba-trio-e-preso-com-mais-de-r-42-mil-em-operacao-da-policia">
-                <span class="ph"><img src="assets/portal-2026-12-22-13h-post01.jpg?v=20261223" alt="Card de polícia regional: foto de policiais civis com suspeitos algemados de costas; manchete sobre o trio preso em Marabá com mais de R$ 42 mil apreendidos." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Polícia</span>
-                  <h3>Marabá: trio é preso com mais de R$ 42 mil em operação da Polícia Civil</h3>
-                  <p>Trio é preso com mais de R$ 42 mil em espécie em operação da Polícia Civil que investiga homicídio de junho e disputa por pontos de tráfico; buscas no bairro Belo Horizonte, Cidade Nova.</p>
-                  <span class="meta"><b>Marabá</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="dino pede destaque leva adiamento reforma tributaria plenario fisico" data-track="noticia-dino-pede-destaque-e-leva-o-adiamento-da-reforma-tributaria-ao">
-                <span class="ph"><img src="assets/portal-2026-12-22-13h-post02.jpg?v=20261223" alt="Card de política nacional: plenário do STF; manchete sobre o pedido de destaque de Flávio Dino que levou o adiamento da reforma tributária ao plenário físico." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Dino pede destaque e leva o adiamento da reforma tributária ao plenário físico do STF</h3>
-                  <p>Dino pede destaque e leva o adiamento ao plenário físico do STF; por enquanto, vale a decisão de Toffoli: cobrança nova só em 1º de março de 2027.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="receita abre consulta lote residual 498 milhoes pagamento" data-track="noticia-receita-abre-consulta-ao-lote-residual-do-ir-r-498-5-milhoes-com">
-                <span class="ph"><img src="assets/portal-2026-12-22-13h-post03.jpg?v=20261223" alt="Card de utilidade: imagem da Receita Federal; manchete sobre a consulta aberta ao lote residual de R$ 498,5 milhões do Imposto de Renda, com pagamento dia 30." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Utilidade</span>
-                  <h3>Receita abre consulta ao lote residual do IR: R$ 498,5 milhões, com pagamento dia 30</h3>
-                  <p>Receita abriu hoje a consulta ao lote residual do IR: 141.594 restituições, R$ 498,5 milhões, pagamento no dia 30 de dezembro.</p>
-                  <span class="meta"><b>Brasil</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parauapebas horta escolar vira lei entra rotina escolas municipais" data-track="noticia-parauapebas-horta-escolar-vira-lei-e-entra-na-rotina-das-escolas">
-                <span class="ph"><img src="assets/portal-2026-12-22-13h-post04.jpg?v=20261223" alt="Card regional de educação: horta escolar; manchete sobre a Lei nº 5.723 de Parauapebas que criou o Programa Horta Escolar." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Parauapebas: Horta Escolar vira lei e entra na rotina das escolas municipais</h3>
-                  <p>Horta Escolar vira lei (Lei nº 5.723) e o cultivo de alimentos entra na rotina das escolas municipais.</p>
-                  <span class="meta"><b>Parauapebas</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="ultimo vagas engenharia vale sossego ate" data-track="noticia-ultimo-dia-vagas-de-engenharia-da-vale-no-sossego-so-ate-hoje-22">
-                <span class="ph"><img src="assets/portal-2026-12-22-10h-post01.jpg?v=20261223" alt="Card de emprego: fundo com esteira da mina de cobre do Sossego; manchete sobre vagas de engenharia da Vale com prazos de hoje (22) e dia 28, requisições 8894, 8845 e 9061 e alerta de golpe." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Mineração</span>
-                  <h3>Último dia: vagas de engenharia da Vale no Sossego só até hoje (22)</h3>
-                  <p>Vagas de engenharia da Vale no Sossego, em Canaã: supervisor de usina (req. 8894) e coordenador de mina (req. 8845) só aceitam inscrição até hoje (22); engenheiro de segurança sênior (req. 9061) até dia 28. Só no portal oficial de carreiras da Vale.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="stf autoriza inquerito sobre hugo motta caso banco master" data-track="noticia-stf-autoriza-inquerito-sobre-hugo-motta-no-caso-banco-master">
-                <span class="ph"><img src="assets/portal-2026-12-22-10h-post02.jpg?v=20261223" alt="Card de política nacional: foto de Hugo Motta; manchete sobre inquérito autorizado pelo STF no caso Banco Master, com a resposta de Motta." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>STF autoriza inquérito sobre Hugo Motta no caso Banco Master</h3>
-                  <p>STF autoriza inquérito sobre Hugo Motta e o ex-banqueiro Daniel Vorcaro; Motta diz que a investigação vai comprovar sua conduta.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="jornada 5x2 comeca 500 denuncias" data-track="noticia-jornada-5x2-comeca-com-mais-de-1-500-denuncias-no-1-dia">
-                <span class="ph"><img src="assets/portal-2026-12-22-10h-post03.jpg?v=20261223" alt="Card de trabalho: trabalhadores em obra; manchete sobre as mais de 1.500 denúncias no primeiro dia da jornada 5x2." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Jornada 5x2 começa com mais de 1.500 denúncias no 1º dia</h3>
-                  <p>Nova jornada 5x2 começou com mais de 1.500 denúncias no 1º dia e 17.365 acordos coletivos incompatíveis com as novas regras.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="josemira gadelha eleita presidente amatcarajas canaa preside associacao pela" data-track="noticia-josemira-gadelha-e-eleita-presidente-da-amatcarajas-canaa-preside">
-                <span class="ph"><img src="assets/portal-2026-12-22-10h-post04.jpg?v=20261223" alt="Card de política local: foto de Josemira Gadelha; manchete sobre a eleição dela para presidir a AMATCarajás em 2027/2028." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>Josemira Gadelha é eleita presidente da AMATCarajás; Canaã preside a associação pela 1ª vez</h3>
-                  <p>Josemira Gadelha é eleita presidente da AMATCarajás para 2027/2028; é a primeira vez que Canaã preside a associação.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parada natal 19h pioneiros vila natalina reabre noite" data-track="noticia-parada-de-natal-hoje-22-as-19h-na-av-pioneiros-vila-natalina">
-                <span class="ph"><img src="assets/portal-2026-12-22-07h-post01.jpg?v=20261223" alt="Parada de Natal hoje (22) às 19h na Av. Pioneiros; Vila Natalina reabre à noite" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>Parada de Natal hoje (22) às 19h na Av. Pioneiros; Vila Natalina reabre à noite</h3>
-                  <p>Desfile gratuito às 19h na Av. Pioneiros, do Eletro Mateus até a entrada da Av. Polastrini. A Vila Natalina reabre hoje, das 20h à meia-noite, no Lago da Prefeitura.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="acordo lula mdb ministerios partido novo governo" data-track="noticia-acordo-lula-mdb-da-3-ministerios-ao-partido-no-novo-governo">
-                <span class="ph"><img src="assets/portal-2026-12-22-07h-post02.jpg?v=20261223" alt="Acordo Lula–MDB dá 3 ministérios ao partido no novo governo" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Acordo Lula–MDB dá 3 ministérios ao partido no novo governo</h3>
-                  <p>Acordo com Lula dá 3 ministérios ao MDB; Isnaldo Bulhões assume a pasta que comanda as emendas no Congresso.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="stf homologa adiamento novos impostos comecam marco 2027" data-track="noticia-stf-homologa-adiamento-novos-impostos-so-comecam-em-1-de-marco-de">
-                <span class="ph"><img src="assets/portal-2026-12-22-07h-post03.jpg?v=20261223" alt="STF homologa adiamento: novos impostos só começam em 1º de março de 2027" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>STF homologa adiamento: novos impostos só começam em 1º de março de 2027</h3>
-                  <p>STF homologou: os novos impostos (CBS/IBS) só começam em 1º de março de 2027.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parauapebas camara vota turno duodecimo sobre valor bruto" data-track="noticia-parauapebas-camara-vota-hoje-em-2-turno-o-duodecimo-sobre-o-valor">
-                <span class="ph"><img src="assets/portal-2026-12-22-07h-post04.jpg?v=20261223" alt="Parauapebas: Câmara vota hoje, em 2º turno, o duodécimo sobre o valor bruto" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Parauapebas: Câmara vota hoje, em 2º turno, o duodécimo sobre o valor bruto</h3>
-                  <p>Câmara vota hoje, em 2º turno, o duodécimo calculado sobre o valor bruto.</p>
-                  <span class="meta"><b>Parauapebas</b> · Edição de 22/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parada natal weyne cavalcante amanha pioneiros" data-track="noticia-parada-de-natal-hoje-na-av-weyne-cavalcante-e-amanha-22-na-av">
-                <span class="ph"><img src="assets/portal-2026-12-21-22h-post01.jpg?v=20261223" alt="Foto de desfile natalino noturno; manchete sobre a Parada de hoje na Weyne Cavalcante e amanhã na Av. Pioneiros." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>Parada de Natal: hoje na Av. Weyne Cavalcante e amanhã (22) na Av. Pioneiros</h3>
-                  <p>Hoje às 19h na Av. Weyne Cavalcante; amanhã (22) na Av. Pioneiros, às 19h. Vila Natalina volta terça (22) a domingo (27), das 20h à meia-noite.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 21/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="marco adiado camara vota 338 2023 fevereiro 2027" data-track="noticia-marco-da-ia-adiado-camara-so-vota-o-pl-2-338-2023-em-fevereiro-de">
-                <span class="ph"><img src="assets/portal-2026-12-21-22h-post02.jpg?v=20261223" alt="Foto de plenário/tecnologia; manchete sobre o adiamento do marco da IA para fevereiro de 2027." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Política</span>
-                  <h3>Marco da IA adiado: Câmara só vota o PL 2.338/2023 em fevereiro de 2027</h3>
-                  <p>A Câmara não votou hoje o PL 2.338/2023; decisão ficou para a primeira semana de fevereiro de 2027.</p>
-                  <span class="meta"><b>Brasília</b> · Edição de 21/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="tempo canaa noite terca ate chuva" data-track="noticia-tempo-em-canaa-noite-a-26-c-e-terca-22-de-ate-33-c-com-chuva-de-10">
-                <span class="ph"><img src="assets/portal-2026-12-21-22h-post05.jpg?v=20261223" alt="Foto do céu de Canaã; manchete do tempo da noite (26°C) e da terça (24–33°C, chuva 10%)." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Tempo · Utilidade</span>
-                  <h3>Tempo em Canaã: noite a 26°C e terça (22) de até 33°C, com chuva de 10%</h3>
-                  <p>Noite a 26°C; terça de 24°C a 33°C, chuva de 10%.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 21/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parauapebas camara cobra explicacoes sobre ata milhoes passagens aereas" data-track="noticia-parauapebas-camara-cobra-explicacoes-sobre-ata-de-r-15-29-milhoes">
-                <span class="ph"><img src="assets/portal-2026-12-21-19h-post01.jpg?v=20261223" alt="Card regional: fundo de viagem aérea; manchete sobre a Câmara de Parauapebas cobrar explicações sobre a ata de R$ 15,29 milhões para passagens aéreas da Prefeitura." /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Parauapebas: Câmara cobra explicações sobre ata de R$ 15,29 milhões para passagens aéreas</h3>
-                  <p>A Câmara cobra explicações sobre a ata de R$ 15,29 milhões para passagens aéreas da Prefeitura: o requerimento pede quem viajou, para onde e por quanto desde janeiro de 2025. O valor é o registrado na ata, não o já gasto.</p>
-                  <span class="meta"><b>Parauapebas</b> · Edição de 21/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="chuva tempo utilidade prefeitura canaa fechada domingo" data-track="noticia-chuva-das-10h-as-13h-e-prefeitura-fechada-neste-domingo-em">
-                <span class="ph"><img src="assets/chuva.jpg?v=20261223" alt="Rua de cidade brasileira durante chuva forte, com carros e pedestre com guarda-chuva" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Tempo · Utilidade</span>
-                  <h3>Chuva das 10h às 13h e Prefeitura fechada neste domingo em Canaã</h3>
-                  <p>Previsão de chuva entre 10h e 13h; a Prefeitura de Canaã dos Carajás fica fechada neste domingo.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="vila natalina desfiles natal canaa cidade festa" data-track="noticia-vila-natalina-e-desfiles-de-natal-movimentam-canaa-dos">
-                <span class="ph"><img src="assets/vila-natal.jpg?v=20261223" alt="Vila natalina iluminada à noite, com árvore de Natal verde e arcos de luzes" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>Vila Natalina e desfiles de Natal movimentam Canaã dos Carajás</h3>
-                  <p>A Vila Natalina e os desfiles de Natal movimentam Canaã dos Carajás neste fim de ano.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="parauapebas upa greve justica regional saude" data-track="noticia-parauapebas-upa-nao-para-na-greve-diz-a-justica">
-                <span class="ph"><img src="assets/upa.jpg?v=20261223" alt="Fachada de uma Unidade de Pronto Atendimento, a UPA 24h" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Regional</span>
-                  <h3>Parauapebas: UPA não para na greve, diz a Justiça</h3>
-                  <p>Decisão da Justiça mantém o atendimento da UPA de Parauapebas durante a greve.</p>
-                  <span class="meta"><b>Parauapebas</b> · Edição de 20/12</span>
-                </span>
-              </a>
-              <a class="card" href="#ultimas" data-t="funcel cultura canaa recursos cidade" data-track="noticia-funcel-recursos-para-a-cultura-de-canaa-em-pauta">
-                <span class="ph"><img src="assets/cultura.jpg?v=20261223" alt="Grupo de artistas em apresentação cultural no palco, com música e percussão" /></span>
-                <span class="bd">
-                  <span class="tag line" style="align-self:flex-start">Cidade</span>
-                  <h3>FUNCEL: recursos para a cultura de Canaã em pauta</h3>
-                  <p>Os recursos para a cultura de Canaã dos Carajás estão em pauta na FUNCEL.</p>
-                  <span class="meta"><b>Canaã dos Carajás</b> · Edição de 20/12</span>
-                </span>
-              </a>
-            </div>
-          </section>
-
+          <!-- ÚLTIMAS — grade mista REMOVIDA no refino aprovado em 23/12/2026:
+               a home abre na vista do dia (seção Notícias do Dia, no topo da
+               página) e abaixo dela vêm direto as editorias. -->
           <!-- PUBLICIDADE — TESTE 2: cartão experimental (material de construção) -->
           <article class="loja-teste" data-nome="Constrular Materiais — Loja Exemplo" data-endereco="Av. dos Pioneiros, 856 — Centro, Canaã dos Carajás (PA)" data-mapa-q="Avenida dos Pioneiros, 856, Centro, Canaã dos Carajás, PA" data-mapa-img="assets/mapa-constrular.jpg" data-lat="-6.53946" data-lng="-49.85700" aria-label="Publicidade experimental: Constrular Materiais, loja exemplo. Toque para ver no mapa" data-track-view="loja-constrular-materiais">
             <button type="button" class="ph" aria-label="Ver a Constrular Materiais no mapa" data-track="loja-constrular-materiais-mapa">
@@ -3648,12 +3652,12 @@
           <div class="side-block" aria-label="Mais lidas">
             <h3>+ Lidas</h3>
             <ol class="lidas">
-              <li><a href="#ultimas">
+              <li><a href="#noticias-do-dia">
                 <span class="n">1</span>
                 <img src="assets/emprego-vale.jpg?v=20261223" alt="Complexo de mineração de Carajás, da Vale" />
                 <span class="t"><span class="e">Emprego</span>2 vagas da Vale em Canaã encerram hoje (20)</span>
               </a></li>
-              <li><a href="#ultimas">
+              <li><a href="#noticias-do-dia">
                 <span class="n">2</span>
                 <img src="assets/upa.jpg?v=20261223" alt="Fachada da UPA 24h" />
                 <span class="t"><span class="e">Regional</span>Parauapebas: UPA não para na greve, diz a Justiça</span>
