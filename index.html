@@ -324,7 +324,14 @@
       .dia-data{
         margin:8px 0 0;font-family:"Source Serif 4",serif;font-size:1.05rem;line-height:1.5;color:#fff;
       }
-      .dia-dias{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+      /* fileira do seletor de dias + bloco compacto da Climatempo:
+         no desktop o bloco ocupa o espaço vazio à DIREITA dos botões
+         dos dias (lugar apontado e aprovado pelo dono em 23/12/2026);
+         no celular ele desce para logo abaixo dos botões, sem quebrar
+         a seção. O clique abre o painel interno da previsão completa
+         (data-open-tempo, mesmo comportamento do bloco da lateral). */
+      .dia-topo{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:16px}
+      .dia-dias{display:flex;gap:10px;flex-wrap:wrap;flex:none}
       .dia-btn{
         display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
         min-width:78px;min-height:62px;padding:8px 16px;border-radius:12px;cursor:pointer;font:inherit;
@@ -335,6 +342,34 @@
       .dia-btn:hover{border-color:#ff4d55}
       .dia-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
       .dia-btn[aria-pressed="true"]{background:var(--red-grad);border-color:var(--red)}
+      .dia-tempo{
+        flex:1 1 320px;max-width:520px;margin-left:auto;
+        display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit;
+        background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff;
+        border-radius:12px;padding:9px 14px;min-height:62px;min-width:0;
+      }
+      .dia-tempo:hover{border-color:#ff4d55;background:rgba(255,255,255,.12)}
+      .dia-tempo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      .dia-tempo-icon{
+        flex:none;width:46px;height:46px;border-radius:50%;
+        background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;
+      }
+      .dia-tempo-icon svg{width:28px;height:28px;stroke:#ffd34d;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .dia-tempo-icon svg .fillp{fill:#ffd34d;stroke:none}
+      .dia-tempo-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+      .dia-tempo-local{font-size:.66rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase;line-height:1.2;color:#fff}
+      .dia-tempo-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.15}
+      .dia-tempo-main strong{font-size:1.55rem;font-weight:900;line-height:1;letter-spacing:-.01em}
+      .dia-tempo-main span{font-size:.84rem;font-weight:700;line-height:1.25}
+      .dia-tempo-mm{font-size:.78rem;font-weight:700;line-height:1.3;color:#fff}
+      .dia-tempo-mm .mn{color:#9ec5ff}
+      .dia-tempo-mm .mx{color:#ff8a8f}
+      .dia-tempo-fonte{white-space:nowrap}
+      .dia-tempo-fonte b{color:#ff8a8f}
+      .dia-tempo-seta{flex:none;font-size:1.35rem;font-weight:900;line-height:1;color:#ff4d55}
+      @media(max-width:720px){
+        .dia-tempo{flex:1 1 100%;max-width:none;margin-left:0}
+      }
       .dia-status{margin:14px 0 0;font-size:.86rem;font-weight:700;color:#fff;min-height:1.2em}
       .dia-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:16px}
       @media(min-width:640px){.dia-grid{grid-template-columns:1fr 1fr}}
@@ -1709,7 +1744,7 @@
         .foot-bottom{padding-bottom:calc(var(--radio-h) + 50px)}
       }
 
-      /* ---------- bloco de tempo próprio (lateral, dados Open-Meteo) ---------- */
+      /* ---------- bloco de tempo da lateral (dados da Climatempo) ---------- */
       .tempo-now{
         margin-top:12px;background:var(--navy);color:#fff;border-radius:10px;
         padding:18px 16px 16px;box-shadow:var(--shadow);
@@ -1741,9 +1776,29 @@
       .tempo-grid .v.max{color:#ff8a8f}
       .tempo-grid .v.min{color:#9ec5ff}
       .tempo-msg{margin:0;font-weight:600;font-size:.92rem;line-height:1.5;color:var(--sec);text-align:center;padding:10px 4px}
+      .tempo-fonte{
+        display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+        background:#fff;color:var(--navy);font-weight:900;font-size:.72rem;
+        letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+      }
+      .tempo-fonte b{color:var(--red);letter-spacing:.02em}
+      .tempo-desc{margin:12px 0 0;font-family:"Source Serif 4",serif;font-size:.94rem;line-height:1.5;color:#fff}
+      .tempo-days{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+      .tempo-days li{
+        display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
+        border-radius:8px;padding:8px 12px;font-size:.86rem;
+      }
+      .tempo-days .d{font-weight:900;min-width:74px}
+      .tempo-days .c{flex:1;color:#fff;font-weight:600;line-height:1.3}
+      .tempo-days .mm{font-weight:900;white-space:nowrap}
+      .tempo-days .mm .mn{color:#9ec5ff}
+      .tempo-days .mm .mx{color:#ff8a8f}
       .tempo-cred{margin:10px 0 0;font-size:.74rem;color:var(--muted)}
-      .tempo-cred a{color:var(--red);font-weight:700;text-decoration:none}
-      .tempo-cred a:hover{text-decoration:underline}
+      .tempo-cred button{
+        background:none;border:0;padding:0;cursor:pointer;font:inherit;
+        color:var(--red);font-weight:700;text-decoration:none;
+      }
+      .tempo-cred button:hover{text-decoration:underline}
       .tempo-open{
         display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
         margin-top:14px;cursor:pointer;font:inherit;font-weight:900;font-size:.92rem;
@@ -1753,7 +1808,7 @@
       .tempo-open:hover{background:var(--red-grad-hover)}
       .tempo-open svg{width:20px;height:20px;fill:currentColor;flex:none}
 
-      /* ---------- painel do tempo (AccuWeather) ---------- */
+      /* ---------- painel do tempo (Climatempo) ---------- */
       .tempo-modal{
         position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center;
       }
@@ -1788,14 +1843,46 @@
       }
       .tempo-close:hover{background:var(--red-grad-hover)}
       .tempo-close svg{width:16px;height:16px;fill:currentColor}
-      .tempo-widget{margin-top:18px;display:flex;justify-content:center;min-height:180px}
-      .tempo-widget .aw-widget-36hour{max-width:100%;overflow:hidden}
-      .tempo-widget iframe{max-width:100%}
-      .tempo-loading{
-        align-self:center;text-align:center;color:var(--muted);font-weight:700;font-size:.92rem;
-        padding:34px 12px;
+      .tempo-fonte-painel{
+        display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+        background:var(--navy);color:#fff;font-weight:900;font-size:.72rem;
+        letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
       }
-      .tempo-panel .cred{margin:14px 0 0;font-size:.74rem;color:var(--muted);text-align:center}
+      .tempo-fonte-painel b{color:#ff8a8f;letter-spacing:.02em}
+      .ct-hoje{
+        margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:18px 16px;
+      }
+      .ct-hoje .tempo-main{display:flex;align-items:center;gap:16px}
+      .ct-desc{margin:12px 0 0;font-family:"Source Serif 4",serif;font-size:.96rem;line-height:1.55;color:#fff}
+      .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      @media(min-width:560px){.ct-grid{grid-template-columns:repeat(3,1fr)}}
+      .ct-grid .cell{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px}
+      .ct-grid .k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+      .ct-grid .v{display:block;margin-top:3px;font-size:1.05rem;font-weight:900;line-height:1.3}
+      .ct-grid .v.max{color:#ff8a8f}
+      .ct-grid .v.min{color:#9ec5ff}
+      .ct-titulo{
+        margin:22px 0 10px;font-size:.78rem;font-weight:900;letter-spacing:.13em;
+        text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px;
+      }
+      .ct-titulo::after{content:"";flex:1;height:1px;background:var(--line)}
+      .ct-days{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+      .ct-days li{
+        display:flex;align-items:center;gap:12px;background:var(--surface-2);
+        border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+      }
+      .ct-days .d{min-width:86px}
+      .ct-days .d b{display:block;font-weight:900;font-size:.92rem;line-height:1.2}
+      .ct-days .d span{font-size:.76rem;font-weight:700;color:var(--muted)}
+      .ct-days .c{flex:1;font-size:.88rem;font-weight:600;line-height:1.4;min-width:0}
+      .ct-days .c small{display:block;font-weight:700;color:var(--muted);margin-top:2px}
+      .ct-days .mm{font-weight:900;font-size:1.02rem;white-space:nowrap}
+      .ct-days .mm .mn{color:#2563eb}
+      .ct-days .mm .mx{color:var(--red)}
+      @media (prefers-color-scheme: dark){.ct-days .mm .mn{color:#9ec5ff}.ct-days .mm .mx{color:#ff8a8f}}
+      .tempo-panel .cred{margin:16px 0 0;font-size:.78rem;line-height:1.55;color:var(--muted);text-align:center}
+      .tempo-panel .cred a{color:var(--red);font-weight:800;text-decoration:none}
+      .tempo-panel .cred a:hover{text-decoration:underline}
       body.tempo-open-body{overflow:hidden}
 
       /* ---------- painel de emprego (SINE — Prefeitura de Canaã dos Carajás) ---------- */
@@ -2231,11 +2318,27 @@
       <section class="dia" id="noticias-do-dia" aria-label="Notícias do dia — escolha o dia e veja as notícias de cada edição">
         <h2>Notícias <em>do dia</em></h2>
         <p class="dia-data" id="diaData">Hoje — quarta-feira, 23 de dezembro de 2026</p>
+        <div class="dia-topo">
         <div class="dia-dias" id="diaDias" role="group" aria-label="Escolha o dia das notícias">
           <button type="button" class="dia-btn" data-dia="2026-12-23" aria-pressed="true"><span class="dw">Hoje</span><span class="dn">23</span></button>
           <button type="button" class="dia-btn" data-dia="2026-12-22" aria-pressed="false"><span class="dw">Ter</span><span class="dn">22</span></button>
           <button type="button" class="dia-btn" data-dia="2026-12-21" aria-pressed="false"><span class="dw">Seg</span><span class="dn">21</span></button>
           <button type="button" class="dia-btn" data-dia="2026-12-20" aria-pressed="false"><span class="dw">Dom</span><span class="dn">20</span></button>
+        </div>
+        <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
+             (espaço apontado e aprovado pelo dono em 23/12/2026):
+             dados reais já conferidos — 28°C agora, mín 23° / máx 33°
+             hoje, mesma fonte do bloco da lateral e do painel. O
+             clique abre o painel interno com a previsão completa. -->
+        <button type="button" class="dia-tempo" data-open-tempo data-track="tempo-climatempo-ao-lado-dos-dias" aria-label="Tempo em Canaã dos Carajás agora: 28 graus, sol com muitas nuvens, mínima de 23 e máxima de 33 hoje. Fonte: Climatempo. Toque para ver a previsão completa.">
+          <span class="dia-tempo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
+          <span class="dia-tempo-txt">
+            <span class="dia-tempo-local">Canaã dos Carajás — agora</span>
+            <span class="dia-tempo-main"><strong>28°C</strong><span>Sol com muitas nuvens</span></span>
+            <span class="dia-tempo-mm">Mín <b class="mn">23°</b> · Máx <b class="mx">33°</b> hoje &nbsp;·&nbsp; <span class="dia-tempo-fonte">Fonte: <b>Climatempo</b></span></span>
+          </span>
+          <span class="dia-tempo-seta" aria-hidden="true">›</span>
+        </button>
         </div>
         <p class="dia-status" id="diaStatus" role="status"></p>
         <div class="dia-grid" id="diaGrid">
@@ -3670,15 +3773,37 @@
             </ol>
           </div>
 
-          <div class="side-block tempo" id="tempo" aria-label="Previsão do tempo em Canaã dos Carajás">
+          <div class="side-block tempo" id="tempo" aria-label="Previsão do tempo em Canaã dos Carajás — fonte Climatempo">
             <h3>Tempo em Canaã dos Carajás</h3>
-            <div class="tempo-now" id="tempoNow" aria-live="polite">
-              <p class="tempo-msg">Carregando o tempo de Canaã…</p>
+            <div class="tempo-now" id="tempoNow">
+              <div class="tempo-main">
+                <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
+                <div>
+                  <div class="tempo-temp">28<sup>°C</sup></div>
+                  <div class="tempo-cond">Agora · Sol com muitas nuvens</div>
+                </div>
+              </div>
+              <p class="tempo-desc">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.</p>
+              <div class="tempo-grid">
+                <div class="cell"><span class="k">Máxima hoje</span><span class="v max">33°C</span></div>
+                <div class="cell"><span class="k">Mínima hoje</span><span class="v min">23°C</span></div>
+                <div class="cell"><span class="k">Sensação</span><span class="v">29° a 40°</span></div>
+                <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm</span></div>
+                <div class="cell"><span class="k">Umidade</span><span class="v">51% a 94%</span></div>
+                <div class="cell"><span class="k">Vento</span><span class="v">NE · 6 km/h</span></div>
+              </div>
+              <ul class="tempo-days" aria-label="Próximos dias em Canaã dos Carajás">
+                <li><span class="d">Qui · 24</span><span class="c">Sol com muitas nuvens</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+                <li><span class="d">Sex · 25</span><span class="c">Sol com muitas nuvens</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+                <li><span class="d">Sáb · 26</span><span class="c">Pancadas de chuva à noite</span><span class="mm"><span class="mn">24°</span> / <span class="mx">35°</span></span></li>
+                <li><span class="d">Dom · 27</span><span class="c">Pancadas de chuva à noite</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+              </ul>
+              <span class="tempo-fonte">Fonte: <b>Climatempo</b></span>
             </div>
-            <p class="tempo-cred">Dados: Open-Meteo — alertas oficiais: INMET</p>
+            <p class="tempo-cred">Previsão da <button type="button" data-open-tempo>Climatempo</button> para Canaã dos Carajás (PA), consultada em 23/12/2026 — alertas oficiais: INMET</p>
             <button type="button" class="tempo-open" data-open-tempo>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-              Previsão completa — buscar cidade
+              Previsão completa da Climatempo
             </button>
           </div>
 
@@ -3854,27 +3979,57 @@
       </div>
     </div>
 
-    <!-- PAINEL DO TEMPO — AccuWeather 36 horas (widget do Notícias Maracás,
-         em português, °C, localização pelo IP e busca de cidade).
-         O código é injetado na primeira abertura para o widget nascer
-         já com o painel visível e no tamanho certo da tela. -->
+    <!-- PAINEL DO TEMPO — Climatempo para Canaã dos Carajás (PA).
+         A Climatempo não oferece um quadro incorporável direto para
+         esta página (o selo oficial dela é gerado caso a caso em
+         climatempo.com.br/tempo-no-seu-site), por isso o painel traz
+         os dados reais da página pública da cidade, consultados em
+         23/12/2026, com a fonte creditada e o link oficial abaixo —
+         tudo dentro do portal, no padrão de retenção da casa. -->
     <div class="tempo-modal" id="tempoModal" hidden role="dialog" aria-modal="true" aria-labelledby="tempoTitle">
       <div class="tempo-backdrop" id="tempoBackdrop"></div>
       <div class="tempo-panel" id="tempoPanel">
         <div class="tempo-panel-head">
           <div>
             <h2 id="tempoTitle">Previsão do <em>tempo</em></h2>
-            <p class="sub">Próximas 36 horas na sua cidade — toque no nome da cidade para buscar outra: Canaã, Parauapebas, Marabá, Curionópolis e toda a região.</p>
+            <p class="sub">Canaã dos Carajás (PA) — hoje, quarta-feira, 23 de dezembro de 2026, e os próximos dias, com os dados da Climatempo.</p>
           </div>
           <button type="button" class="tempo-close" id="tempoClose" aria-label="Fechar previsão do tempo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
             Fechar
           </button>
         </div>
-        <div class="tempo-widget" id="tempoWidget">
-          <p class="tempo-loading" id="tempoLoading">Carregando a previsão…</p>
+        <span class="tempo-fonte-painel">Fonte: <b>Climatempo</b></span>
+        <div class="ct-hoje">
+          <div class="tempo-main">
+            <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
+            <div>
+              <div class="tempo-temp">28<sup>°C</sup></div>
+              <div class="tempo-cond">Agora · Sol com muitas nuvens · sensação de 29°C</div>
+            </div>
+          </div>
+          <p class="ct-desc">Hoje será parecido com ontem. Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.</p>
+          <div class="ct-grid">
+            <div class="cell"><span class="k">Máxima hoje</span><span class="v max">33°C</span></div>
+            <div class="cell"><span class="k">Mínima hoje</span><span class="v min">23°C</span></div>
+            <div class="cell"><span class="k">Sensação térmica</span><span class="v">29° a 40°</span></div>
+            <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm · sem chuva</span></div>
+            <div class="cell"><span class="k">Umidade do ar</span><span class="v">51% a 94%</span></div>
+            <div class="cell"><span class="k">Vento</span><span class="v">NE · 6 km/h</span></div>
+            <div class="cell"><span class="k">Rajada</span><span class="v">NE · 28 km/h</span></div>
+            <div class="cell"><span class="k">Sol</span><span class="v">06:02 às 18:33</span></div>
+            <div class="cell"><span class="k">Arco-íris</span><span class="v">Sem probabilidade</span></div>
+          </div>
         </div>
-        <p class="cred">Previsão AccuWeather · em português, em °C</p>
+        <h3 class="ct-titulo">Próximos dias</h3>
+        <ul class="ct-days">
+          <li><span class="d"><b>Quinta</b><span>24 de dezembro</span></span><span class="c">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.<small>Chuva: 0,2 mm · 40% de chance</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+          <li><span class="d"><b>Sexta</b><span>25 de dezembro</span></span><span class="c">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.<small>Chuva: 0,0 mm</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+          <li><span class="d"><b>Sábado</b><span>26 de dezembro</span></span><span class="c">Sol com aumento de nuvens ao longo do dia. À noite ocorrem pancadas de chuva.<small>Chuva: 1,4 mm · 76% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">35°</span></span></li>
+          <li><span class="d"><b>Domingo</b><span>27 de dezembro</span></span><span class="c">Sol e muitas nuvens à tarde. À noite ocorrem pancadas de chuva.<small>Chuva: 2,1 mm · 74% de chance</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+          <li><span class="d"><b>Segunda</b><span>28 de dezembro</span></span><span class="c">Sol com muitas nuvens e períodos de céu nublado. Noite com pancadas de chuva.<small>Chuva: 4,9 mm · 76% de chance</small></span><span class="mm"><span class="mn">22°</span> / <span class="mx">33°</span></span></li>
+        </ul>
+        <p class="cred">Fonte: <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/6439/canaadoscarajas-pa" target="_blank" rel="noopener">Climatempo — Canaã dos Carajás (PA)</a> · Dados consultados em 23 de dezembro de 2026, às 11h57 (horário de Belém), na página pública da Climatempo. A previsão muda ao longo do dia: confira a página da fonte para a atualização mais recente.</p>
       </div>
     </div>
 
@@ -4619,7 +4774,7 @@
               <h4>Quais dados são tratados</h4>
               <ul>
                 <li><strong>Dados que você envia:</strong> nome, telefone e o conteúdo da mensagem quando você fala com o Observatório pelos canais oficiais — sugestão de pauta, pedido de correção, contato comercial ou exercício de direitos.</li>
-                <li><strong>Dados dos serviços incorporados:</strong> os players de vídeo e de TV ao vivo (YouTube), o mapa e as rotas (OpenStreetMap), a previsão do tempo (AccuWeather) e a rádio são serviços de terceiros exibidos dentro do portal; ao usá-los, esses serviços podem coletar dados de navegação conforme as políticas de privacidade deles.</li>
+                <li><strong>Dados dos serviços incorporados:</strong> os players de vídeo e de TV ao vivo (YouTube), o mapa e as rotas (OpenStreetMap) e a rádio são serviços de terceiros exibidos dentro do portal; ao usá-los, esses serviços podem coletar dados de navegação conforme as políticas de privacidade deles. A previsão do tempo exibida no portal traz os dados públicos da Climatempo para Canaã dos Carajás (PA), sem incorporação do site dela e sem envio da sua localização.</li>
                 <li><strong>Localização:</strong> somente quando você toca em “Como chegar” e autoriza no seu aparelho. A localização é usada na hora, para traçar a rota até o endereço, e não fica guardada no portal.</li>
                 <li><strong>Este portal não tem cadastro de leitor</strong> e não pede CPF, senha ou código de verificação em nenhuma tela.</li>
               </ul>
@@ -4664,7 +4819,7 @@
               <p>O Observatório Online poderá, a qualquer tempo e a seu critério, deixar qualquer conteúdo fora de sua página na internet ou excluir, parcial ou integralmente, qualquer conteúdo disponibilizado por leitores ou por articulistas de fora de sua equipe caso esse material seja interpretado como contrário às normas legais em vigor, às presentes regras ou em razão de denúncias, sem que isso produza qualquer responsabilidade ao Observatório Online ou direito ao usuário.</p>
               <p>O Observatório Online se reserva o direito de reproduzir e publicar fotos, áudios e vídeos (trechos ou a íntegra) ou textos (trechos ou a íntegra) de articulistas de fora de sua equipe a qualquer momento.</p>
               <p>O conteúdo jornalístico do portal é feito para leitura e compartilhamento com crédito ao Observatório Online. O uso comercial de textos, fotos, vídeos e infográficos segue as regras da seção <a href="#doc-reproducao" data-doc-jump="doc-reproducao">Reprodução de Material</a>.</p>
-              <p>Serviços de terceiros exibidos dentro do portal — como os players do YouTube, o mapa do OpenStreetMap, a previsão do AccuWeather e os sites oficiais abertos pelos cartões de serviços — têm termos e políticas próprios, que valem dentro daqueles serviços.</p>
+              <p>Serviços de terceiros exibidos dentro do portal — como os players do YouTube, o mapa do OpenStreetMap e os sites oficiais abertos pelos cartões de serviços — têm termos e políticas próprios, que valem dentro daqueles serviços. A previsão do tempo reproduz os dados públicos da Climatempo para Canaã dos Carajás (PA), com crédito à fonte.</p>
               <p>O Observatório Online se reserva o direito de modificar as regras de uso a qualquer momento, sob seu exclusivo critério. Vale sempre a versão publicada nesta página.</p>
               <p class="atualizado">Última atualização: 20 de dezembro de 2026.</p>
             </div>
@@ -4679,7 +4834,7 @@
               <ul>
                 <li><strong>YouTube (Google):</strong> os players de vídeo e os canais de TV ao vivo podem usar cookies do Google quando você dá o play;</li>
                 <li><strong>OpenStreetMap e OSRM:</strong> o mapa e o cálculo de rotas do “Como chegar” são carregados desses serviços;</li>
-                <li><strong>AccuWeather:</strong> a previsão do tempo usa a sua localização aproximada (pelo endereço de conexão) para mostrar a cidade certa;</li>
+                <li><strong>Climatempo:</strong> a previsão do tempo do portal é a de Canaã dos Carajás (PA), com os dados públicos da Climatempo exibidos aqui dentro — o portal não envia a sua localização para esse serviço;</li>
                 <li><strong>Rádio e transmissões:</strong> os players de áudio e vídeo podem guardar preferências no seu aparelho para continuar de onde parou.</li>
               </ul>
               <p>Esses cookies pertencem a cada serviço e seguem as políticas de privacidade deles — o Observatório não tem acesso ao conteúdo desses arquivos.</p>
@@ -6178,60 +6333,19 @@
       })();
     </script>
     <script>
-      // Painel do tempo: o botão TEMPO (menu) e o botão da lateral abrem
-      // um painel responsivo com o widget AccuWeather "36 horas" do
-      // Notícias Maracás — mesmo código do blog: português, °C,
-      // localização pelo IP do visitante e busca de cidade.
-      // O código só é injetado na primeira abertura, com o painel já
-      // visível, para o widget medir a tela certa (celular, PC ou TV).
+      // Painel do tempo: o botão TEMPO (menu), o crédito da fonte e o
+      // botão da lateral abrem o painel interno com a previsão da
+      // Climatempo para Canaã dos Carajás (PA) — hoje e os próximos
+      // dias, com a fonte creditada dentro do próprio painel
+      // (retenção: nada sai do portal para ver a previsão).
       (function(){
         var modal = document.getElementById('tempoModal');
         if (!modal) return;
         var panel = document.getElementById('tempoPanel');
         var backdrop = document.getElementById('tempoBackdrop');
         var closeBtn = document.getElementById('tempoClose');
-        var box = document.getElementById('tempoWidget');
-        var loading = document.getElementById('tempoLoading');
-        var loaded = false;
         var lastFocus = null;
         var lastScrollY = 0;
-
-        function loadWidget(){
-          if (loaded) return;
-          loaded = true;
-          var w = document.createElement('div');
-          w.id = 'awtd1451915897833';
-          w.className = 'aw-widget-36hour';
-          w.setAttribute('data-locationkey', '');
-          w.setAttribute('data-unit', 'c');
-          w.setAttribute('data-language', 'pt');
-          w.setAttribute('data-useip', 'true');
-          w.setAttribute('data-uid', 'awtd1451915897833');
-          w.setAttribute('data-editlocation', 'true');
-          box.appendChild(w);
-          var s = document.createElement('script');
-          s.type = 'text/javascript';
-          s.src = 'https://oap.accuweather.com/launch.js';
-          s.onload = function(){
-            // O widget substitui/preenche a div; some com o "carregando"
-            // assim que houver conteúdo visível, com teto de espera.
-            var tries = 0;
-            var timer = setInterval(function(){
-              tries++;
-              if ((w.children && w.children.length) || tries > 20){
-                clearInterval(timer);
-                if (loading) loading.remove();
-              }
-            }, 500);
-          };
-          s.onerror = function(){
-            if (loading) loading.textContent = 'Não foi possível carregar a previsão agora. Feche e tente de novo em instantes — o tempo de Canaã segue na lateral da página.';
-            loaded = false;
-            w.remove();
-            s.remove();
-          };
-          box.appendChild(s);
-        }
 
         function openTempo(ev){
           if (ev) ev.preventDefault();
@@ -6240,7 +6354,6 @@
           modal.hidden = false;
           document.body.classList.add('tempo-open-body');
           panel.scrollTop = 0;
-          loadWidget();
           closeBtn.focus();
         }
         function closeTempo(){
@@ -6476,92 +6589,6 @@
           else
             setStatus('Não foi possível gerar o documento agora. Tente de novo em instantes.');
         });
-      })();
-    </script>
-    <script>
-      // Bloco de tempo próprio da lateral: dados ao vivo da API gratuita
-      // Open-Meteo (sem chave) para Canaã dos Carajás — PA.
-      (function () {
-        var box = document.getElementById('tempoNow');
-        if (!box) return;
-
-        var ICONS = {
-          sol: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" class="fillp"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>',
-          solNuvem: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg>',
-          nuvem: '<svg viewBox="0 0 24 24" class="cloudy" aria-hidden="true"><path d="M7 19.5h10.2a4.3 4.3 0 0 0 .8-8.5A6.2 6.2 0 0 0 6 12.6 3.6 3.6 0 0 0 7 19.5z"/></svg>',
-          nevoeiro: '<svg viewBox="0 0 24 24" class="cloudy" aria-hidden="true"><path d="M7 15.5h10.2a4.3 4.3 0 0 0 .8-8.5A6.2 6.2 0 0 0 6 8.6 3.6 3.6 0 0 0 7 15.5z"/><path d="M5 19h14M7.5 22h9"/></svg>',
-          chuva: '<svg viewBox="0 0 24 24" class="rainy" aria-hidden="true"><path d="M7 14.5h10.2a4.3 4.3 0 0 0 .8-8.5A6.2 6.2 0 0 0 6 7.6 3.6 3.6 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 2.5M13 17.5l-1 2.5M17.5 17.5l-1 2.5"/></svg>',
-          tempestade: '<svg viewBox="0 0 24 24" class="stormy" aria-hidden="true"><path d="M7 14h10.2a4.3 4.3 0 0 0 .8-8.5A6.2 6.2 0 0 0 6 7.1 3.6 3.6 0 0 0 7 14z"/><path d="M12.6 14.5l-2.3 3.6h2l-1.2 3.4 3.4-4.4h-2.1l1.5-2.6z"/></svg>',
-          neve: '<svg viewBox="0 0 24 24" class="cloudy" aria-hidden="true"><path d="M7 14.5h10.2a4.3 4.3 0 0 0 .8-8.5A6.2 6.2 0 0 0 6 7.6 3.6 3.6 0 0 0 7 14.5z"/><path d="M8.5 18.5h.01M13 18.5h.01M17.5 18.5h.01M10.8 21.5h.01M15.3 21.5h.01"/></svg>'
-        };
-
-        // Códigos WMO (weather_code) → descrição em português + ícone
-        function condicao(code) {
-          switch (code) {
-            case 0: return { t: 'Céu limpo', i: 'sol' };
-            case 1: return { t: 'Quase limpo', i: 'sol' };
-            case 2: return { t: 'Parcialmente nublado', i: 'solNuvem' };
-            case 3: return { t: 'Nublado', i: 'nuvem' };
-            case 45: case 48: return { t: 'Nevoeiro', i: 'nevoeiro' };
-            case 51: return { t: 'Garoa leve', i: 'chuva' };
-            case 53: return { t: 'Garoa', i: 'chuva' };
-            case 55: return { t: 'Garoa forte', i: 'chuva' };
-            case 56: case 57: return { t: 'Garoa congelante', i: 'chuva' };
-            case 61: return { t: 'Chuva fraca', i: 'chuva' };
-            case 63: return { t: 'Chuva moderada', i: 'chuva' };
-            case 65: return { t: 'Chuva forte', i: 'chuva' };
-            case 66: case 67: return { t: 'Chuva congelante', i: 'chuva' };
-            case 71: return { t: 'Neve fraca', i: 'neve' };
-            case 73: return { t: 'Neve', i: 'neve' };
-            case 75: return { t: 'Neve forte', i: 'neve' };
-            case 77: return { t: 'Granizo fino', i: 'neve' };
-            case 80: return { t: 'Pancadas leves', i: 'chuva' };
-            case 81: return { t: 'Pancadas de chuva', i: 'chuva' };
-            case 82: return { t: 'Pancadas fortes', i: 'chuva' };
-            case 85: case 86: return { t: 'Pancadas de neve', i: 'neve' };
-            case 95: return { t: 'Tempestade', i: 'tempestade' };
-            case 96: case 99: return { t: 'Tempestade com granizo', i: 'tempestade' };
-            default: return { t: 'Tempo firme', i: 'solNuvem' };
-          }
-        }
-
-        function falha() {
-          box.innerHTML = '<p class="tempo-msg">Previsão indisponível no momento</p>';
-        }
-
-        var url = 'https://api.open-meteo.com/v1/forecast?latitude=-6.4969&longitude=-49.7157&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FBelem';
-
-        fetch(url)
-          .then(function (r) {
-            if (!r.ok) throw new Error('http ' + r.status);
-            return r.json();
-          })
-          .then(function (d) {
-            var c = d && d.current;
-            var dy = d && d.daily;
-            if (!c || !dy || typeof c.temperature_2m !== 'number') { falha(); return; }
-            var cond = condicao(c.weather_code);
-            var temp = Math.round(c.temperature_2m);
-            var max = Math.round(dy.temperature_2m_max[0]);
-            var min = Math.round(dy.temperature_2m_min[0]);
-            var umid = Math.round(c.relative_humidity_2m);
-            var vento = Math.round(c.wind_speed_10m);
-            box.innerHTML =
-              '<div class="tempo-main">' +
-                '<span class="tempo-icon">' + ICONS[cond.i] + '</span>' +
-                '<div>' +
-                  '<div class="tempo-temp">' + temp + '<sup>°C</sup></div>' +
-                  '<div class="tempo-cond">' + cond.t + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="tempo-grid">' +
-                '<div class="cell"><span class="k">Máxima hoje</span><span class="v max">' + max + '°C</span></div>' +
-                '<div class="cell"><span class="k">Mínima hoje</span><span class="v min">' + min + '°C</span></div>' +
-                '<div class="cell"><span class="k">Umidade</span><span class="v">' + umid + '%</span></div>' +
-                '<div class="cell"><span class="k">Vento</span><span class="v">' + vento + ' km/h</span></div>' +
-              '</div>';
-          })
-          .catch(falha);
       })();
     </script>
     <script>
