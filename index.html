@@ -549,7 +549,7 @@
          PRETA DOS DOIS OLHOS"); boca em seta de compartilhar
          VERMELHA #E02028 sob os olhos; NLINE em #E02028. A
          leitura continua inteira: OBSERVATÓRIO ONLINE. */
-      .tv-frame{position:relative;aspect-ratio:16/9;background:var(--navy);flex:none}
+      .tv-frame{position:relative;aspect-ratio:16/9;background:var(--navy);flex:none;overflow:hidden;min-height:300px}
       .tv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--navy)}
       /* o letreiro travado entra como IMAGEM (a arte oficial do
          Giovani, com os olhinhos entre o I e o N na distância
@@ -596,6 +596,7 @@
         background:linear-gradient(135deg,#0d1838 0%,#13235c 55%,var(--navy) 100%);
       }
       .tv-fallback[hidden]{display:none}
+      .tv-fallback .tv-brand-wrap{width:min(82%,460px)}
       .tv-fallback p{margin:0;font-weight:700;font-size:.95rem;line-height:1.5;max-width:460px;color:#fff}
       .tv-fallback button{
         background:#E02028;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:900;
@@ -4752,8 +4753,8 @@
           <div class="tv-fallback" id="tvFallback" hidden>
             <div class="tv-brand-wrap">
               <img class="tv-brand-img" src="assets/letreiro-olhos-transparente.png" alt="Observatório Online" />
-              <span class="tv-led" aria-hidden="true"></span>
             </div>
+            <span class="tv-led" aria-hidden="true"></span>
             <p id="tvFallbackTxt">Esse canal não está ao vivo agora.</p>
             <button type="button" id="tvRetry">Tentar de novo</button>
           </div>
@@ -7025,6 +7026,7 @@
         // estado do player ligado à API do YouTube
         var tvPlayer = null;
         var tvErrosSeguidos = 0; // erros da API nesta abertura (1 recarga antes da tela offline)
+        var tvDireto = false; // modo direto (sem API) — correção de 23/12/2026
         var tvModo = 'live'; // 'live' | 'offline'
         var tvSeq = 0;       // invalida vigias/tentativas antigas
         var tvFrameCarregou = false; // o iframe disparou "load"
@@ -7154,6 +7156,42 @@
           }
           setTimeout(function(){ checar(1); }, 6000);
         }
+        function liveUrlDireto(id){
+          // Embed SEM a API do YouTube (sem enablejsapi): quem decide
+          // se está ao vivo é o próprio player oficial.
+          return 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(id) + '&autoplay=1&mute=1&playsinline=1&rel=0';
+        }
+        function carregarDireto(){
+          // CORREÇÃO DE 23/12/2026 (teste do dono na Smart TV LG):
+          // a CNN Brasil, ao vivo 24h, caía na tela "Esse canal não
+          // está ao vivo agora" e o botão de recarregar repetia a
+          // MESMA checagem da API — "a janela não sobe", nas palavras
+          // dele. A API do YouTube (YT.Player) erra a leitura da live
+          // em TVs e navegadores que a carregam mal, e o erro virava
+          // sentença de "fora do ar". Modo direto: o iframe carrega o
+          // embed oficial SEM a API por cima; carregou, o player é
+          // revelado e o visitante fica com o player do YouTube —
+          // se o canal estiver fora do ar de verdade, quem mostra é
+          // o próprio YouTube, não um veredito nosso errado. A tela
+          // offline da casa fica só para o iframe que nem carrega.
+          if (!atual) return;
+          tvDireto = true;
+          tvModo = 'live';
+          tvRevelado = false;
+          tvFrameCarregou = false;
+          if (timer){ clearTimeout(timer); timer = null; }
+          if (loading) loading.hidden = false;
+          if (fallback) fallback.hidden = true;
+          destruirPlayerTv();
+          novoFrameTv(liveUrlDireto(atual.channel));
+          frame.title = 'Player ao vivo — ' + atual.name;
+          timer = setTimeout(function(){
+            timer = null;
+            if (!atual || tvModo !== 'live' || tvRevelado) return;
+            if (tvFrameCarregou){ esconderTelaTv(); return; }
+            mostrarOfflineTv();
+          }, 15000);
+        }
         function ligarApiTv(){
           // Liga o player à API oficial do YouTube (a mesma já
           // carregada pelo módulo de vídeos da página) para ouvir o
@@ -7219,6 +7257,10 @@
                       }, 3000);
                       return;
                     }
+                    // 2ª falha da API: em vez da tela offline, entra o
+                    // MODO DIRETO (correção de 23/12/2026) — a API
+                    // errou a leitura; o embed puro decide.
+                    if (!tvDireto){ carregarDireto(); return; }
                     trocarParaRecentesTv();
                   }
                 }});
@@ -7307,6 +7349,7 @@
           modal.hidden = false;
           document.body.classList.add('tv-open');
           tvErrosSeguidos = 0;
+          tvDireto = false;
           carregar();
           closeBtn.focus();
         }
@@ -7327,8 +7370,8 @@
         });
         // (o evento "load" do iframe é ligado em novoFrameTv/
         // aoCarregarFrameTv, porque o iframe é recriado a cada carga)
-        if (retry) retry.addEventListener('click', function(){ tvErrosSeguidos = 0; carregar(); });
-        if (reloadBtn) reloadBtn.addEventListener('click', function(){ tvErrosSeguidos = 0; carregar(); });
+        if (retry) retry.addEventListener('click', function(){ tvErrosSeguidos = 0; carregarDireto(); });
+        if (reloadBtn) reloadBtn.addEventListener('click', function(){ tvErrosSeguidos = 0; carregarDireto(); });
         // Som no primeiro toque DENTRO do player: clicar/tocar no
         // iframe do YouTube move o foco para dentro dele (a janela
         // do portal "desfoca" e o elemento ativo vira o iframe) —
