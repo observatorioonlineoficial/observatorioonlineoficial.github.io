@@ -2464,6 +2464,14 @@
             <span class="nm">CazéTV</span><span class="hd">@CazeTV</span>
           </button>
         </div>
+
+        <h3 class="tv-group">Mundo e Ciência</h3>
+        <div class="tv-grid">
+          <button type="button" class="tv-card" data-open-tv data-tv-name="NASA" data-tv-channel="UCLA_DiR1FfKNvjuUpBHmylQ" data-tv-handle="@NASA" data-tv-logo="assets/tv-nasa.jpg?v=20261223" data-tv-desc="A NASA ao vivo: a transmissão oficial da Estação Espacial Internacional (ISS) e as missões da agência espacial americana, no player oficial do canal no YouTube. Canal incluído por escolha do dono do portal em 23/12/2026 — \"o melhor canal\"." aria-label="Assistir à NASA ao vivo dentro do portal" data-track="tv-nasa">
+            <img src="assets/tv-nasa.jpg?v=20261223" alt="Logomarca da NASA" loading="lazy" />
+            <span class="nm">NASA</span><span class="hd">@NASA</span>
+          </button>
+        </div>
       </section>
 
       <!-- SERVIÇOS PÚBLICOS — grupo próprio: os atalhos abrem o PAINEL
@@ -7071,6 +7079,8 @@
         var tvLiveIds = {
           "UCuiLR4p6wQ3xLEm15pEn1Xw": "gLXUmwJnF94",
           "UCvdwhh_fDyWccR42-rReZLw": "63Rtkm_wauk",
+          "UC7MUmXqD_kEChxYFME0bdtg": "pKa1cybPt2c",
+          "UCLA_DiR1FfKNvjuUpBHmylQ": "-7rurBIgjgw",
           "UCP391YRAjSOdM_bwievgaZA": "eTz4XgOQaAE",
           "UC376n347Ob5Lwzq2WGzF1AA": "jzcjSNE12Fg",
           "UCd7VVhgnd2eCv9JEghvR_1w": "DbVKga4v8II",
@@ -7108,8 +7118,7 @@
           "UCgxHcOl2hA1It6QOfOLyJLA": true,
           "UCumKvcgpO2MCQ45pi-fXf_g": true,
           "UCyHK5OwqtBksa0ItQRG1uVA": true,
-          "UC7MUmXqD_kEChxYFME0bdtg": true,
-          "UCTmPSGit7YcUlq9Z6Xprwiw": true,
+                    "UCTmPSGit7YcUlq9Z6Xprwiw": true,
           "UCKdKqdPhuSzEmiYiM1bQ89w": true,
           "UCFbCGwTBgfVIH57zepBJekg": true,
           "UC1kilS1DdyYOEGItHPRukBw": true,
@@ -7143,6 +7152,17 @@
           // som: nasce mudo (mute=1) para tocar em qualquer
           // navegador; a API liga o som a 10% onde permitido.
           return 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+        }
+        function videoUrlPuroTv(videoId){
+          // PLAYER PURO (5a correcao, 23/12/2026): o embed pelo ID
+          // real SEM a API do YouTube por cima — exatamente o
+          // codigo de incorporacao que o dono trouxe e que tocou
+          // na pagina de teste do proprio dominio (CNN e SBT News).
+          // A camada da API segurava o SBT News no "Carregando..."
+          // dentro do portal; sem ela, quem manda e o player
+          // oficial. Nasce mudo (mute=1) e o som o visitante liga
+          // no botao do proprio player — regra anti-susto do dono.
+          return 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&mute=1&playsinline=1&rel=0';
         }
         function capturarIdLiveTv(){
           // Lê o video_id que o player oficial resolveu a partir
@@ -7451,9 +7471,7 @@
             if (tvFrameCarregou){ esconderTelaTv(); return; }
             if (tvSemRota < 1){
               tvSemRota++;
-              if (tvDireto) carregarDireto();
-              else if (tvVeioDeId) carregar();
-              else carregarResolucaoTv();
+              carregar();
               return;
             }
             if (loading){
@@ -7499,9 +7517,8 @@
             if (loading) loading.hidden = false;
             if (fallback) fallback.hidden = true;
             destruirPlayerTv();
-            novoFrameTv(videoUrlDireto(vid));
+            novoFrameTv(videoUrlPuroTv(vid));
             frame.title = 'Player ao vivo — ' + atual.name;
-            ligarApiTv();
             armarVigiaCargaTv();
             return;
           }
@@ -7580,8 +7597,8 @@
         });
         // (o evento "load" do iframe é ligado em novoFrameTv/
         // aoCarregarFrameTv, porque o iframe é recriado a cada carga)
-        if (retry) retry.addEventListener('click', function(){ tvErrosSeguidos = 0; tvSemRota = 0; if (atual) delete tvLiveIds[atual.channel]; carregar(); });
-        if (reloadBtn) reloadBtn.addEventListener('click', function(){ tvErrosSeguidos = 0; tvSemRota = 0; if (atual) delete tvLiveIds[atual.channel]; carregar(); });
+        if (retry) retry.addEventListener('click', function(){ tvErrosSeguidos = 0; tvSemRota = 0; carregar(); });
+        if (reloadBtn) reloadBtn.addEventListener('click', function(){ tvErrosSeguidos = 0; tvSemRota = 0; carregar(); });
         // Som no primeiro toque DENTRO do player: clicar/tocar no
         // iframe do YouTube move o foco para dentro dele (a janela
         // do portal "desfoca" e o elemento ativo vira o iframe) —
