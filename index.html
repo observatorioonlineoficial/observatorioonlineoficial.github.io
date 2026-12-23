@@ -382,11 +382,15 @@
          superior vermelha e a tipografia do contador original. */
       .dia-topo .totalizador{
         flex:0 1 178px;max-width:190px;min-width:148px;margin:0;
-        display:flex;align-items:center;justify-content:center;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
         padding:6px 12px;text-align:center;
         background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);
         border-top:5px solid var(--red);border-radius:12px;box-shadow:none;
       }
+      /* rótulo VISITANTES acima do número (acréscimo autorizado em
+         23/12/2026): pequeno, em caixa alta, discreto, no mesmo
+         padrão tipográfico dos rótulos da faixa (.tot-lbl) */
+      .dia-topo .totalizador .tot-lbl{font-size:.6rem;letter-spacing:.14em;line-height:1.1;margin:0 0 3px}
       .dia-topo .totalizador .tot-num{font-size:1.6rem;margin:0;white-space:nowrap}
       /* FAIXA DOS DIAS EM UMA LINHA SÓ NO CELULAR (correção de
          23/12/2026): abaixo de 900px nada mais ocupa a largura
@@ -402,6 +406,7 @@
         .dia-btn{min-width:56px;padding:8px 8px}
         .dia-btn .dn{font-size:1.25rem}
         .dia-topo .totalizador{flex:0 1 138px;min-width:0;max-width:none;padding:6px 8px}
+        .dia-topo .totalizador .tot-lbl{font-size:.55rem}
         .dia-topo .totalizador .tot-num{font-size:1.3rem}
         .dia-tempo{flex:1 1 auto;min-width:0;gap:10px;padding:8px 12px}
         .dia-tempo-icon{width:38px;height:38px}
@@ -418,6 +423,7 @@
         .dia-btn .dw{font-size:.56rem;letter-spacing:.05em}
         .dia-btn .dn{font-size:1.08rem}
         .dia-topo .totalizador{flex:0 0 auto;padding:4px 8px;border-radius:10px}
+        .dia-topo .totalizador .tot-lbl{font-size:.5rem;letter-spacing:.1em;margin-bottom:2px}
         .dia-topo .totalizador .tot-num{font-size:1rem}
         .dia-tempo{flex:0 1 auto;gap:6px;padding:6px 8px;min-height:52px;border-radius:10px}
         .dia-tempo-icon{width:30px;height:30px}
@@ -435,6 +441,7 @@
         .dia-btn .dw{font-size:.5rem;letter-spacing:.03em}
         .dia-btn .dn{font-size:.98rem}
         .dia-topo .totalizador{padding:4px 6px}
+        .dia-topo .totalizador .tot-lbl{font-size:.46rem;letter-spacing:.08em}
         .dia-topo .totalizador .tot-num{font-size:.88rem}
         .dia-tempo{gap:5px;padding:5px 7px;min-height:48px}
         .dia-tempo-icon{width:24px;height:24px}
@@ -2399,10 +2406,12 @@
              de Giovani (número histórico do contador do Notícias Maracás,
              somado ao Observatório Online). Na faixa dos dias, entre os
              botões dos dias e o bloco da Climatempo, na mesma linha:
-             bloco compacto, só com o número (decisão do dono em
-             23/12/2026). Número, animação e contagem intactos
+             bloco compacto, com o rótulo VISITANTES acima do número
+             (acréscimo autorizado pelo dono em 23/12/2026). Número,
+             animação e contagem intactos
              (base 972.779 + CounterAPI — ver o script do contador). -->
         <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
+          <div class="tot-lbl">Visitantes</div>
           <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
         </div>
         <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
@@ -2481,7 +2490,7 @@
             </span>
           </a>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="ipca-15 previa inflacao economia" data-track="noticia-do-dia-ipca-15-a-previa-da-inflacao">
-            <span class="ph"><img src="assets/supermercado.jpg?v=20261223" alt="Corredor de supermercado, com prateleiras cheias e um carrinho de compras" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
+            <span class="ph"><img src="assets/precos-caixa.jpg?v=20261223" alt="Corredor de supermercado, com prateleiras cheias e um carrinho de compras" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
               <span class="tag line" style="align-self:flex-start">Economia</span>
               <h3>IPCA-15: a prévia da inflação</h3>
