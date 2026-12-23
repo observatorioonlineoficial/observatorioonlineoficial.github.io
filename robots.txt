@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://agazetadiaria.com.br/sitemap.xml
+Sitemap: https://agazetadiaria.com.br/sitemap-noticias.xml
