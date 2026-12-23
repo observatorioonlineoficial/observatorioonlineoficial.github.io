@@ -5897,11 +5897,16 @@
           return d;
         }
 
-        // Origem do compartilhamento (regra do portal): notícia COM
-        // vídeo compartilha a partir do YouTube (o link do vídeo);
-        // notícia SEM vídeo compartilha a partir do Instagram
-        // (o perfil @observatoriobrazil). Vale para WhatsApp, Telegram,
-        // Facebook, X, Bluesky, LinkedIn e o botão de e-mail.
+        // Origem do compartilhamento (CORREÇÃO do Giovani, 23/12/2026
+        // 20:36): TODA matéria compartilha o link DELA no portal —
+        // https://agazetadiaria.com.br/noticias/<slug>.html — em
+        // todos os botões (WhatsApp, Telegram, Facebook, X, Bluesky,
+        // LinkedIn e e-mail). NUNCA o perfil do Instagram nem o
+        // YouTube: o portal é o centro da distribuição e quem recebe
+        // o compartilhamento cai no portal. Se a página da matéria
+        // ainda não existir, o link cai para a página inicial do
+        // portal (nunca para fora). O slug é derivado do título com
+        // a mesma regra usada para nomear as páginas das matérias.
         // REGRA PERMANENTE DO PORTAL (21/12/2026): TODA fileira de
         // compartilhar contém as 6 redes do Observatório — Instagram,
         // Bluesky, X, YouTube, TikTok e Facebook — com as logomarcas
@@ -5910,27 +5915,38 @@
         // intent oficial de compartilhar; Instagram, YouTube e
         // TikTok não têm compartilhamento web — nesses três, o botão
         // leva ao perfil/canal oficial do Observatório.
-        var YT_VIDEO_URL = 'https://www.youtube.com/watch?v=3FxwRB7WOzg';
-        var IG_URL = 'https://www.instagram.com/observatoriobrazil';
+        var PORTAL_BASE = 'https://agazetadiaria.com.br';
+        function slugDaMateria(titulo){
+          return (titulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        }
         function setShare(titulo, comVideo){
-          var origem = comVideo ? YT_VIDEO_URL : IG_URL;
-          var texto = encodeURIComponent(titulo + ' — Observatório Online');
-          var alvo = encodeURIComponent(origem);
-          var wa = document.getElementById('shareWa');
-          var tg = document.getElementById('shareTg');
-          var fb = document.getElementById('shareFb');
-          var x = document.getElementById('shareX');
-          var bsky = document.getElementById('shareBsky');
-          var li = document.getElementById('shareIn');
-          var mail = document.getElementById('shareMail');
-          if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
-          if (tg) tg.href = 'https://t.me/share/url?url=' + alvo + '&text=' + texto;
-          if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + alvo + '&quote=' + texto;
-          if (x) x.href = 'https://x.com/intent/tweet?text=' + texto + '&url=' + alvo;
-          if (bsky) bsky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
-          if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + alvo;
-          if (mail) mail.href = 'mailto:?subject=' + texto + '&body=' +
-            encodeURIComponent(titulo + '\n\n' + origem + '\n\nObservatório Online — Canaã dos Carajás (PA)');
+          var slug = slugDaMateria(titulo);
+          var urlMateria = slug ? PORTAL_BASE + '/noticias/' + slug + '.html' : PORTAL_BASE + '/';
+          function aplicar(origem){
+            var texto = encodeURIComponent(titulo + ' — Observatório Online');
+            var alvo = encodeURIComponent(origem);
+            var wa = document.getElementById('shareWa');
+            var tg = document.getElementById('shareTg');
+            var fb = document.getElementById('shareFb');
+            var x = document.getElementById('shareX');
+            var bsky = document.getElementById('shareBsky');
+            var li = document.getElementById('shareIn');
+            var mail = document.getElementById('shareMail');
+            if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
+            if (tg) tg.href = 'https://t.me/share/url?url=' + alvo + '&text=' + texto;
+            if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + alvo + '&quote=' + texto;
+            if (x) x.href = 'https://x.com/intent/tweet?text=' + texto + '&url=' + alvo;
+            if (bsky) bsky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
+            if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + alvo;
+            if (mail) mail.href = 'mailto:?subject=' + texto + '&body=' +
+              encodeURIComponent(titulo + '\n\n' + origem + '\n\nObservatório Online — Canaã dos Carajás (PA)');
+          }
+          aplicar(urlMateria);
+          if (slug && window.fetch){
+            fetch(urlMateria, { method: 'HEAD' }).then(function(r){
+              if (!r.ok) aplicar(PORTAL_BASE + '/');
+            }).catch(function(){});
+          }
         }
 
         function openReader(el){
