@@ -2321,7 +2321,7 @@
           <button type="button" class="dia-btn" data-dia="2026-12-21" aria-pressed="false"><span class="dw">Seg</span><span class="dn">21</span></button>
           <button type="button" class="dia-btn" data-dia="2026-12-20" aria-pressed="false"><span class="dw">Dom</span><span class="dn">20</span></button>
         </div>
-        <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
+        <!-- TOTALIZADOR (audiência acumulada) — número consolidado pela redação; o totalizador fica na faixa dos botões dos dias, ao lado do bloco do Climatempo. Atualização: se a contagem voltar a 0 e NUNCA mais voltar a 972.779, o problema é no script de animação do rodapé da página (script logo após a seção) — que já deixa o valor final escrito no HTML para não ficar tela em branco. --> <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani"> <span class="tot-lbl">Audiência acumulada</span> <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div> <div class="tot-unit">visualizações</div> <p class="tot-sub">nos veículos de Giovani — Notícias Maracás + Observatório Online</p> </div> <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
              (espaço apontado e aprovado pelo dono em 23/12/2026):
              dados reais já conferidos — 28°C agora, mín 23° / máx 33°
              hoje, mesma fonte do bloco da lateral e do painel. O
@@ -3762,17 +3762,7 @@
             <p class="votou" id="votouMsg" role="status"></p>
           </div>
 
-          <!-- TOTALIZADOR DE AUDIÊNCIA — trajetória acumulada dos veículos
-               de Giovani (número histórico do contador do Notícias Maracás,
-               somado ao Observatório Online); fica junto ao espaço
-               publicitário da lateral, onde o anunciante olha. -->
-          <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani">
-            <span class="tot-lbl">Audiência acumulada</span>
-            <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
-            <div class="tot-unit">visualizações</div>
-            <p class="tot-sub">nos veículos de Giovani — Notícias Maracás + Observatório Online</p>
-          </div>
-
+          
           <!-- PUBLICIDADE — TESTE 4 (lateral): cartão experimental (loja de roupas) -->
           <article class="loja-teste loja-teste--side" data-nome="Moda Canaã Roupas — Loja Exemplo" data-endereco="Av. Weyne Cavalcante, 2075 — Centro, Canaã dos Carajás (PA)" data-mapa-q="Avenida Weyne Cavalcante, 2075, Centro, Canaã dos Carajás, PA" data-mapa-img="assets/mapa-bompreco.jpg" data-lat="-6.52564" data-lng="-49.85247" aria-label="Publicidade experimental: Moda Canaã Roupas, loja exemplo. Toque para ver no mapa">
             <button type="button" class="ph" aria-label="Ver a Moda Canaã Roupas no mapa">
