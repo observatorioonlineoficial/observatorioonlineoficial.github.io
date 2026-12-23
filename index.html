@@ -4799,7 +4799,7 @@
             <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
-          <audio id="radioAudio" autoplay preload="auto" src="https://stm2.matutos.com.br:10840/stream"></audio>
+          <audio id="radioAudio" preload="none" src="https://stm2.matutos.com.br:10840/stream"></audio>
         </div>
       </div>
     </div>
@@ -5048,6 +5048,7 @@
           // Conectar = conectar NO AO VIVO: load() descarta o áudio
           // atrasado acumulado no buffer e busca a ponta ao vivo.
           try{ audio.load(); }catch(e){}
+          if (vol){ audio.volume = parseFloat(vol.value); }
           var p = audio.play();
           if (p && p.catch) p.catch(function(err){
             // NotAllowedError = o navegador barrou o som automático
@@ -5090,36 +5091,20 @@
           if (status && txt) status.textContent = txt;
         }
         function disarmGesture(){
-          if (!gestureArmed) return;
+          // Desde a correção de 23/12/2026 não há mais início por
+          // gesto: a função permanece só como trava lógica chamada
+          // pelo pause e pelo 'playing', sem ouvintes para remover.
           gestureArmed = false;
-          document.removeEventListener('pointerdown', onFirstGesture, true);
-          document.removeEventListener('click', onFirstGesture, true);
-          document.removeEventListener('touchstart', onFirstGesture, true);
-          document.removeEventListener('keydown', onFirstGesture, true);
         }
-        function tryPlay(fromGesture){
-          if (!audio.paused || userPaused || videoBlocked) return;
-          querendoTocar = true;
-          var p = audio.play();
-          if (p && p.catch) p.catch(function(err){
-            if (err && err.name === 'NotAllowedError'){ setState(false, 'Toque no play para ouvir'); return; }
-            // Falha de conexão de verdade: entra no ciclo de
-            // retentativas em vez de desistir na primeira.
-            agendarRetry();
-          });
-        }
-        function onFirstGesture(ev){
-          if (userPaused){ disarmGesture(); return; }
-          if (videoBlocked) return;
-          if (ev && ev.target && btn.contains(ev.target)) return;
-          // O toque que abre um vídeo é do vídeo — não liga a rádio junto.
-          if (ev && ev.target && ev.target.closest && ev.target.closest('.yt-facade, .vid-frame, .local-vid')) return;
-          tryPlay(true);
-        }
-        document.addEventListener('pointerdown', onFirstGesture, true);
-        document.addEventListener('click', onFirstGesture, true);
-        document.addEventListener('touchstart', onFirstGesture, true);
-        document.addEventListener('keydown', onFirstGesture, true);
+        // CORREÇÃO DE 23/12/2026 (teste do dono na Smart TV LG):
+        // REMOVIDO o início automático da rádio — o atributo autoplay
+        // do <audio> e o início pelo primeiro toque/clique em qualquer
+        // ponto da página. Na TV, a rádio entrava tocando sozinha, sem
+        // o visitante apertar o play, e com o volume fora do padrão.
+        // Regra do dono: a rádio SÓ começa pelo botão de play dela.
+        // Princípio dele (23/12/2026): "impactar com resultado e com
+        // conteúdo, não com susto auditivo" — com home theater ligado,
+        // um disparo de áudio sozinho gera impacto pelo motivo errado.
         btn.addEventListener('click', function(){
           if (audio.paused){
             // Play da rádio pausa qualquer vídeo que esteja tocando.
