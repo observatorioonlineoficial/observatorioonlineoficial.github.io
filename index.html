@@ -1714,15 +1714,15 @@
       .videos .sec-head{border-color:rgba(255,255,255,.85)}
       .videos .sec-head .when{color:var(--sec)}
       section[id]{scroll-margin-top:72px}
-      .vid-layout{display:flex;flex-direction:row;gap:20px;flex-wrap:wrap;align-items:flex-start}
+      .vid-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
       .vid-embed{margin:0;display:flex;flex-direction:column;gap:10px;scroll-margin-top:84px}
-      .vid-embed.short{flex:0 1 300px;width:100%;max-width:340px}
-      .vid-embed.wide{flex:1 1 380px;min-width:0}
+      .vid-embed.short{width:100%;max-width:300px;justify-self:center}
+      .vid-embed.wide{width:100%;min-width:0}
       @media(max-width:640px){
-        .vid-layout{flex-direction:row;gap:12px}
-        .vid-embed.short{flex:1 1 0;width:auto;min-width:0;max-width:none;align-self:flex-start}
+        .vid-layout{grid-template-columns:repeat(2,1fr);gap:12px}
+        .vid-embed.short{width:100%;max-width:none;justify-self:stretch}
         .vid-embed.short figcaption h3{font-size:.95rem}
-        .vid-embed.wide{flex:1 1 100%;width:100%}
+        .vid-embed.wide{grid-column:span 2;width:100%}
       }
       .vid-frame{
         position:relative;border-radius:10px;overflow:hidden;background:#000;
@@ -2285,7 +2285,7 @@
         .layout{grid-template-columns:minmax(0,1fr) 400px;gap:36px}
         .grid-cards{grid-template-columns:repeat(3,1fr)}
         .live-shorts{max-width:1240px;margin-left:auto;margin-right:auto}
-        .vid-embed.short{flex-basis:380px;max-width:420px}
+        .vid-embed.short{max-width:420px}
         .ad{min-height:140px}
         .ad.tall{min-height:300px}
         .radio-in{gap:18px}
