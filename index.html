@@ -6087,25 +6087,22 @@
             </div>
           </article>
 
-          <!-- VÍDEOS — player do próprio YouTube com a capa do YouTube
-               (post do Índio): o portal NÃO sobrepõe nada por cima
-               desta capa — sem botão, selo ou @ do portal sobre o
-               iframe. O único play é o do YouTube, no meio, e o @
-               das capas do portal fica no topo (padrão no CSS da
-               vitrine), nunca na zona desse botão. -->
+          <!-- VÍDEOS — FACHADA (padrão yt-facade da vitrine, correção
+               do dono de 24/12/2026): a figura mostra só a capa, sem
+               chrome do YouTube por cima — nada de título/avatar do
+               player para clicar e sair do portal. O toque na capa
+               monta o embed do YouTube DENTRO da própria figura e o
+               vídeo toca aqui na página, sem aba nova e sem link
+               para o canal (lei de retenção: visitante nunca sai). -->
           <section class="videos" id="videos" aria-label="Vídeos">
             <div class="sec-head"><h2>Vídeos</h2><span class="when">Toque no play — toca aqui na página</span></div>
             <div class="vid-layout">
               <figure class="vid-embed short" id="video-indio" data-track-view="video-indio-voz-do-vale-canaa">
                 <div class="vid-frame r916">
-                  <iframe
-                    id="videoIndioPlayer"
-                    src="https://www.youtube.com/embed/3FxwRB7WOzg?enablejsapi=1&playsinline=1&rel=0"
-                    title="Short — ÍNDIO: A VOZ DO VALE CANAÃ"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen></iframe>
+                  <button type="button" class="yt-facade" data-embed="https://www.youtube.com/embed/3FxwRB7WOzg" data-title="Short — ÍNDIO: A VOZ DO VALE CANAÃ" data-track="video-indio-voz-do-vale-canaa">
+                    <img src="assets/vitrine-indio.jpg?v=20261223" alt="Vídeo: ÍNDIO: A VOZ DO VALE CANAÃ" loading="lazy" />
+                  </button>
+                  <noscript><iframe src="https://www.youtube.com/embed/3FxwRB7WOzg" title="Short — ÍNDIO: A VOZ DO VALE CANAÃ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></noscript>
                 </div>
                 <figcaption>
                   <span class="k">Short · Perfil</span>
@@ -6114,14 +6111,10 @@
               </figure>
               <figure class="vid-embed short" id="video-prefeita" data-track-view="video-prefeita-dona-dag-natal">
                 <div class="vid-frame r916">
-                  <iframe
-                    id="videoPrefeitaPlayer"
-                    src="https://www.youtube.com/embed/UwwLvH2JQAs?enablejsapi=1&playsinline=1&rel=0"
-                    title="Short — A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen></iframe>
+                  <button type="button" class="yt-facade" data-embed="https://www.youtube.com/embed/UwwLvH2JQAs" data-title="Short — A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG" data-track="video-prefeita-dona-dag-natal">
+                    <img src="assets/portal-2026-12-24-extra-prefeita.webp?v=20261224" alt="Vídeo: A primeira árvore de Natal da Dona Dag — prefeita Josemira visita a família na casa própria" loading="lazy" />
+                  </button>
+                  <noscript><iframe src="https://www.youtube.com/embed/UwwLvH2JQAs" title="Short — A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></noscript>
                 </div>
                 <figcaption>
                   <span class="k">Short · Extra</span>
@@ -6486,7 +6479,7 @@
             <strong>O que muda para você</strong>
             <p id="readerMuda"></p>
           </div>
-          <a class="reader-video" id="readerVideo" href="#video-indio" hidden>
+          <a class="reader-video" id="readerVideo" role="button" tabindex="0" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Assistir ao vídeo desta matéria
           </a>
@@ -8314,7 +8307,7 @@
         // partir do que a própria página já publica sobre a matéria.
         var EXTRA = [
           { k:'indio', resumo:'Júlio Neto preside a associação de moradores do bairro, às margens da PA-160, km 64.',
-            meta:'Canaã dos Carajás · Edição de 20/12', muda:'A história do Vale Canaã é contada por quem vive nela: conheça o trabalho da associação de moradores do bairro.', video:true },
+            meta:'Canaã dos Carajás · Edição de 20/12', muda:'A história do Vale Canaã é contada por quem vive nela: conheça o trabalho da associação de moradores do bairro.', video:true, yt:'3FxwRB7WOzg' },
           { k:'dona dag', video:true, yt:'UwwLvH2JQAs' },
           { k:'1.447 premiacoes', video:true, yt:'0UrikOsl0jQ', w:1 },
           { k:'cheque pecuaria', video:true, yt:'wD-N7PbYAGY', w:1 },
@@ -8495,9 +8488,9 @@
             playerBox.scrollIntoView({ behavior:'smooth', block:'center' });
             return;
           }
-          closeReader();
-          var alvo = document.getElementById('video-indio');
-          if (alvo) alvo.scrollIntoView({ behavior:'smooth', block:'center' });
+          // Sem ID de vídeo próprio: o botão NÃO leva o leitor para
+          // a âncora de outra matéria (correção do dono, 24/12/2026) —
+          // nada acontece e o leitor segue aberto na própria matéria.
         });
         document.addEventListener('keydown', function(ev){
           if (reader.hidden) return;
