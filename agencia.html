@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agência — Evolution Network Services | A Gazeta Diária</title>
+<meta name="description" content="Evolution Network Services, a agência de publicidade do portal A Gazeta Diária · Observatório Online: anúncios no portal, vídeos com avatar, canal corporativo, guia comercial, TV corporativa, agentes de IA e posicionamento no Google." />
+<style>
+  :root{
+    --marinho:#081028; --marinho2:#0d1838; --vermelho:#E02028; --branco:#ffffff;
+    --cinza:#c9d2e8; --cartao:#101c42; --borda:#22315f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--marinho);color:var(--branco);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  /* topo */
+  .topo{background:var(--marinho2);border-bottom:3px solid var(--vermelho)}
+  .topo-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .voltar{color:var(--cinza);text-decoration:none;font-size:.95rem}
+  .voltar:hover{color:var(--branco)}
+  .marca-portal{font-weight:800;letter-spacing:.4px;font-size:1rem}
+  .marca-portal span{color:var(--vermelho)}
+  /* herói */
+  .heroi{padding:42px 0 30px;text-align:left}
+  .logo-box{display:inline-block;background:var(--branco);border-radius:12px;padding:14px 20px;margin-bottom:22px}
+  .logo-box img{display:block;max-width:300px;width:100%;height:auto}
+  .heroi h1{font-size:2.1rem;line-height:1.15;margin-bottom:6px}
+  .heroi h1 .destaque{color:var(--vermelho)}
+  .heroi .sub{font-size:1.12rem;color:var(--cinza);max-width:760px;margin-bottom:10px}
+  .heroi p{color:var(--cinza);max-width:760px;margin-bottom:22px}
+  .cta{display:inline-block;background:var(--vermelho);color:var(--branco);text-decoration:none;font-weight:700;padding:13px 24px;border-radius:10px;margin-right:10px;margin-bottom:10px}
+  .cta.secundario{background:transparent;border:2px solid var(--borda)}
+  .cta:hover{filter:brightness(1.1)}
+  /* serviços */
+  .secao{padding:26px 0 8px}
+  .secao h2{font-size:1.55rem;margin-bottom:6px}
+  .secao .intro{color:var(--cinza);margin-bottom:20px;max-width:760px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .servico{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:20px}
+  .servico .num{color:var(--vermelho);font-weight:800;font-size:.9rem;letter-spacing:1px}
+  .servico h3{font-size:1.22rem;margin:4px 0 8px}
+  .servico p{color:var(--cinza);font-size:.97rem;margin-bottom:12px}
+  .preco{font-size:1.35rem;font-weight:800}
+  .preco small{font-size:.85rem;color:var(--cinza);font-weight:400}
+  details{margin-top:12px;border-top:1px solid var(--borda);padding-top:12px}
+  summary{cursor:pointer;color:var(--branco);font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:' ▾';color:var(--vermelho)}
+  details[open ] summary::after{content:' ▴';color:var(--vermelho)}
+  details ul{margin:10px 0 12px 18px;color:var(--cinza);font-size:.95rem}
+  details ul li{margin-bottom:5px}
+  .mini-cta{display:inline-block;background:var(--vermelho);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:8px}
+  .mini-cta:hover{filter:brightness(1.1)}
+  .tag-adicional{display:inline-block;background:var(--vermelho);color:#fff;font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.4px}
+  /* passos e notas */
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:10px}
+  .passo{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px}
+  .passo .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--vermelho);font-weight:800;margin-bottom:8px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--cinza);font-size:.95rem}
+  .nota{background:var(--marinho2);border:1px solid var(--borda);border-left:5px solid var(--vermelho);border-radius:10px;padding:16px 18px;color:var(--cinza);margin:14px 0 6px}
+  .nota strong{color:var(--branco)}
+  /* rodapé */
+  .final{padding:34px 0 10px;text-align:center}
+  .final h2{font-size:1.5rem;margin-bottom:8px}
+  .final p{color:var(--cinza);margin-bottom:18px}
+  footer{border-top:1px solid var(--borda);margin-top:26px;padding:20px 0 30px;color:var(--cinza);font-size:.9rem;text-align:center}
+  footer .logo-box{padding:10px 16px;margin-bottom:12px}
+  footer .logo-box img{max-width:220px}
+  @media (max-width:560px){
+    .heroi h1{font-size:1.6rem}
+    .topo-in{justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="voltar" href="index.html">← Voltar ao portal</a>
+    <div class="marca-portal">A GAZETA <span>DIÁRIA</span> · OBSERVATÓRIO ONLINE</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="heroi">
+    <div class="logo-box">
+      <img src="assets/logo-evolution.png" alt="Evolution Network Services" width="382" height="130" />
+    </div>
+    <h1>Agência de publicidade do portal<br /><span class="destaque">Evolution Network Services</span></h1>
+    <p class="sub">O portal A Gazeta Diária usa todos os dias os formatos que você vê aqui — anúncio, vídeo com avatar, canal próprio e TV. Agora ele vende esses mesmos serviços para o seu negócio, dentro do próprio portal.</p>
+    <p>A Evolution Network Services é a agência do portal: ela monta e cuida da publicidade do seu negócio onde a cidade já está — lendo as notícias da região.</p>
+    <a class="cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20conhecer%20os%20servi%C3%A7os%20da%20ag%C3%AAncia%20Evolution%20Network%20Services." target="_blank" rel="noopener">Falar no WhatsApp — (94) 99100-5441</a>
+    <a class="cta secundario" href="#servicos">Ver os serviços</a>
+  </section>
+
+  <section class="secao" id="servicos">
+    <h2>Serviços</h2>
+    <p class="intro">Sete frentes para o seu negócio aparecer onde a cidade já está: dentro do portal. Toque em “Saiba mais” para abrir os detalhes de cada serviço aqui mesmo, sem sair da página.</p>
+
+    <div class="grade">
+
+      <article class="servico">
+        <div class="num">01</div>
+        <h3>Anúncios no Portal</h3>
+        <p>Planos mensais de anúncio exibidos dentro das páginas do portal, na frente de quem lê as notícias da região todos os dias.</p>
+        <div class="preco">a partir de R$ 199 <small>/mês</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Plano A — R$ 199/mês</li>
+            <li>Plano B — R$ 399/mês</li>
+            <li>Plano E — R$ 799/mês</li>
+            <li>Anúncio publicado dentro do portal A Gazeta Diária</li>
+            <li>Plano mensal, sem taxa de entrada</li>
+            <li>Arte do anúncio montada pela agência</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20An%C3%BAncios%20no%20Portal." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">02</div>
+        <h3>Vídeos com Avatar</h3>
+        <p>Comerciais com apresentador virtual que fala do seu produto ou serviço, no formato dos vídeos que o portal já publica.</p>
+        <div class="preco">R$ 299 <small>vídeo de até 30s</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Vídeo de até 30 segundos: R$ 299</li>
+            <li>Vídeo de 60 a 90 segundos: R$ 499</li>
+            <li>Roteiro e apresentação virtual feitos pela agência</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20V%C3%ADdeos%20com%20Avatar." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">03</div>
+        <h3>Canal Corporativo</h3>
+        <p>Um canal só do seu negócio dentro do portal, com as suas novidades, vídeos e campanhas em um endereço próprio.</p>
+        <div class="preco">R$ 299 <small>+ R$ 149/mês</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Implantação do canal: R$ 299</li>
+            <li>Manutenção mensal: R$ 149/mês</li>
+            <li>Espaço próprio dentro da estrutura do portal</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Canal%20Corporativo." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">04</div>
+        <h3>Guia Comercial</h3>
+        <p>Presença permanente no guia de empresas do portal, para o cliente achar o seu negócio quando procurar pelo serviço.</p>
+        <div class="preco">R$ 590 <small>/ano — empresa</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Empresa: R$ 590/ano</li>
+            <li>Prestador de serviço: R$ 150/ano</li>
+            <li>Ficha com contato e caminho direto para o seu WhatsApp</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Guia%20Comercial." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">05</div>
+        <h3>TV Corporativa</h3>
+        <p>A programação do seu negócio exibida nas telas da rede de display, com os seus vídeos e ofertas rodando em pontos de movimento.</p>
+        <div class="preco">sob consulta <small>rede de display</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Programação do cliente nas telas da rede</li>
+            <li>Vídeos e ofertas em rotação nos pontos de exibição</li>
+            <li>Plano montado conforme os pontos escolhidos</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20TV%20Corporativa." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">06</div>
+        <h3>Agentes de IA</h3>
+        <p>Um avatar que atende, apresenta e vende dentro do seu negócio, montado para o seu nicho e carregado só com o que você aprovar.</p>
+        <div class="preco">sob consulta <small>por nicho</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Imobiliária — apresenta imóveis e agenda visitas</li>
+            <li>Supermercado — monta a lista de ofertas com o cliente</li>
+            <li>Treinamento — apresenta cursos e treinamentos</li>
+            <li>Varejo — atende e vende no comércio em geral</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20Agentes%20de%20IA." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+      <article class="servico">
+        <div class="num">07</div>
+        <h3>Posicionamento no Google <span class="tag-adicional">SERVIÇO ADICIONAL</span></h3>
+        <p>Se o seu negócio não é achado nos motores de busca, a agência inclui e posiciona ele no Google.</p>
+        <div class="preco">R$ 499 <small>+ R$ 149/mês</small></div>
+        <details>
+          <summary>Saiba mais</summary>
+          <ul>
+            <li>Implantação: R$ 499</li>
+            <li>Manutenção do posicionamento: R$ 149/mês</li>
+            <li>Serviço adicional, pode ser contratado junto com qualquer outro</li>
+            <li>O compromisso é incluir e trabalhar o posicionamento do seu negócio nas buscas — posição em buscador não se garante, se constrói</li>
+          </ul>
+          <a class="mini-cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20Posicionamento%20no%20Google." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="nota">
+      <strong>Nosso compromisso, sem letra miúda:</strong> a publicidade leva o cliente até a sua porta — quem fecha a venda é você. Não prometemos venda garantida nem primeira posição no Google. Prometemos presença dentro do portal que a região lê todos os dias, constância na exibição e relatório do que foi entregue.
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2>Como funciona</h2>
+    <p class="intro">Do primeiro contato ao acompanhamento, em três passos.</p>
+    <div class="passos">
+      <div class="passo">
+        <div class="n">1</div>
+        <h3>Conversa e diagnóstico</h3>
+        <p>Você chama no WhatsApp, conta o que o seu negócio precisa e a agência indica o serviço certo para o seu momento.</p>
+      </div>
+      <div class="passo">
+        <div class="n">2</div>
+        <h3>Montagem do serviço</h3>
+        <p>A agência monta a página, o anúncio, o vídeo ou o canal do serviço contratado e coloca no ar dentro do portal.</p>
+      </div>
+      <div class="passo">
+        <div class="n">3</div>
+        <h3>Acompanhamento com relatório</h3>
+        <p>Você acompanha o que está rodando e recebe relatório do serviço, para saber exatamente o que foi entregue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2>Portfólio</h2>
+    <p class="intro">Cases em montagem. Este espaço está reservado para os trabalhos da agência. Os primeiros cases entram aqui conforme forem publicados — inclusive o do próprio portal, que é o primeiro cliente da casa.</p>
+  </section>
+
+  <section class="final">
+    <h2>Pronto para aparecer onde a cidade lê?</h2>
+    <p>Chame no WhatsApp oficial e receba a proposta do serviço que combina com o seu negócio.</p>
+    <a class="cta" href="https://wa.me/5594991005441?text=Ol%C3%A1!%20Quero%20uma%20proposta%20da%20ag%C3%AAncia%20Evolution%20Network%20Services." target="_blank" rel="noopener">Chamar no WhatsApp — (94) 99100-5441</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo-box">
+      <img src="assets/logo-evolution.png" alt="Evolution Network Services" width="382" height="130" />
+    </div>
+    <div>Evolution Network Services — agência de publicidade do portal A Gazeta Diária · Observatório Online</div>
+    <div>agazetadiaria.com.br · WhatsApp (94) 99100-5441</div>
+  </div>
+</footer>
+
+</body>
+</html>
