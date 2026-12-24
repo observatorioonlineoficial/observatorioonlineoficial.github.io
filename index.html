@@ -2145,6 +2145,8 @@
         background:var(--red-grad);color:#fff;text-decoration:none;
         font-weight:800;font-size:.92rem;padding:13px 20px;border-radius:9px;min-height:48px;
       }
+      .reader-video[hidden]{display:none}
+      .reader-player{margin:16px auto 0;max-width:340px}
       .reader-video:hover{background:var(--red-grad-hover)}
       .reader-video svg{width:16px;height:16px;fill:currentColor}
       .reader-sec-t{
@@ -6018,6 +6020,22 @@
                   <h3>ÍNDIO: A VOZ DO VALE CANAÃ</h3>
                 </figcaption>
               </figure>
+              <figure class="vid-embed short" id="video-prefeita" data-track-view="video-prefeita-dona-dag-natal">
+                <div class="vid-frame r916">
+                  <iframe
+                    id="videoPrefeitaPlayer"
+                    src="https://www.youtube.com/embed/UwwLvH2JQAs?enablejsapi=1&playsinline=1&rel=0"
+                    title="Short — A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                </div>
+                <figcaption>
+                  <span class="k">Short · Extra</span>
+                  <h3>A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG</h3>
+                </figcaption>
+              </figure>
             </div>
           </section>
         </div>
@@ -6230,6 +6248,9 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Assistir ao vídeo desta matéria
           </a>
+          <div class="reader-player" id="readerPlayer" hidden>
+            <div class="vid-frame r916" id="readerPlayerFrame"></div>
+          </div>
 
           <div class="reader-continue" id="readerContinue" hidden>
             <p class="reader-sec-t">Continue lendo · <span id="readerContinueTema"></span></p>
@@ -7941,6 +7962,13 @@
           if (indioFig){ indioBtn = makeToggleBtn(); indioFig.appendChild(indioBtn); }
           registerPlayer(existing, indioBtn);
         }
+        var existingPrefeita = document.getElementById('videoPrefeitaPlayer');
+        if (existingPrefeita){
+          var prefeitaFig = existingPrefeita.closest ? existingPrefeita.closest('figure') : null;
+          var prefeitaBtn = null;
+          if (prefeitaFig){ prefeitaBtn = makeToggleBtn(); prefeitaFig.appendChild(prefeitaBtn); }
+          registerPlayer(existingPrefeita, prefeitaBtn);
+        }
 
         // Fachadas da vitrine: ao tocar, pausa a rádio imediatamente e
         // troca pelo player com enablejsapi=1, registrado na API.
@@ -8026,6 +8054,9 @@
         var mudaBox = document.getElementById('readerMudaBox');
         var muda = document.getElementById('readerMuda');
         var videoBtn = document.getElementById('readerVideo');
+        var playerBox = document.getElementById('readerPlayer');
+        var playerFrame = document.getElementById('readerPlayerFrame');
+        var currentYt = '';
         var closeBtn = document.getElementById('readerClose');
         var closeBottom = document.getElementById('readerCloseBottom');
         var backdrop = document.getElementById('readerBackdrop');
@@ -8041,6 +8072,7 @@
         var EXTRA = [
           { k:'indio', resumo:'Júlio Neto preside a associação de moradores do bairro, às margens da PA-160, km 64.',
             meta:'Canaã dos Carajás · Edição de 20/12', muda:'A história do Vale Canaã é contada por quem vive nela: conheça o trabalho da associação de moradores do bairro.', video:true },
+          { k:'dona dag', video:true, yt:'UwwLvH2JQAs' },
           { k:'vagas da vale', resumo:'As inscrições para 2 vagas da Vale em Canaã dos Carajás encerram hoje, dia 20.',
             meta:'Canaã dos Carajás · Edição de 20/12', muda:'Quem busca emprego em Canaã precisa se inscrever hoje (20): o prazo das vagas da Vale termina neste domingo.' },
           { k:'upa', resumo:'Decisão da Justiça mantém o atendimento da UPA de Parauapebas durante a greve.',
@@ -8058,7 +8090,7 @@
         }
 
         function collect(el){
-          var d = { img:'', alt:'', tag:'', titulo:'', resumo:'', meta:'', video:false };
+          var d = { img:'', alt:'', tag:'', titulo:'', resumo:'', meta:'', video:false, yt:'' };
           var im = el.querySelector('img');
           if (im){ d.img = im.getAttribute('src') || ''; d.alt = im.getAttribute('alt') || ''; }
           var tg = el.querySelector('.tag') || el.querySelector('.lidas .e') || el.querySelector('.e');
@@ -8083,6 +8115,7 @@
             if (!d.meta && ex.meta) d.meta = ex.meta;
             d.muda = ex.muda || '';
             if (ex.video) d.video = true;
+            if (ex.yt){ d.video = true; d.yt = ex.yt; }
           }
           if (el.id === 'destaque') d.video = true;
           if (!d.muda) d.muda = 'Acompanhe os desdobramentos desta notícia nas próximas edições do Observatório Online — às 7h, 10h, 13h, 16h, 19h e 22h.';
@@ -8156,6 +8189,9 @@
           muda.textContent = d.muda;
           mudaBox.style.display = d.muda ? '' : 'none';
           videoBtn.hidden = !d.video;
+          currentYt = d.yt || '';
+          if (playerFrame) playerFrame.innerHTML = '';
+          if (playerBox) playerBox.hidden = true;
           setShare(d.titulo, d.video);
           reader.hidden = false;
           document.body.classList.add('reader-open');
@@ -8164,6 +8200,8 @@
         }
 
         function closeReader(){
+          if (playerFrame) playerFrame.innerHTML = '';
+          if (playerBox) playerBox.hidden = true;
           reader.hidden = true;
           document.body.classList.remove('reader-open');
           window.scrollTo(0, lastScrollY);
@@ -8183,6 +8221,24 @@
         backdrop.addEventListener('click', closeReader);
         videoBtn.addEventListener('click', function(ev){
           ev.preventDefault();
+          if (currentYt){
+            // Matéria com vídeo próprio (correção do dono, 24/12/2026):
+            // o vídeo TOCA DENTRO do portal, no player embutido do
+            // leitor — clique-para-tocar, sem autoplay ao abrir e sem
+            // jogar o leitor para fora; a reprodução conta no YouTube.
+            if (window.__videoPlaybackStarting) window.__videoPlaybackStarting();
+            playerFrame.innerHTML = '';
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube.com/embed/' + currentYt + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+            f.title = 'Vídeo desta matéria — Observatório Online no YouTube';
+            f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share');
+            f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            f.allowFullscreen = true;
+            playerFrame.appendChild(f);
+            playerBox.hidden = false;
+            playerBox.scrollIntoView({ behavior:'smooth', block:'center' });
+            return;
+          }
           closeReader();
           var alvo = document.getElementById('video-indio');
           if (alvo) alvo.scrollIntoView({ behavior:'smooth', block:'center' });
