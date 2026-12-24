@@ -1714,14 +1714,15 @@
       .videos .sec-head{border-color:rgba(255,255,255,.85)}
       .videos .sec-head .when{color:var(--sec)}
       section[id]{scroll-margin-top:72px}
-      .vid-layout{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+      .vid-layout{display:flex;flex-direction:row;gap:20px;flex-wrap:wrap;align-items:flex-start}
       .vid-embed{margin:0;display:flex;flex-direction:column;gap:10px;scroll-margin-top:84px}
       .vid-embed.short{flex:0 1 300px;width:100%;max-width:340px}
       .vid-embed.wide{flex:1 1 380px;min-width:0}
       @media(max-width:640px){
-        .vid-layout{flex-direction:column}
-        .vid-embed.short{align-self:center}
-        .vid-embed.wide{width:100%}
+        .vid-layout{flex-direction:row;gap:12px}
+        .vid-embed.short{flex:1 1 0;width:auto;min-width:0;max-width:none;align-self:flex-start}
+        .vid-embed.short figcaption h3{font-size:.95rem}
+        .vid-embed.wide{flex:1 1 100%;width:100%}
       }
       .vid-frame{
         position:relative;border-radius:10px;overflow:hidden;background:#000;
