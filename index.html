@@ -250,6 +250,8 @@
       }
       .ticker-track span{text-decoration:none}
       .ticker-track i{color:var(--red);font-style:normal;font-weight:900}
+      .ticker-track a{color:inherit;text-decoration:none;cursor:pointer}
+      a.ticker-tag{text-decoration:none;cursor:pointer}
       @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       @media (prefers-reduced-motion: reduce){
         .ticker-track{animation:none;white-space:normal;flex-wrap:wrap;gap:8px 24px;padding:8px 16px}
@@ -2362,14 +2364,13 @@
 
     <div class="ticker" aria-label="Manchetes em destaque">
       <div class="wrap ticker-in" style="padding-left:0;padding-right:0">
-        <span class="ticker-tag">Agora</span>
+        <a class="ticker-tag" href="#noticias-do-dia" data-track="ticker-agora" aria-label="Agora: ir para as notícias de hoje">Agora</a>
         <div class="ticker-view">
-          <div class="ticker-track" id="tickerTrack" aria-hidden="true">
-            <span><i>●</i> ÍNDIO: A VOZ DO VALE CANAÃ</span>
-            <span><i>●</i> 2 vagas da Vale em Canaã encerram hoje (20)</span>
-            <span><i>●</i> Parauapebas: UPA não para na greve, diz a Justiça</span>
-            <span><i>●</i> Chuva das 10h às 13h em Canaã dos Carajás</span>
-            <span><i>●</i> Congresso entra em recesso; indulto de Natal em pauta</span>
+          <div class="ticker-track" id="tickerTrack">
+            <!-- O letreiro é montado pelo script do fim da página a
+                 partir dos cartões da grade: as 10 últimas notícias
+                 publicadas, cada uma clicável para a matéria, com o
+                 item AO VIVO na frente. Sem manchete fixa no código. -->
           </div>
         </div>
       </div>
@@ -6029,10 +6030,82 @@
     </div>
 
     <script>
-      // Duplica a faixa de manchetes para o letreiro rolar sem corte
+      // Letreiro AGORA (correção aprovada pelo dono em 24/12/2026):
+      // o feed mostra as 10 ÚLTIMAS notícias publicadas no portal,
+      // montadas na hora a partir dos próprios cartões da grade de
+      // notícias do dia — nada de manchete fixa no código. Cada
+      // manchete do letreiro é clicável e abre a matéria DENTRO do
+      // portal, com o mesmo clique do cartão (quem abre é o painel
+      // de leitura). O primeiro item é a LIVE, que leva à TV do
+      // portal. O selo AGORA também é clicável: leva às notícias de
+      // hoje (seção #noticias-do-dia, com o dia vigente selecionado).
       (function(){
-        var t = document.getElementById('tickerTrack');
-        if (t) t.innerHTML += t.innerHTML;
+        var track = document.getElementById('tickerTrack');
+        if (!track) return;
+        var grid = document.getElementById('diaGrid');
+        var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card[data-dia]')) : [];
+        function horaEdicao(c){ return parseInt((c.getAttribute('data-edicao') || '0'), 10) || 0; }
+        function tituloDe(c){
+          var h = c.querySelector('h3');
+          return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+        }
+        // Mais recentes primeiro: maior data-dia; dentro do dia, a
+        // edição mais tardia; dentro da edição, a ordem dos cartões.
+        var ordenados = cards.map(function(c, i){ return { c: c, i: i }; }).sort(function(a, b){
+          var da = a.c.getAttribute('data-dia') || '', db = b.c.getAttribute('data-dia') || '';
+          if (da !== db) return da < db ? 1 : -1;
+          var ha = horaEdicao(a.c), hb = horaEdicao(b.c);
+          if (ha !== hb) return hb - ha;
+          return a.i - b.i;
+        }).slice(0, 10);
+        function bullet(){
+          var i = document.createElement('i');
+          i.textContent = '●';
+          return i;
+        }
+        track.innerHTML = '';
+        var live = document.createElement('a');
+        live.href = '#tv';
+        live.setAttribute('data-track', 'ticker-ao-vivo-tv');
+        live.appendChild(bullet());
+        live.appendChild(document.createTextNode(' AO VIVO — Observatório Ao Vivo'));
+        track.appendChild(live);
+        ordenados.forEach(function(o){
+          var titulo = tituloDe(o.c);
+          if (!titulo) return;
+          var a = document.createElement('a');
+          a.href = '#noticias-do-dia';
+          a.setAttribute('data-ticker-card', o.c.getAttribute('data-track') || '');
+          a.setAttribute('data-track', 'ticker-noticia');
+          a.appendChild(bullet());
+          a.appendChild(document.createTextNode(' ' + titulo));
+          track.appendChild(a);
+        });
+        // Clique numa manchete do letreiro = clique no cartão dela:
+        // quem abre a matéria no painel de leitura é o próprio cartão.
+        track.addEventListener('click', function(ev){
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[data-ticker-card]') : null;
+          if (!a || !grid) return;
+          var chave = a.getAttribute('data-ticker-card');
+          if (!chave) return;
+          var alvo = grid.querySelector('.card[data-track="' + chave + '"]');
+          if (alvo){ ev.preventDefault(); alvo.click(); }
+        });
+        // Duplica a faixa para o letreiro rolar sem corte. A cópia é
+        // só visual: fica fora do teclado e dos leitores de tela.
+        Array.prototype.slice.call(track.children).forEach(function(item){
+          var copia = item.cloneNode(true);
+          copia.setAttribute('aria-hidden', 'true');
+          copia.setAttribute('tabindex', '-1');
+          track.appendChild(copia);
+        });
+        // Selo AGORA: garante o dia vigente selecionado na seção
+        // (o salto para #noticias-do-dia é o próprio href do selo).
+        var tag = document.querySelector('.ticker-tag');
+        if (tag) tag.addEventListener('click', function(){
+          var hoje = document.querySelector('#diaDias .dia-btn');
+          if (hoje && hoje.getAttribute('aria-pressed') !== 'true') hoje.click();
+        });
       })();
 
       // Data do cabeçalho AUTOMÁTICA (correção de 22/12/2026 —
