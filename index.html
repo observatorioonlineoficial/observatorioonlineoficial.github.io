@@ -11372,5 +11372,537 @@
   })();
 })();
 </script>
+
+    <!-- TAGUEAMENTO + ALGORITMO DE LEITURA v2 (25/12/2026): UTM nos
+         compartilhamentos, eventos anônimos por card, grade viva por
+         relevância do momento (sinal com meia-vida e morte para o
+         ranking; ficha arquivada para estudo), camada de calendário,
+         sugestões anti-conflito e ficha consultável OBS_FICHA.
+         Ordem de Giovani em chamada de voz, 25/12/2026 ~07:29-07:35.
+         Capa/destaque e furos seguem FORA do algoritmo. -->
+    <script type="application/json" id="obsFichaSchemaV2">{
+  "ficha": "OBS_FICHA v2 — desempenho por card e por tema (coleta anônima, agregada, neste aparelho até a coleta global ser ligada)",
+  "card": {
+    "track": "data-track único da matéria",
+    "tema": "editoria/tema do card",
+    "edicao": "edição de origem (07h/10h/13h/16h/19h/22h)",
+    "dia": "data da matéria (AAAA-MM-DD)",
+    "tipoDia": "tipo do dia no calendário do algoritmo (cumprimento, festivo, feriado, fim-de-semana, comum)",
+    "aberturas": "quantas vezes a matéria foi aberta no painel de leitura",
+    "tempoSeg": "tempo total de leitura acumulado (segundos)",
+    "concluidas": "leituras até o fim (rolou até o fim ou 45s+)",
+    "videos": "toques no vídeo da matéria/vitrine",
+    "continues": "cliques em 'continue lendo' a partir desta matéria",
+    "shares": { "whatsapp": 0, "telegram": 0, "facebook": 0, "x": 0, "bluesky": 0, "linkedin": 0, "email": 0 },
+    "relevanciaViva": "placar vivo do ranking (sinal com meia-vida de 12h; morre para o ranking com 72h)"
+  },
+  "tema": { "aberturas": 0, "tempoSeg": 0, "concluidas": 0, "sharesTotal": 0, "sharesWhats": 0 },
+  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES",
+  "arquivo": "a ficha fica arquivada por 90 dias para o estudo semanal (balanço de domingo) e mensal; o ranking usa só o sinal vivo"
+}
+</script>
+    <script>
+// TAGUEAMENTO + ALGORITMO DE LEITURA v2 — Observatório Online
+// Ordem de Giovani, 25/12/2026 ~07:29-07:35 (chamada de voz): aplicar o
+// tagueamento dos pacotes e a mudança do algoritmo — "no meio da grade,
+// os mais acessados automaticamente o algoritmo faz o card ir para cima
+// ou para baixo, depende da relevância daquele momento".
+// Desenho: hidden_files/medicao/tagueamento-e-algoritmo.md +
+// estudo-algoritmo-contexto-e-disparo.md (camadas 1-4).
+// O que este script faz:
+//  1) ORIGEM/UTM: todo link de compartilhar gerado no portal passa a
+//     carregar utm_source/medium/campaign apontando para o portal; a
+//     origem da visita (utm_source da chegada) é registrada.
+//  2) COMPORTAMENTO: eventos por card (abriu, tempo de leitura, leu até
+//     o fim, compartilhou e para qual rede — WhatsApp separado —, tocou
+//     vídeo, clicou "continue lendo"), agregados e ANÔNIMOS (LGPD: sem
+//     dado pessoal, sem cookie de terceiros; só contagem neste aparelho,
+//     em localStorage próprio do portal).
+//  3) CICLO DE VIDA DO SINAL (ordem dele, 07:35): o ranking usa só o
+//     sinal VIVO, com decaimento (meia-vida) e morte; a ficha do card
+//     NÃO se apaga — fica arquivada para o estudo semanal/mensal.
+//  4) GRADE VIVA: os cartões do dia mais recente se reordenam dentro de
+//     cada edição pelo placar vivo (aberturas + leituras completas +
+//     compartilhamentos, WhatsApp com peso maior), ajustado pelo tipo
+//     do dia (camada de calendário). Capa/destaque e furos ficam FORA
+//     (posição garantida, como na v1). Sem sinal, vale a ordem
+//     editorial — a grade nunca fica vazia nem quebrada.
+//  5) ANTI-CONFLITO (camada 4, ordem dele 07:31): detecta cards do mesmo
+//     tema disputando a mesma janela e registra SUGESTÕES (espaçar,
+//     variar o vizinho, segurar para a janela seguinte) — sugestão para
+//     a pauta/distribuição, nunca bloqueio de publicação.
+//  6) FICHA CONSULTÁVEL: window.OBS_FICHA (card/tema/resumo/exportar) e
+//     window.OBS_SUGESTOES, no esquema do #obsFichaSchemaV2.
+// Coleta GLOBAL consolidada (todos os leitores somados) depende de
+// GA4/GTM ou de contadores criados no painel do CounterAPI — gesto do
+// Giovani; registrado como pendente no log da aplicação. Até lá, a
+// coleta é por aparelho (localStorage), real e verificável neste
+// aparelho, e o ranking/ficha funcionam com ela.
+(function(){
+  'use strict';
+  var TZ = 'America/Belem';
+  var LS_FICHA = 'obsFichaV2', LS_SUG = 'obsSugestoesV2';
+  // PARÂMETROS INICIAIS do ciclo de vida do sinal — a calibrar com o
+  // Giovani (registrado no log da aplicação, 25/12/2026):
+  var MEIA_VIDA_H = 12;     // o peso do sinal cai pela metade a cada 12h
+  var VIDA_ATIVA_H = 48;    // até 48h o sinal ainda influencia (pouco)
+  var MORTE_H = 72;         // com 72h o sinal morre para o ranking
+  var JANELA_VIVA_H = 96;   // baldes horários guardados p/ o ranking
+  var ARQUIVO_DIAS = 90;    // ficha arquivada p/ estudo (semanal/mensal)
+
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function partesBelem(d){
+    try{
+      var ps = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(d);
+      var o={}; ps.forEach(function(p){ o[p.type]=p.value; });
+      return { iso:o.year+'-'+o.month+'-'+o.day, hora:parseInt(o.hour,10)%24 };
+    }catch(e){ return { iso:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()), hora:d.getHours() }; }
+  }
+  function agora(){ return partesBelem(new Date()); }
+  function bucketDe(d){ var p = partesBelem(d); return p.iso + 'T' + pad(p.hora); }
+  function bucketMs(b){
+    // b = 'AAAA-MM-DDTHH' no fuso America/Belem (UTC-3, sem horário de verão)
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2})$/.exec(b); if(!m) return 0;
+    return Date.UTC(+m[1], +m[2]-1, +m[3], +m[4]+3, 0, 0);
+  }
+
+  // ---------- camada 1: calendário (tipo do dia) ----------
+  var CALENDARIO = {
+    '2026-12-24':'cumprimento', '2026-12-25':'cumprimento',
+    '2026-12-31':'cumprimento', '2027-01-01':'cumprimento',
+    '2027-02-16':'festivo', '2027-02-17':'festivo', '2027-02-18':'festivo',
+    '2027-04-03':'feriado'
+  };
+  function tipoDia(iso){
+    if (CALENDARIO[iso]) return CALENDARIO[iso];
+    var dt = new Date(iso + 'T12:00:00Z');
+    var ds = dt.getUTCDay();
+    if (ds === 0 || ds === 6) return 'fim-de-semana';
+    return 'comum';
+  }
+  var UTIL = ['utilidade','tempo','emprego','servicos','servico','clima','saude','mensagem','plantao','plantoes'];
+  function pesoTema(temaN, tipo, hora){
+    var u = UTIL.indexOf(temaN) >= 0, pol = temaN === 'politica';
+    if (tipo === 'cumprimento'){
+      if (u) return 1.5;
+      if (pol) return hora < 12 ? 0.7 : 1;
+      return 1;
+    }
+    if (tipo === 'festivo' || tipo === 'feriado'){
+      if (u) return 1.3;
+      if (pol) return 0.85;
+      return 1;
+    }
+    return 1;
+  }
+
+  // ---------- ficha (arquivo de estudo) + sinais vivos ----------
+  var ficha = null;
+  function fichaVazia(){ return { v:2, dias:{}, sinais:{}, atualizadoEm:'' }; }
+  function carregar(){
+    try{
+      var raw = window.localStorage.getItem(LS_FICHA);
+      ficha = raw ? JSON.parse(raw) : fichaVazia();
+      if (!ficha || ficha.v !== 2) ficha = fichaVazia();
+    }catch(e){ ficha = fichaVazia(); }
+  }
+  function salvar(){
+    ficha.atualizadoEm = new Date().toISOString();
+    try{ window.localStorage.setItem(LS_FICHA, JSON.stringify(ficha)); }catch(e){}
+  }
+  function podar(){
+    var dias = Object.keys(ficha.dias).sort();
+    while (dias.length > ARQUIVO_DIAS){ delete ficha.dias[dias.shift()]; }
+    var limite = Date.now() - JANELA_VIVA_H * 3600000;
+    for (var t in ficha.sinais){
+      var bs = ficha.sinais[t];
+      for (var b in bs){ if (bucketMs(b) < limite) delete bs[b]; }
+      if (!Object.keys(bs).length) delete ficha.sinais[t];
+    }
+  }
+  function diaFicha(iso){
+    if (!ficha.dias[iso]) ficha.dias[iso] = { tipoDia: tipoDia(iso), visitas:0, origens:{}, cards:{}, temas:{} };
+    return ficha.dias[iso];
+  }
+  function cardFicha(df, track, meta){
+    if (!df.cards[track]) df.cards[track] = { tema: meta.tema||'', edicao: meta.edicao||'', aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, shares:{ whatsapp:0, telegram:0, facebook:0, x:0, bluesky:0, linkedin:0, email:0 } };
+    return df.cards[track];
+  }
+  function temaFicha(df, temaN){
+    if (!df.temas[temaN]) df.temas[temaN] = { aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, sharesTotal:0, sharesWhats:0 };
+    return df.temas[temaN];
+  }
+  // campo: 'a' abriu · 'c' concluiu · 'v' vídeo · 'n' continue lendo · 's' share
+  function registrar(track, meta, campo, rede, seg){
+    if (!track) return;
+    var ag = agora();
+    var df = diaFicha(ag.iso);
+    var cf = cardFicha(df, track, meta || {});
+    var tf = temaFicha(df, norm(meta && meta.tema));
+    var bk = bucketDe(new Date());
+    if (!ficha.sinais[track]) ficha.sinais[track] = {};
+    if (!ficha.sinais[track][bk]) ficha.sinais[track][bk] = { a:0, c:0, v:0, s:0, w:0 };
+    var sv = ficha.sinais[track][bk];
+    if (campo === 'a'){ cf.aberturas++; tf.aberturas++; sv.a++; }
+    else if (campo === 'c'){ cf.concluidas++; tf.concluidas++; sv.c++; }
+    else if (campo === 'v'){ cf.videos++; tf.videos++; sv.v++; }
+    else if (campo === 'n'){ cf.continues++; tf.continues++; }
+    else if (campo === 't'){ if (seg > 0){ cf.tempoSeg += seg; tf.tempoSeg += seg; } }
+    else if (campo === 's'){
+      var r = rede || 'outro';
+      if (typeof cf.shares[r] !== 'number') cf.shares[r] = 0;
+      cf.shares[r]++; tf.sharesTotal++;
+      sv.s++; if (r === 'whatsapp'){ tf.sharesWhats++; sv.w++; }
+    }
+    salvar();
+  }
+  function placarVivo(track, temaN){
+    var bs = ficha.sinais[track]; if (!bs) return 0;
+    var agoraMs = Date.now(), total = 0;
+    for (var b in bs){
+      var idadeH = (agoraMs - bucketMs(b)) / 3600000;
+      if (idadeH < 0) idadeH = 0;
+      if (idadeH > MORTE_H) continue;
+      var w = Math.pow(0.5, idadeH / MEIA_VIDA_H);
+      var s = bs[b];
+      total += w * (s.a * 1 + s.c * 2 + s.v * 1.5 + s.s * 4 + s.w * 3);
+    }
+    var ag = agora();
+    return total * pesoTema(temaN || '', tipoDia(ag.iso), ag.hora);
+  }
+
+  // ---------- metadados de um cartão ----------
+  function metaDe(el){
+    if (!el) return {};
+    var tg = el.querySelector ? el.querySelector('.tag') : null;
+    return {
+      tema: tg ? tg.textContent.split('·')[0].trim() : '',
+      edicao: el.getAttribute ? (el.getAttribute('data-edicao') || '') : '',
+      dia: el.getAttribute ? (el.getAttribute('data-dia') || '') : ''
+    };
+  }
+  function tituloDe(el){
+    var h = el && el.querySelector ? el.querySelector('h3, h1') : null;
+    return h ? h.textContent.replace(/\s+/g,' ').trim() : '';
+  }
+
+  // ---------- origem da visita ----------
+  function registrarOrigem(){
+    try{
+      if (window.sessionStorage.getItem('obsOrigemV2')) return;
+      window.sessionStorage.setItem('obsOrigemV2', '1');
+    }catch(e){}
+    var origem = 'direto';
+    try{
+      var q = new URLSearchParams(window.location.search);
+      origem = q.get('utm_source') || origem;
+      if (origem === 'direto' && document.referrer){
+        if (/whatsapp/i.test(document.referrer)) origem = 'whatsapp';
+        else if (/facebook|fb\./i.test(document.referrer)) origem = 'facebook';
+        else if (/google/i.test(document.referrer)) origem = 'google';
+        else if (/tiktok/i.test(document.referrer)) origem = 'tiktok';
+        else if (/instagram/i.test(document.referrer)) origem = 'instagram';
+        else origem = 'referencia';
+      }
+    }catch(e){}
+    var df = diaFicha(agora().iso);
+    df.visitas++;
+    df.origens[origem] = (df.origens[origem] || 0) + 1;
+    salvar();
+  }
+
+  // ---------- UTM nos links de compartilhar ----------
+  var REDES = { shareWa:'whatsapp', shareTg:'telegram', shareFb:'facebook', shareX:'x', shareBsky:'bluesky', shareIn:'linkedin', shareMail:'email',
+                tvShareWa:'whatsapp', tvShareTg:'telegram', tvShareFb:'facebook', tvShareX:'x', tvShareBsky:'bluesky', tvShareIn:'linkedin', tvShareMail:'email' };
+  function redeDe(a){
+    if (REDES[a.id]) return REDES[a.id];
+    var c = ' ' + (a.className || '') + ' ';
+    if (c.indexOf(' sh-wa ') >= 0) return 'whatsapp';
+    if (c.indexOf(' sh-tg ') >= 0) return 'telegram';
+    if (c.indexOf(' sh-fb ') >= 0) return 'facebook';
+    if (c.indexOf(' sh-x ') >= 0) return 'x';
+    if (c.indexOf(' sh-bsky ') >= 0) return 'bluesky';
+    if (c.indexOf(' sh-in ') >= 0) return 'linkedin';
+    if (c.indexOf(' sh-mail ') >= 0) return 'email';
+    return '';
+  }
+  function ehShareIntent(href){
+    return /(wa\.me\/|t\.me\/share|facebook\.com\/sharer|x\.com\/intent|twitter\.com\/intent|bsky\.app\/intent|linkedin\.com\/sharing|mailto:)/.test(href || '');
+  }
+  function injetaUTM(href, rede, campanha){
+    if (!href || href.indexOf('agazetadiaria.com.br') < 0 || href.indexOf('utm_source') >= 0) return href;
+    var i = href.indexOf('agazetadiaria.com.br');
+    var j = i;
+    while (j < href.length){
+      var ch = href.charAt(j);
+      if (!/[A-Za-z0-9%._\-]/.test(ch)) break;
+      if (href.substr(j, 3) === '%0A' || href.substr(j, 3) === '%20') break;
+      j++;
+    }
+    var trecho = href.slice(i, j);
+    var sep = trecho.indexOf('%3F') >= 0 ? '%26' : '%3F';
+    var suf = sep + 'utm_source%3D' + encodeURIComponent(rede || 'portal') +
+              '%26utm_medium%3Dcard%26utm_campaign%3D' + encodeURIComponent(campanha || agora().iso);
+    return href.slice(0, j) + suf + href.slice(j);
+  }
+
+  // ---------- leitura atual (painel de leitura) ----------
+  var atual = null; // {track, meta, seg, fim}
+  var reader = null, panel = null;
+  function flushAtual(){
+    if (!atual) return;
+    if (atual.seg > 0) registrar(atual.track, atual.meta, 't', null, atual.seg);
+    if (atual.fim || atual.seg >= 45) registrar(atual.track, atual.meta, 'c');
+    atual = null;
+    reordenarGrade();
+  }
+  setInterval(function(){
+    if (atual && reader && !reader.hidden) atual.seg++;
+  }, 1000);
+
+  // ---------- grade viva (reordenação por relevância do momento) ----------
+  function reordenarGrade(){
+    var grid = document.getElementById('diaGrid');
+    if (!grid) return;
+    var filhos = Array.prototype.slice.call(grid.children);
+    // dia mais recente presente na grade
+    var diaTopo = '';
+    filhos.forEach(function(el){
+      if (el.classList && el.classList.contains('card')){
+        var d = el.getAttribute('data-dia') || '';
+        if (d > diaTopo) diaTopo = d;
+      }
+    });
+    if (!diaTopo) return;
+    // blocos por edição: cartões entre separadores .dia-sep
+    var blocos = [], corrente = [];
+    function fechaBloco(){
+      if (corrente.length) blocos.push(corrente);
+      corrente = [];
+    }
+    filhos.forEach(function(el){
+      if (el.classList && el.classList.contains('dia-sep')){ fechaBloco(); return; }
+      if (el.classList && el.classList.contains('card') && el.getAttribute('data-dia') === diaTopo) corrente.push(el);
+      else fechaBloco();
+    });
+    fechaBloco();
+    blocos.forEach(function(bloco){
+      var itens = bloco.map(function(el, i){
+        return { el: el, i: i, p: placarVivo(el.getAttribute('data-track') || '', norm(metaDe(el).tema)) };
+      });
+      var algum = itens.some(function(x){ return x.p > 0; });
+      if (!algum) return; // sem sinal vivo: vale a ordem editorial
+      itens.sort(function(a, b){ return (b.p - a.p) || (a.i - b.i); });
+      // referência: o nó que vem logo depois do bloco (ou o fim da grade)
+      var ultimo = bloco[bloco.length - 1];
+      var ref = ultimo.nextSibling;
+      itens.forEach(function(x){
+        x.el.setAttribute('data-relevancia', x.p.toFixed(1));
+        grid.insertBefore(x.el, ref);
+      });
+    });
+  }
+
+  // ---------- camada 4: sugestões anti-conflito ----------
+  // Conflito de verdade = mesmo tema E mesmo assunto (palavras-chave do
+  // data-t) na mesma janela — não é a editoria se repetir (edição tem
+  // bloco temático por desenho). Regra: sobreposição de 2+ palavras do
+  // assunto entre dois cards do mesmo tema na mesma edição.
+  var STOP_T = { canaa:1, para:1, brasil:1, diz:1, sobre:1, apos:1, nesta:1, neste:1, hoje:1, agora:1, mais:1, entre:1, tambem:1, onde:1, quando:1, como:1, pelo:1, pela:1, pelos:1, pelas:1, cidade:1, estado:1, novo:1, nova:1, dia:1, ano:1, anos:1, ser:1, foi:1, vai:1, tem:1, dos:1, das:1, que:1, com:1, por:1, em:1, de:1, do:1, da:1, os:1, as:1, um:1, uma:1, ao:1, aos:1, esta:1, quem:1, video:1, pode:1, fazer:1, sao:1, era:1, seu:1, sua:1, seus:1, suas:1, isso:1, esse:1, essa:1, este:1, estes:1, estas:1, aquele:1, aquela:1, quer:1 };
+  function tokensDe(el){
+    var t = (el.getAttribute('data-t') || '').split(/\s+/);
+    var out = {};
+    t.forEach(function(w){
+      var n = norm(w).replace(/[^a-z0-9]/g, '');
+      if (n.length >= 4 && !STOP_T[n]) out[n] = 1;
+    });
+    return out;
+  }
+  var FREQ_T = {};
+  function sobreposicao(a, b){
+    // só contam palavras RARAS no dia (em até 4 cards): palavra que está
+    // em todo card do dia (ex.: 'natal' na véspera) não prova conflito.
+    var n = 0, comuns = [];
+    for (var k in a){ if (b[k] && (FREQ_T[k] || 0) <= 4){ n++; comuns.push(k); } }
+    return { n: n, comuns: comuns };
+  }
+  function gerarSugestoes(){
+    var grid = document.getElementById('diaGrid');
+    if (!grid) return [];
+    var filhos = Array.prototype.slice.call(grid.children);
+    var diaTopo = '';
+    filhos.forEach(function(el){
+      if (el.classList && el.classList.contains('card')){
+        var d = el.getAttribute('data-dia') || '';
+        if (d > diaTopo) diaTopo = d;
+      }
+    });
+    if (!diaTopo) return [];
+    var sug = [], porEdicao = {}, porTemaDia = {};
+    var edicaoAtual = 'grade';
+    filhos.forEach(function(el){
+      if (el.classList && el.classList.contains('dia-sep')){ edicaoAtual = el.getAttribute('data-edicao') || 'grade'; return; }
+      if (!(el.classList && el.classList.contains('card')) || el.getAttribute('data-dia') !== diaTopo) return;
+      var meta = metaDe(el), temaN = norm(meta.tema);
+      if (!temaN) return;
+      var track = el.getAttribute('data-track') || '';
+      var item = { track: track, titulo: tituloDe(el).slice(0, 90), tema: meta.tema, temaN: temaN, edicao: edicaoAtual, toks: tokensDe(el), p: placarVivo(track, temaN) };
+      porEdicao[edicaoAtual] = porEdicao[edicaoAtual] || {};
+      porEdicao[edicaoAtual][temaN] = porEdicao[edicaoAtual][temaN] || [];
+      porEdicao[edicaoAtual][temaN].push(item);
+      porTemaDia[temaN] = porTemaDia[temaN] || [];
+      porTemaDia[temaN].push(item);
+    });
+    FREQ_T = {};
+    Object.keys(porTemaDia).forEach(function(t){
+      porTemaDia[t].forEach(function(it){ for (var k in it.toks) FREQ_T[k] = (FREQ_T[k] || 0) + 1; });
+    });
+    Object.keys(porEdicao).forEach(function(ed){
+      Object.keys(porEdicao[ed]).forEach(function(t){
+        var g = porEdicao[ed][t];
+        for (var i = 0; i < g.length; i++){
+          for (var j = i + 1; j < g.length; j++){
+            var ov = sobreposicao(g[i].toks, g[j].toks);
+            if (ov.n >= 2){
+              var fraco = g[i].p <= g[j].p ? g[i] : g[j];
+              var forte = fraco === g[i] ? g[j] : g[i];
+              sug.push({ tipo:'espacar', tema: fraco.tema, edicao: ed, card: fraco.track, titulo: fraco.titulo, forca: ov.n,
+                motivo: 'Mesmo tema (' + fraco.tema + ') e mesmo assunto (' + ov.comuns.slice(0, 4).join(', ') + ') na edição das ' + ed + ': "' + forte.titulo + '" e "' + fraco.titulo + '" disputam a mesma atenção.',
+                sugestao: 'Espaçar "' + fraco.titulo + '" para o fim desta edição ou para a janela seguinte; manter na frente o de maior relevância do momento.' });
+            }
+          }
+        }
+      });
+    });
+    Object.keys(porTemaDia).forEach(function(t){
+      var g = porTemaDia[t];
+      if (g.length < 8) return;
+      for (var i = 0; i < g.length; i++){
+        for (var j = i + 1; j < g.length; j++){
+          var ov = sobreposicao(g[i].toks, g[j].toks);
+          if (ov.n >= 2){
+            var fraco = g[i].p <= g[j].p ? g[i] : g[j];
+            if (!fraco._sugDia){
+              fraco._sugDia = 1;
+              sug.push({ tipo:'segurar-janela', tema: fraco.tema, edicao: fraco.edicao, card: fraco.track, titulo: fraco.titulo, forca: ov.n,
+                motivo: 'Tema ' + fraco.tema + ' com ' + g.length + ' cards no dia e assunto repetido (' + ov.comuns.slice(0, 4).join(', ') + ') — risco de canibalização interna.',
+                sugestao: 'Segurar "' + fraco.titulo + '" para a janela seguinte, salvo fato novo.' });
+            }
+          }
+        }
+      }
+    });
+    sug.sort(function(a, b){ return (b.forca || 0) - (a.forca || 0); });
+    return sug.slice(0, 12);
+  }
+
+  // ---------- ficha consultável (camada de resposta) ----------
+  function totaisCard(track){
+    var tot = null;
+    Object.keys(ficha.dias).forEach(function(d){
+      var c = ficha.dias[d].cards[track];
+      if (!c) return;
+      if (!tot) tot = { tema: c.tema, edicao: c.edicao, aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, shares:{}, dias:{} };
+      tot.aberturas += c.aberturas; tot.tempoSeg += c.tempoSeg; tot.concluidas += c.concluidas;
+      tot.videos += c.videos; tot.continues += c.continues;
+      Object.keys(c.shares).forEach(function(r){ tot.shares[r] = (tot.shares[r] || 0) + c.shares[r]; });
+      tot.dias[d] = c;
+    });
+    if (tot) tot.relevanciaViva = placarVivo(track, norm(tot.tema));
+    return tot;
+  }
+  function totaisTema(tema){
+    var temaN = norm(tema), tot = { tema: tema, aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, sharesTotal:0, sharesWhats:0, dias:{} };
+    Object.keys(ficha.dias).forEach(function(d){
+      var t = ficha.dias[d].temas[temaN];
+      if (!t) return;
+      tot.aberturas += t.aberturas; tot.tempoSeg += t.tempoSeg; tot.concluidas += t.concluidas;
+      tot.videos += t.videos; tot.continues += t.continues;
+      tot.sharesTotal += t.sharesTotal; tot.sharesWhats += t.sharesWhats;
+      tot.dias[d] = t;
+    });
+    return tot;
+  }
+  window.OBS_FICHA = {
+    versao: 2,
+    tipoDia: function(iso){ return tipoDia(iso || agora().iso); },
+    card: totaisCard,
+    tema: totaisTema,
+    resumo: function(){
+      var ag = agora(), df = diaFicha(ag.iso);
+      var temas = Object.keys(df.temas).map(function(t){
+        var x = df.temas[t];
+        return { tema: t, aberturas: x.aberturas, sharesTotal: x.sharesTotal, sharesWhats: x.sharesWhats };
+      }).sort(function(a, b){ return b.aberturas - a.aberturas; });
+      var cards = Object.keys(df.cards).map(function(tr){
+        var c = df.cards[tr];
+        return { track: tr, tema: c.tema, aberturas: c.aberturas, relevanciaViva: placarVivo(tr, norm(c.tema)) };
+      }).sort(function(a, b){ return b.relevanciaViva - a.relevanciaViva; });
+      return { dia: ag.iso, tipoDia: df.tipoDia, visitas: df.visitas, origens: df.origens,
+               temas: temas, cardsMaisRelevantes: cards.slice(0, 10),
+               parametros: { meiaVidaH: MEIA_VIDA_H, vidaAtivaH: VIDA_ATIVA_H, morteH: MORTE_H, arquivoDias: ARQUIVO_DIAS },
+               escopo: 'Coleta por aparelho (localStorage) até a coleta global (GA4/GTM ou CounterAPI) ser ligada.' };
+    },
+    exportar: function(){ return JSON.parse(JSON.stringify(ficha)); }
+  };
+
+  // ---------- ligações ----------
+  function iniciar(){
+    carregar(); podar();
+    var ag = agora();
+    document.documentElement.setAttribute('data-tipo-dia', tipoDia(ag.iso));
+    diaFicha(ag.iso);
+    registrarOrigem();
+    reader = document.getElementById('reader');
+    panel = document.getElementById('readerPanel');
+    if (panel) panel.addEventListener('scroll', function(){ if (atual && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 48) atual.fim = true; }, { passive:true });
+    if (reader && window.MutationObserver){
+      new MutationObserver(function(){ if (reader.hidden) flushAtual(); }).observe(reader, { attributes:true, attributeFilter:['hidden'] });
+    }
+    document.addEventListener('click', function(ev){
+      var alvo = ev.target;
+      if (!alvo || !alvo.closest) return;
+      // compartilhar (UTM + evento)
+      var a = alvo.closest('a');
+      if (a && ehShareIntent(a.getAttribute('href') || '')){
+        var rede = redeDe(a);
+        var dentroLeitor = reader && reader.contains(a);
+        var campanha = agora().iso + '-portal';
+        if (atual && dentroLeitor) campanha = (atual.meta.dia || agora().iso) + '-' + (atual.meta.edicao || 'portal');
+        var novo = injetaUTM(a.getAttribute('href') || '', rede, campanha);
+        if (novo !== (a.getAttribute('href') || '')) a.setAttribute('href', novo);
+        if (dentroLeitor && atual) registrar(atual.track, atual.meta, 's', rede);
+        else if (a.id && a.id.indexOf('tvShare') === 0) registrar('tv-ao-vivo', { tema:'TV ao vivo' }, 's', rede);
+      }
+      // continue lendo (evento no card de origem)
+      if (atual && alvo.closest('#readerContinueList')) registrar(atual.track, atual.meta, 'n');
+      // vídeo (vitrine e botão do leitor)
+      var vf = alvo.closest('.yt-facade, .vid-facade');
+      if (vf && vf.getAttribute('data-track')) registrar(vf.getAttribute('data-track'), { tema:'Vídeo' }, 'v');
+      if (alvo.closest('#readerVideo') && atual) registrar(atual.track, atual.meta, 'v');
+      // abertura de card
+      var card = alvo.closest('.card[data-track], .side-card[data-track]');
+      if (card){
+        var tr = card.getAttribute('data-track');
+        if (tr){
+          if (atual && atual.track !== tr) flushAtual();
+          atual = { track: tr, meta: metaDe(card), seg: 0, fim: false };
+          registrar(tr, atual.meta, 'a');
+        }
+      }
+    }, true);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) flushAtual(); });
+    window.addEventListener('pagehide', flushAtual);
+    reordenarGrade();
+    var sug = gerarSugestoes();
+    window.OBS_SUGESTOES = sug;
+    try{ window.localStorage.setItem(LS_SUG, JSON.stringify({ dia: agora().iso, tipoDia: tipoDia(agora().iso), geradoEm: new Date().toISOString(), sugestoes: sug })); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+})();
+
+    </script>
 </body>
 </html>
