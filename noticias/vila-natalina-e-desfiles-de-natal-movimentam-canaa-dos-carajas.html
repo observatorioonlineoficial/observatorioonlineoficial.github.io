@@ -120,5 +120,16 @@ function salvar(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
 </script>
+
+<!-- BOTAO-VOLTAR-FLUTUANTE: botao flutuante "Voltar" ao topo (ordem de Giovani, 25/12/2026) -->
+<style>
+#btnVoltarTopo{position:fixed;right:16px;bottom:18px;z-index:9000;display:none;align-items:center;gap:8px;background:#081028;color:#ffffff;border:2px solid #E02028;border-radius:999px;padding:14px 24px;font-size:20px;line-height:1;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#btnVoltarTopo:hover,#btnVoltarTopo:active{background:#E02028}
+@media (max-width:640px){#btnVoltarTopo{right:12px;bottom:14px;font-size:19px;padding:13px 20px}}
+</style>
+<button id="btnVoltarTopo" type="button" aria-label="Voltar ao início da página">↑ Voltar</button>
+<script>
+(function(){var b=document.getElementById('btnVoltarTopo');if(!b){return;}function v(){b.style.display=(window.scrollY>300)?'inline-flex':'none';}window.addEventListener('scroll',v,{passive:true});v();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+</script>
 </body>
 </html>
