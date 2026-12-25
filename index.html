@@ -8297,10 +8297,16 @@
       // visitas reais contadas a partir de agora. O incremento é de
       // NO MÁXIMO 1 por sessão do visitante (sessionStorage, chave
       // "obsContou"): navegar dentro do portal na mesma sessão NÃO
-      // infla o número — o total exibido fica guardado na sessão
-      // (chave "obsTotal") e é reusado nas navegações seguintes, sem
-      // novas chamadas; sem o total guardado, o valor atual é só
-      // LIDO (GET), sem novo incremento.
+      // infla o número.
+      // CORREÇÃO APROVADA PELO DONO EM 25/12/2026 (~10:24) — TEMPO
+      // REAL: o total NÃO fica mais guardado/congelado na sessão
+      // (a chave "obsTotal" foi aposentada). A cada carregamento da
+      // página o valor atual é buscado no serviço e, com a página
+      // aberta, ele é RELIDO a cada 60 segundos. Se uma chamada
+      // falhar no meio da visita, o número exibido MANTÉM o último
+      // valor bom conhecido — nunca regride para a base pura no
+      // meio da visita; a base pura (972.779) só aparece como
+      // fallback do PRIMEIRO carregamento sem resposta do serviço.
       // Serviço: CounterAPI v2, workspace
       // "observatorio-oficials-team-6624", contador
       // "first-counter-6624". O contador é PÚBLICO: as chamadas são
@@ -8313,16 +8319,14 @@
       // up_count de ANTES do incremento (respondeu 0 e a leitura
       // seguinte mostrou 1) — por isso o total exibido na primeira
       // visita da sessão é base + up_count retornado + 1.
-      // Se qualquer chamada falhar (sem rede, erro da API), vale o
-      // fallback autorizado: exibe só a base 972.779, sem nenhum
-      // erro visível — o contador nunca aparece quebrado ou vazio.
       // Visual e animação INALTERADOS: na PRIMEIRA vez que o bloco
       // entra na tela, o número arranca do start (0) e conta animado
       // até o total (base + visitas reais) — UMA vez só: o observer
       // é desconectado e o número nunca volta a 0 nem reconta ao
-      // sair/reentrar na tela. Com "reduzir movimento" ligado, mostra
-      // o total direto, sem animação. Sem JavaScript, o HTML já traz
-      // 972.779.
+      // sair/reentrar na tela. As atualizações seguintes (tempo
+      // real) só trocam o número, sem nova animação. Com "reduzir
+      // movimento" ligado, mostra o total direto, sem animação.
+      // Sem JavaScript, o HTML já traz 972.779.
       (function(){
         var bloco = document.getElementById('totalizador');
         var num = document.getElementById('totNum');
@@ -8336,17 +8340,13 @@
         var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function fmt(n){ return n.toLocaleString('pt-BR'); }
 
-        // --- sessão: no máximo 1 incremento por sessão ---
-        // "obsContou" marca que esta sessão já incrementou;
-        // "obsTotal" guarda o total já exibido nesta sessão, para
-        // reusar nas navegações seguintes SEM novas chamadas.
+        // --- sessão: só a marca do incremento (no máximo 1 por
+        // sessão). O TOTAL não é mais guardado na sessão: ele é
+        // buscado de novo a cada carregamento (tempo real). ---
         var FLAG = 'obsContou';
-        var TOTAL_KEY = 'obsTotal';
         function sessGet(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
         function sessSet(k, v){ try { window.sessionStorage.setItem(k, v); } catch(e){} }
         var jaContou = sessGet(FLAG) === '1';
-        var totalSalvo = parseInt(sessGet(TOTAL_KEY) || '', 10);
-        if (!(totalSalvo >= BASE)) totalSalvo = null;
 
         // --- contador real no CounterAPI (público, sem token) ---
         var UP_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624/up';
@@ -8368,41 +8368,49 @@
             });
         }
 
-        // --- total final = base + up_count real (ou só a base) ---
-        var totalFinal = BASE;
+        // --- tempo real: último valor BOM conhecido nesta página ---
+        // Falha momentânea NÃO derruba o número para a base: o que
+        // está exibido fica. A base pura só resolve o PRIMEIRO
+        // carregamento quando o serviço não respondeu nada ainda.
+        var ultimoBom = null;
         var resolvido = false;
         var esperando = [];
-        function aoResolver(fn){ if (resolvido) fn(totalFinal); else esperando.push(fn); }
-        function resolverTotal(total){
-          if (typeof total === 'number' && total >= BASE){
-            totalFinal = total;
-            sessSet(TOTAL_KEY, String(total));
+        function aoResolver(fn){
+          if (resolvido) fn(ultimoBom === null ? BASE : ultimoBom);
+          else esperando.push(fn);
+        }
+        function aplicarTotal(total){
+          if (typeof total === 'number' && total >= BASE && (ultimoBom === null || total >= ultimoBom)){
+            ultimoBom = total;
+            if (resolvido && exibido && !rodando){
+              // atualização em tempo real: troca o número direto,
+              // sem animação e sem voltar a 0.
+              num.textContent = fmt(ultimoBom);
+            }
           }
           if (!resolvido){
             resolvido = true;
             var fns = esperando; esperando = [];
-            fns.forEach(function(fn){ fn(totalFinal); });
-          } else if (exibido && !rodando){
-            // resposta tardia da rede: corrige o número já exibido
-            num.textContent = fmt(totalFinal);
+            var alvo = (ultimoBom === null ? BASE : ultimoBom);
+            fns.forEach(function(fn){ fn(alvo); });
           }
         }
-        if (totalSalvo !== null){
-          // mesma sessão: reusa o total já exibido, sem novas chamadas
-          resolverTotal(totalSalvo);
-        } else if (window.fetch && window.Promise){
+
+        // --- carga inicial: busca o valor ATUAL a cada carregamento ---
+        if (window.fetch && window.Promise){
           // Teto de espera: se o serviço demorar demais, a animação
-          // não fica presa — resolve com a base e a resposta, quando
-          // chegar, corrige o número exibido.
-          var teto = setTimeout(function(){ resolverTotal(null); }, 4000);
+          // não fica presa — resolve com a base (só neste primeiro
+          // carregamento sem resposta) e a resposta, quando chegar,
+          // corrige o número exibido.
+          var teto = setTimeout(function(){ aplicarTotal(null); }, 4000);
           if (jaContou){
             // já contou nesta sessão: só LÊ o valor atual, sem /up
             buscar(GET_URL).then(function(up){
               clearTimeout(teto);
-              resolverTotal(BASE + up);
+              aplicarTotal(BASE + up);
             }).catch(function(){
               clearTimeout(teto);
-              resolverTotal(null);
+              aplicarTotal(null);
             });
           } else {
             // primeira visita da sessão: incrementa UMA vez. A
@@ -8411,14 +8419,27 @@
             buscar(UP_URL).then(function(up){
               clearTimeout(teto);
               sessSet(FLAG, '1');
-              resolverTotal(BASE + up + 1);
+              aplicarTotal(BASE + up + 1);
             }).catch(function(){
               clearTimeout(teto);
-              resolverTotal(null);
+              aplicarTotal(null);
             });
           }
         } else {
-          resolverTotal(null);
+          aplicarTotal(null);
+        }
+
+        // --- atualização periódica com a página aberta (60s):
+        // só LEITURA (GET), nunca incrementa; em caso de falha,
+        // mantém o último valor bom exibido. ---
+        if (window.fetch && window.Promise){
+          setInterval(function(){
+            buscar(GET_URL).then(function(up){
+              aplicarTotal(BASE + up);
+            }).catch(function(){
+              // falha momentânea: não mexe no número exibido
+            });
+          }, 60000);
         }
 
         function parar(){ if (raf) cancelAnimationFrame(raf); raf = null; rodando = false; }
@@ -8431,7 +8452,14 @@
             if (!rodando) return;
             if (t0 === null) t0 = ts;
             var t = (ts - t0) / DUR;
-            if (t >= 1){ num.textContent = fmt(total); rodando = false; exibido = true; raf = null; return; }
+            if (t >= 1){
+              num.textContent = fmt(total);
+              rodando = false; exibido = true; raf = null;
+              // se uma leitura mais nova chegou durante a animação,
+              // o número assenta no valor mais atual.
+              if (ultimoBom !== null && ultimoBom !== total) num.textContent = fmt(ultimoBom);
+              return;
+            }
             var e = 1 - Math.pow(1 - t, 3);
             num.textContent = fmt(Math.round(START + (total - START) * e));
             raf = requestAnimationFrame(passo);
