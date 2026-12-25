@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Princípios Editoriais — Observatório Online | A Gazeta Diária</title>
+<meta name="description" content="Princípios Editoriais do Observatório Online · A Gazeta Diária: o que é jornalismo para esta casa, os atributos da informação de qualidade, como procedemos diante de fontes, público e redes, o uso de IA e os valores que defendemos." />
+<meta property="og:title" content="Princípios Editoriais — Observatório Online" />
+<meta property="og:description" content="Jornalismo é produzir um primeiro conhecimento sobre fatos e pessoas — com verdade, checagem e o mesmo critério para aliado e adversário." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agazetadiaria.com.br/principios-editoriais.html" />
+<link rel="icon" href="assets/logo.png?v=20261223" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#081028; --navy-2:#0d1838; --red:#E02028; --red-dark:#b3121a;
+    --ink:#101828; --muted:#5b6b84; --line:#dde4ef; --bg:#f2f5fa;
+    --surface:#ffffff; --surface-2:#eef2f9; --sec:#C6D2E2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--ink)}
+  h1,h2,h3,h4,.ui{font-family:"Libre Franklin",system-ui,sans-serif}
+  a{color:var(--red-dark)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* ---------- topo ---------- */
+  .topo{background:var(--navy);color:#fff}
+  .topo-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topo img{width:44px;height:44px;object-fit:contain}
+  .topo .marca{line-height:1.05}
+  .topo .marca b{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.06rem;letter-spacing:.01em;text-transform:uppercase}
+  .topo .marca span{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--sec);text-transform:uppercase}
+  .topo .voltar{margin-left:auto;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.86rem;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:10px;white-space:nowrap}
+  .topo .voltar:hover{background:rgba(255,255,255,.08)}
+
+  /* ---------- capa ---------- */
+  .capa{background:var(--surface);border-bottom:1px solid var(--line)}
+  .capa-faixa{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);height:64px;border-bottom:5px solid var(--red)}
+  .capa-in{padding:52px 0 56px}
+  .capa .veiculo{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+  .capa h1{margin:0;font-size:clamp(2.4rem,6.5vw,4rem);font-weight:900;line-height:1.04;letter-spacing:-.015em;color:var(--navy)}
+  .capa .lema{margin:22px 0 0;font-size:clamp(1.08rem,2.4vw,1.3rem);font-style:italic;color:var(--muted);max-width:560px;line-height:1.5}
+  .capa .edicao{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);font-family:"Libre Franklin",system-ui,sans-serif;font-size:.92rem;font-weight:700;color:var(--navy);letter-spacing:.03em}
+  .capa .edicao span{color:var(--muted);font-weight:500}
+
+  /* ---------- blocos de texto ---------- */
+  main{padding:44px 0 8px}
+  .bloco{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px 36px;margin:0 0 26px}
+  @media(max-width:640px){.bloco{padding:26px 22px}}
+  .bloco h2{margin:0 0 6px;font-size:1.55rem;font-weight:900;color:var(--navy);line-height:1.2}
+  .bloco p{font-size:1.06rem;line-height:1.72;margin:0 0 14px}
+  .bloco p:last-child{margin-bottom:0}
+  .eyebrow{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+
+  /* ---------- sumário ---------- */
+  .sumario{list-style:none;margin:10px 0 0;padding:0}
+  .sumario li{border-top:1px solid var(--line)}
+  .sumario li:first-child{border-top:0}
+  .sumario a{display:flex;align-items:baseline;gap:16px;padding:13px 2px;text-decoration:none;color:var(--navy)}
+  .sumario a:hover{color:var(--red-dark)}
+  .sumario .n{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.25rem;color:var(--red);min-width:44px}
+  .sumario .t{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.3}
+  .sumario .s{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:.92rem;color:var(--muted);margin-top:2px}
+
+  /* ---------- capítulos ---------- */
+  .cap{margin:0 0 26px}
+  .cap-head{display:flex;align-items:flex-start;gap:20px;margin:38px 0 4px}
+  .cap-num{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:3rem;line-height:.95;color:var(--navy);border-bottom:5px solid var(--red);padding-bottom:6px}
+  .cap-head h2{margin:4px 0 0;font-size:1.6rem;font-weight:900;color:var(--navy);line-height:1.18}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 36px;margin:16px 0 0}
+  @media(max-width:640px){.item{padding:22px}}
+  .item h3{margin:0 0 12px;font-size:1.18rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .item h3 .in{color:var(--red);margin-right:8px}
+  .item p{font-size:1.05rem;line-height:1.72;margin:0 0 14px}
+  .item p:last-child{margin-bottom:0}
+
+  /* ---------- caixas de destaque ---------- */
+  .caixa{background:var(--surface-2);border-left:5px solid var(--red);border-radius:0 12px 12px 0;padding:20px 24px;margin:18px 0 4px}
+  .caixa h4{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--navy)}
+  .caixa p{font-size:1rem;line-height:1.65;margin:0}
+
+  .fundamentos{background:var(--navy);color:#fff;border-radius:16px;padding:30px 36px;margin:16px 0 0}
+  @media(max-width:640px){.fundamentos{padding:24px 22px}}
+  .fundamentos h3{margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#fff}
+  .fundamentos p{font-size:1.02rem;line-height:1.7;margin:0;color:#e8edf6}
+  .fundamentos a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .fundamentos strong{color:#fff}
+
+  /* ---------- fale com a redação / rodapé ---------- */
+  .contato{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 36px;margin:0 0 34px;text-align:left}
+  @media(max-width:640px){.contato{padding:24px 22px}}
+  .contato h2{margin:0 0 10px;font-size:1.4rem;font-weight:900;color:var(--navy)}
+  .contato p{font-size:1.05rem;line-height:1.7;margin:0 0 10px}
+  .contato .tel{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.3rem;color:var(--red-dark)}
+  footer{background:var(--navy);color:var(--sec);padding:30px 0 36px;margin-top:8px}
+  footer .f-in{display:flex;gap:14px;align-items:flex-start}
+  footer img{width:36px;height:36px;object-fit:contain}
+  footer p{margin:6px 0 0;font-size:.86rem;line-height:1.5}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- PREVIA-BANNER: remover quando o Giovani aprovar o documento -->
+<div style="background:#E02028;color:#fff;font-family:'Libre Franklin',system-ui,sans-serif;font-weight:800;font-size:.9rem;text-align:center;padding:10px 14px;letter-spacing:.02em">PRÉVIA — Princípios Editoriais em conferência. Ainda não divulgado na página inicial do portal.</div>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <img src="assets/logo.png?v=20261223" alt="Observatório Online" />
+    <div class="marca"><b>Observatório Online</b><span>A Gazeta Diária</span></div>
+    <a class="voltar" href="index.html">← Voltar ao portal</a>
+  </div>
+</header>
+
+<section class="capa">
+  <div class="capa-faixa"></div>
+  <div class="wrap capa-in">
+    <p class="veiculo">Observatório Online · A Gazeta Diária</p>
+    <h1>Princípios<br />Editoriais</h1>
+    <p class="lema">Primeiro a verdade. Depois a clareza. Por último, a elegância da apresentação.</p>
+    <p class="edicao">1ª edição — dezembro de 2026 <span>· Canaã dos Carajás, Pará</span></p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="bloco" id="apresentacao">
+      <p class="eyebrow">Apresentação</p>
+      <h2>O que é jornalismo para esta casa — e como o leitor pode conferir</h2>
+      <p>Entendemos o jornalista como, antes de tudo, um funcionário da notícia. Jornalismo, para o Observatório Online · A Gazeta Diária, é o conjunto de atividades que, seguindo regras e princípios, produz um <strong>primeiro conhecimento sobre fatos e pessoas</strong>: a decisão da Prefeitura que muda o seu bolso, o buraco na sua rua, a escala de trabalho no comércio, o repasse de royalties do município. Um conhecimento que será aprofundado depois — por novas apurações e pela história — mas que nasce com um grau de fidedignidade e correção que o leitor pode cobrar.</p>
+      <p>Veículo cujo propósito central é conhecer e informar faz jornalismo; veículo cujo propósito é convencer e defender uma causa faz propaganda. Esta casa é da primeira espécie. Estes princípios são o compromisso público que permite a qualquer um verificar se a nossa prática é condizente com a nossa crença. Eles organizam, em documento próprio, a política editorial que já praticamos todos os dias — e caminham junto com o nosso Código de Ética e Conduta, sem substituí-lo.</p>
+    </section>
+
+    <section class="bloco" id="sumario">
+      <p class="eyebrow">Sumário</p>
+      <h2>O que você encontra nestes princípios</h2>
+      <ol class="sumario">
+        <li><a href="#cap01"><span class="n">01</span><span class="t">Os atributos da informação de qualidade<span class="s">Verdade e checagem, imparcialidade, correção e pertinência da imagem</span></span></a></li>
+        <li><a href="#cap02"><span class="n">02</span><span class="t">Como procedemos<span class="s">Diante das fontes, do público, dos colegas, desta casa e das redes sociais</span></span></a></li>
+        <li><a href="#cap03"><span class="n">03</span><span class="t">O uso de inteligência artificial no jornalismo<span class="s">IA identificada, como suporte — apuração e edição 100% humanas</span></span></a></li>
+        <li><a href="#cap04"><span class="n">04</span><span class="t">Os valores que defendemos<span class="s">O interesse público, a comunidade e a democracia como imperativo</span></span></a></li>
+      </ol>
+    </section>
+
+    <section class="cap" id="cap01">
+      <div class="cap-head"><div class="cap-num">01</div><h2>Os atributos da<br />informação de qualidade</h2></div>
+      <article class="item">
+        <h3><span class="in">1.</span>Verdade e checagem: tolerância zero com conteúdo falso</h3>
+        <p>Todas as reportagens passam por verificação de fontes, cruzamento de dados e checagem técnica antes da publicação. Trabalhamos com a <strong>fonte conferida na origem</strong> — órgão público, documento, dado primário — nunca com trecho solto ou republicação sem checar o original. E aplicamos o <strong>Gate de Atualidade</strong>: fato velho não é apresentado como novo; informação com mais de 48 horas é revisada antes de voltar ao ar.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">2.</span>Imparcialidade: o mesmo critério para aliado e adversário</h3>
+        <p>Quem é citado em acusação é ouvido — ou a matéria registra que foi procurado. <strong>Não publicamos por favorecimento:</strong> o mesmo critério vale para aliado e adversário, para o poder público e para a maior empresa da região. A notícia desta casa não faz campanha; opinião, quando existe, é identificada e assinada como opinião.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">3.</span>Correção sinalizada e direito de resposta</h3>
+        <p>Erros fáticos são corrigidos com agilidade e transparência, com a alteração <strong>sinalizada e explicada no próprio texto</strong> — na hora, na mesma rodada, no portal e nas redes. Quem foi citado tem <strong>direito de resposta</strong> garantido, nos termos da Lei nº 13.188/2015. Conteúdo verdadeiro não é removido sob pressão: o remédio de quem se sente atingido é responder, não apagar.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">4.</span>Pertinência da imagem</h3>
+        <p>A foto de uma matéria retrata <strong>o sujeito da própria matéria</strong>, na mesma esfera: matéria municipal, imagem do município; matéria nacional, imagem do órgão ou da pessoa nacional. Não ilustramos notícia com figura de outra esfera ou com banco de imagem genérico sem relação com o fato. Sem imagem pertinente, a matéria espera — não sai com a imagem errada. A fonte de cada foto é conferida e creditada; material da Prefeitura é creditado à <strong>Ascom</strong>.</p>
+        <div class="caixa">
+          <h4>Formato gancho, sem sensacionalismo</h4>
+          <p>Nossas edições abrem pelo fato que mais importa ao leitor — o gancho — e trazem debate e enquete para o público participar. Gancho não é susto: manchete promete só o que a matéria entrega, e capa de edição nunca se repete.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cap" id="cap02">
+      <div class="cap-head"><div class="cap-num">02</div><h2>Como procedemos</h2></div>
+      <article class="item">
+        <h3><span class="in">5.</span>Diante das fontes</h3>
+        <p>Trabalhamos com fontes identificadas e conferidas na origem. A identidade de quem nos passa informação sob sigilo é protegida, conforme o Código de Ética dos Jornalistas Brasileiros (FENAJ). Fonte não compra, não pauta por favor e não recebe promessa: o que ela diz é checado como qualquer outra afirmação.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">6.</span>Diante do público</h3>
+        <p>O leitor é a razão desta casa existir. Toda edição traz <strong>debate e enquete</strong>; comentários são respondidos na voz do Observatório; e a cobrança do leitor — erro apontado, dado contestado — é recebida, apurada e respondida. Publicação só é afirmada depois de conferida na superfície onde saiu.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">7.</span>Diante dos colegas e dos concorrentes</h3>
+        <p>Respeitamos o trabalho de quem disputa o mesmo público: não publicamos afirmação que saibamos ser enganosa sobre outro veículo, e material de colega é creditado. Medimos a concorrência com número conferido na fonte — nunca com chute.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">8.</span>Diante desta casa e da publicidade</h3>
+        <p>Publicidade é sempre <strong>identificada como publicidade</strong> — nunca disfarçada de jornalismo. Todo anúncio veiculado é honesto, verdadeiro e comprovável: produto, preço e anunciante são reais e validados antes de entrar no ar. A publicidade leva o cliente até a porta do anunciante; <strong>não prometemos venda garantida a ninguém</strong> — e anúncio não compra uma linha do nosso jornalismo.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">9.</span>Nas redes sociais</h3>
+        <p>Nossas redes são o próprio produto: o que não publicaríamos no portal, não publicamos na rede. Publicamos em todas as redes da casa, nenhuma só, com formato e dimensões conferidos antes de subir. Perfis em nome do Observatório Online · A Gazeta Diária só são criados e operados com autorização da direção.</p>
+      </article>
+    </section>
+
+    <section class="cap" id="cap03">
+      <div class="cap-head"><div class="cap-num">03</div><h2>O uso de inteligência artificial<br />no jornalismo</h2></div>
+      <article class="item">
+        <h3><span class="in">10.</span>IA é suporte; a responsabilidade é humana</h3>
+        <p>Ferramentas de inteligência artificial são utilizadas estritamente como <strong>suporte técnico e otimização de fluxo de trabalho</strong>. Todo o processo de apuração e edição permanece sob supervisão e responsabilidade <strong>100% humana</strong>. Conteúdo gerado ou auxiliado por IA é <strong>identificado como tal</strong> — inclusive os nossos apresentadores virtuais, declarados como IA em tudo o que apresentam. IA não assina matéria, não decide pauta e não substitui a checagem: quem responde pelo que sai é a redação.</p>
+      </article>
+    </section>
+
+    <section class="cap" id="cap04">
+      <div class="cap-head"><div class="cap-num">04</div><h2>Os valores que defendemos</h2></div>
+      <article class="item">
+        <h3><span class="in">11.</span>O interesse público acima de qualquer interesse</h3>
+        <p>Defendemos o direito do morador de Canaã dos Carajás e do Sudeste do Pará de saber o que o poder público e as grandes empresas fazem com o que é de todos: o orçamento, os royalties, a água, o ar, a escala de trabalho. Defendemos a democracia, o contraditório e a liberdade de imprensa — inclusive quando a cobrança recai sobre quem nos é próximo. Informar bem é, para nós, a forma de igualar o mundo: quem tem a informação certa decide melhor a própria vida.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">12.</span>Vigência e revisão</h3>
+        <p>Estes princípios valem para o portal e para todas as redes do Observatório Online · A Gazeta Diária, e são revisados sempre que a nossa prática mudar — para continuarem dizendo só o que é verdade sobre nós. <strong>Última atualização: 25 de dezembro de 2026.</strong></p>
+      </article>
+    </section>
+
+    <section class="contato" id="contato">
+      <p class="eyebrow">Fale com a redação</p>
+      <h2>Estes princípios na prática: fale com a redação</h2>
+      <p>Viu uma matéria nossa sem fonte, sem contraditório ou com número não conferido? Cobrança de leitor é bem-vinda e é respondida: fale com a redação pelo WhatsApp oficial:</p>
+      <p class="tel">(94) 99100-5441</p>
+      <p>Correção procedente entra no ar com a sinalização devida.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <img src="assets/logo.png?v=20261223" alt="" />
+    <div>
+      <p><strong style="color:#fff">Observatório Online · A Gazeta Diária</strong> — Canaã dos Carajás, Pará.</p>
+      <p>Princípios Editoriais · 1ª edição — dezembro de 2026 · Última atualização: 25 de dezembro de 2026.</p>
+      <p>Base: <a href="https://fenaj.org.br/codigo-de-etica-dos-jornalistas-brasileiros/" target="_blank" rel="noopener">Código de Ética dos Jornalistas Brasileiros (FENAJ)</a> · <a href="https://www.conar.org.br/codigos" target="_blank" rel="noopener">Código Brasileiro de Autorregulamentação Publicitária (CONAR)</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
