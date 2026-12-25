@@ -11653,24 +11653,42 @@
          Ordem de Giovani em chamada de voz, 25/12/2026 ~07:29-07:35.
          Capa/destaque e furos seguem FORA do algoritmo. -->
     <script type="application/json" id="obsFichaSchemaV2">{
-  "ficha": "OBS_FICHA v2 — desempenho por card e por tema (coleta anônima, agregada, neste aparelho até a coleta global ser ligada)",
+  "ficha": "OBS_FICHA v2 — desempenho por card e por tema (coleta anônima e agregada; neste aparelho até a coleta global ser ligada)",
+  "fonteUnica": "FONTE ÚNICA (ordem de Giovani, 25/12/2026 ~07:39): os mesmos números alimentam (a) as decisões do algoritmo, (b) a ficha e a auditoria diária das 06:01 e (c) o Painel Modo Deus — MTBF, SLA e KPIs da Dashboard Macro leem desta base. Não existem contadores paralelos divergentes.",
+  "registroDeEvento": {
+    "track": "data-track único da matéria",
+    "tema": "editoria/tema do card",
+    "origem": "utm_source da chegada/sessão (whatsapp, facebook, google, direto...)",
+    "dataHora": "bucket horário America/Belem do evento (AAAA-MM-DDTHH)",
+    "tipoDia": "tipo do dia no calendário do algoritmo (cumprimento, festivo, feriado, fim-de-semana, comum)",
+    "tipoEvento": "abertura | leitura-completa | tempo | compartilhamento | video | continue-lendo",
+    "rede": "quando tipoEvento=compartilhamento: whatsapp, telegram, facebook, x, bluesky, linkedin, email"
+  },
   "card": {
     "track": "data-track único da matéria",
     "tema": "editoria/tema do card",
     "edicao": "edição de origem (07h/10h/13h/16h/19h/22h)",
     "dia": "data da matéria (AAAA-MM-DD)",
-    "tipoDia": "tipo do dia no calendário do algoritmo (cumprimento, festivo, feriado, fim-de-semana, comum)",
+    "tipoDia": "tipo do dia (calendário)",
     "aberturas": "quantas vezes a matéria foi aberta no painel de leitura",
     "tempoSeg": "tempo total de leitura acumulado (segundos)",
     "concluidas": "leituras até o fim (rolou até o fim ou 45s+)",
     "videos": "toques no vídeo da matéria/vitrine",
     "continues": "cliques em 'continue lendo' a partir desta matéria",
     "shares": { "whatsapp": 0, "telegram": 0, "facebook": 0, "x": 0, "bluesky": 0, "linkedin": 0, "email": 0 },
-    "relevanciaViva": "placar vivo do ranking (sinal com meia-vida de 12h; morre para o ranking com 72h)"
+    "relevanciaViva": "placar vivo do ranking (sinal com meia-vida; morre para o ranking no fim da vida ativa)"
   },
   "tema": { "aberturas": 0, "tempoSeg": 0, "concluidas": 0, "sharesTotal": 0, "sharesWhats": 0 },
-  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES",
-  "arquivo": "a ficha fica arquivada por 90 dias para o estudo semanal (balanço de domingo) e mensal; o ranking usa só o sinal vivo"
+  "cicloDeVida": {
+    "nascimento": "primeiro evento registrado do card",
+    "meiaVidaH": 12,
+    "vidaAtivaH": 48,
+    "morteRankingH": 72,
+    "arquivoDias": 90,
+    "destino": "morto para o ranking, a ficha NÃO se apaga: fica arquivada para o estudo semanal (balanço de domingo) e mensal",
+    "nota": "parâmetros iniciais de 25/12/2026, a calibrar com Giovani"
+  },
+  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES"
 }
 </script>
     <script>
