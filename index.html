@@ -423,6 +423,53 @@
       @media(max-width:899px){.dia-topo .pub-hoje{flex:0 1 108px;min-width:0;max-width:none}}
       @media(max-width:640px){.dia-topo .pub-hoje{flex:0 0 auto}.dia-topo .pub-ritmo{font-size:.52rem}}
       @media(max-width:400px){.dia-topo .pub-ritmo{font-size:.48rem}}
+      /* BOTÃO NOTÍCIAS 24/7 (ordem de Giovani em 25/12/2026, chamada
+         de voz ~13:12–13:14): terceiro bloco da fileira dos contadores
+         (.dia-topo), ao lado de VISITANTES e PUBLICAÇÕES HOJE, na
+         mesma altura (a fileira é align-items:stretch) e esticando
+         até a lateral do conteúdo (flex:1). Conteúdo TODO EM UMA
+         LINHA SÓ (nowrap): selo AO VIVO piscando (opacidade ~1.1s),
+         "Notícias" fixo em navy e SOMENTE o "24/7" alternando de cor
+         vermelho #E02028 ↔ verde #1db954 (~1.1s), "a cada 5 minutos"
+         fixo. No celular a fileira se adapta: fontes e padding
+         encolhem; abaixo de 640px o botão desce para a própria linha
+         ocupando a largura toda — continua uma linha só por dentro,
+         sem estourar a tela e sem ficar ilegível. */
+      @keyframes n247pisca{0%,55%{opacity:1}56%,100%{opacity:.25}}
+      @keyframes n247cor{0%,49%{color:#E02028}50%,100%{color:#1db954}}
+      .dia-topo .n247{
+        flex:1 1 auto;min-width:0;margin:0;
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        padding:6px 12px;background:#fff;border:2px solid #081028;
+        border-top:5px solid #E02028;border-radius:12px;white-space:nowrap;
+      }
+      .dia-topo .n247-live{
+        flex:none;background:#E02028;color:#fff;font-weight:800;
+        font-size:.62rem;letter-spacing:.08em;line-height:1;
+        padding:4px 7px;border-radius:5px;animation:n247pisca 1.1s infinite;
+      }
+      .dia-topo .n247-txt{font-weight:900;color:#081028;font-size:1rem;line-height:1.1;white-space:nowrap}
+      .dia-topo .n247-num{animation:n247cor 1.1s infinite}
+      .dia-topo .n247-cad{font-size:.72rem;font-weight:700;color:#081028;line-height:1.1;white-space:nowrap}
+      @media(max-width:899px){
+        .dia-topo .n247{gap:6px;padding:6px 8px}
+        .dia-topo .n247-txt{font-size:.85rem}
+        .dia-topo .n247-cad{font-size:.62rem}
+        .dia-topo .n247-live{font-size:.55rem;padding:3px 6px}
+      }
+      @media(max-width:640px){
+        .dia-topo{flex-wrap:wrap}
+        .dia-topo .n247{flex:1 1 100%;gap:6px;padding:6px 8px;border-radius:10px}
+        .dia-topo .n247-txt{font-size:.85rem}
+        .dia-topo .n247-cad{font-size:.64rem}
+        .dia-topo .n247-live{font-size:.56rem;padding:3px 6px}
+      }
+      @media(max-width:400px){
+        .dia-topo .n247{gap:5px;padding:5px 6px}
+        .dia-topo .n247-txt{font-size:.78rem}
+        .dia-topo .n247-cad{font-size:.58rem}
+        .dia-topo .n247-live{font-size:.52rem;padding:3px 5px}
+      }
       /* FAIXA DOS DIAS EM UMA LINHA SÓ NO CELULAR (correção de
          23/12/2026): abaixo de 900px nada mais ocupa a largura
          inteira — botões, contador e tempo encolhem lado a lado.
@@ -2409,16 +2456,6 @@
     <div class="datebar">
       <div class="wrap datebar-in">
         <span style="display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill:var(--red);flex:none"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg><span><strong id="dataHoje">Canaã dos Carajás · PA</strong> · Canaã dos Carajás — PA</span></span>
-        <div class="edicoes" aria-label="Horários das edições do dia">
-          <span class="lbl">Edições de hoje</span>
-          <span class="hora" data-h="7">7h</span>
-          <span class="hora" data-h="10">10h</span>
-          <span class="hora" data-h="13">13h</span>
-          <span class="hora" data-h="16">16h</span>
-          <span class="hora" data-h="19">19h</span>
-          <span class="hora" data-h="22">22h</span>
-          <span class="lbl" id="proxEdicao"></span>
-        </div>
       </div>
     </div>
 
@@ -2514,6 +2551,18 @@
           <div class="tot-lbl">Publicações hoje</div>
           <div class="tot-num" id="pubHojeNum">0</div>
           <div class="pub-ritmo" id="pubRitmo">—/hora hoje</div>
+        </div>
+        <!-- BOTÃO NOTÍCIAS 24/7 — terceiro bloco da fileira dos
+             contadores, ao lado de Visitantes e Publicações hoje
+             (ordem de Giovani em 25/12/2026, chamada de voz
+             ~13:12–13:14): AO VIVO piscando + Notícias 24/7 (só o
+             24/7 alterna vermelho/verde) + a cada 5 minutos, TUDO EM
+             UMA LINHA SÓ; a fileira estica até a lateral e no celular
+             se adapta sem estourar a tela (CSS .n247). -->
+        <div class="n247" role="note" aria-label="Notícias 24 por 7: notícia nova a cada 5 minutos">
+          <span class="n247-live">AO VIVO</span>
+          <span class="n247-txt">Notícias <span class="n247-num">24/7</span></span>
+          <span class="n247-cad">a cada 5 minutos</span>
         </div>
         <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
              (espaço apontado e aprovado pelo dono em 23/12/2026):
