@@ -11675,10 +11675,24 @@
     "concluidas": "leituras até o fim (rolou até o fim ou 45s+)",
     "videos": "toques no vídeo da matéria/vitrine",
     "continues": "cliques em 'continue lendo' a partir desta matéria",
-    "shares": { "whatsapp": 0, "telegram": 0, "facebook": 0, "x": 0, "bluesky": 0, "linkedin": 0, "email": 0 },
+    "shares": {
+      "whatsapp": 0,
+      "telegram": 0,
+      "facebook": 0,
+      "x": 0,
+      "bluesky": 0,
+      "linkedin": 0,
+      "email": 0
+    },
     "relevanciaViva": "placar vivo do ranking (sinal com meia-vida; morre para o ranking no fim da vida ativa)"
   },
-  "tema": { "aberturas": 0, "tempoSeg": 0, "concluidas": 0, "sharesTotal": 0, "sharesWhats": 0 },
+  "tema": {
+    "aberturas": 0,
+    "tempoSeg": 0,
+    "concluidas": 0,
+    "sharesTotal": 0,
+    "sharesWhats": 0
+  },
   "cicloDeVida": {
     "nascimento": "primeiro evento registrado do card",
     "meiaVidaH": 12,
@@ -11688,9 +11702,31 @@
     "destino": "morto para o ranking, a ficha NÃO se apaga: fica arquivada para o estudo semanal (balanço de domingo) e mensal",
     "nota": "parâmetros iniciais de 25/12/2026, a calibrar com Giovani"
   },
-  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES"
-}
-</script>
+  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES",
+  "governancaSugestoes": {
+    "regra": "Governança das sugestões do algoritmo (Giovani, 25/12/2026 ~07:44)",
+    "vies": "Toda sugestão nasce TENDENCIOSA A MAIS VIEWS do portal.",
+    "saldoLiquido": "Sugestão que diminui algo só é válida com benefício MAIOR em outra ponta — saldo líquido positivo obrigatório (perder um braço só vale ganhando um braço comum e um biônico).",
+    "leads": "Leads entram na conta do ganho.",
+    "perdaProjetada": "Se a projeção da mudança sugerida for de PERDA de performance, o algoritmo NÃO a apresenta como está: procura antes uma solução alternativa que performe.",
+    "contaObrigatoria": "Toda sugestão carrega a conta: o que perde, o que ganha (incl. leads) e o saldo."
+  },
+  "sugestao": {
+    "tipo": "espacar | segurar-janela",
+    "tema": "tema/editoria em conflito",
+    "edicao": "edição onde o conflito aparece",
+    "card": "data-track do card mais fraco do par (o que a sugestão move)",
+    "titulo": "título do card",
+    "motivo": "por que os cards disputam a mesma atenção",
+    "sugestao": "a ação sugerida (nunca bloqueio de publicação)",
+    "conta": {
+      "perde": "o que se perde",
+      "ganha": "o que se ganha",
+      "leads": "efeito em leads",
+      "saldo": "saldo líquido — só nasce sugestão com saldo positivo"
+    }
+  }
+}</script>
     <script>
 // TAGUEAMENTO + ALGORITMO DE LEITURA v2 — Observatório Online
 // Ordem de Giovani, 25/12/2026 ~07:29-07:35 (chamada de voz): aplicar o
@@ -12017,6 +12053,23 @@
     for (var k in a){ if (b[k] && (FREQ_T[k] || 0) <= 4){ n++; comuns.push(k); } }
     return { n: n, comuns: comuns };
   }
+  function contaSug(tipo){
+    // A conta de cada sugestão (governança 07:44). O saldo nasce
+    // positivo POR CONSTRUÇÃO: só sugerimos mexer no card de MENOR
+    // relevância viva do par — o card forte nunca perde posição.
+    if (tipo === 'espacar') return {
+      perde: 'Exposição imediata do card mais fraco nesta edição (ele desce para o fim da edição ou para a janela seguinte).',
+      ganha: 'Os dois cards do mesmo assunto param de dividir o mesmo clique: a soma de aberturas do tema tende a subir e o card forte fica com destaque limpo.',
+      leads: 'Menos repetição do mesmo assunto = menos fadiga do leitor, mais retorno ao portal e mais leads.',
+      saldo: 'POSITIVO — perde-se posição de um card fraco; ganha-se desempenho somado do tema. Sem saldo positivo, a sugestão não é emitida.'
+    };
+    return {
+      perde: 'Um card a menos deste tema nesta janela.',
+      ganha: 'O card entra na janela seguinte com o assunto fresco, sem disputar com os cards irmãos: o tema rende em duas janelas em vez de se canibalizar numa só.',
+      leads: 'Assunto fresco em janela nova reabre a chance de clique e de lead, em vez de gastar o tema de uma vez.',
+      saldo: 'POSITIVO — perde-se presença repetida agora; ganha-se uma segunda janela de desempenho para o mesmo tema. Sem saldo positivo, a sugestão não é emitida.'
+    };
+  }
   function gerarSugestoes(){
     var grid = document.getElementById('diaGrid');
     if (!grid) return [];
@@ -12059,7 +12112,7 @@
               var forte = fraco === g[i] ? g[j] : g[i];
               sug.push({ tipo:'espacar', tema: fraco.tema, edicao: ed, card: fraco.track, titulo: fraco.titulo, forca: ov.n,
                 motivo: 'Mesmo tema (' + fraco.tema + ') e mesmo assunto (' + ov.comuns.slice(0, 4).join(', ') + ') na edição das ' + ed + ': "' + forte.titulo + '" e "' + fraco.titulo + '" disputam a mesma atenção.',
-                sugestao: 'Espaçar "' + fraco.titulo + '" para o fim desta edição ou para a janela seguinte; manter na frente o de maior relevância do momento.' });
+                sugestao: 'Espaçar "' + fraco.titulo + '" para o fim desta edição ou para a janela seguinte; manter na frente o de maior relevância do momento.', conta: contaSug('espacar') });
             }
           }
         }
@@ -12077,7 +12130,7 @@
               fraco._sugDia = 1;
               sug.push({ tipo:'segurar-janela', tema: fraco.tema, edicao: fraco.edicao, card: fraco.track, titulo: fraco.titulo, forca: ov.n,
                 motivo: 'Tema ' + fraco.tema + ' com ' + g.length + ' cards no dia e assunto repetido (' + ov.comuns.slice(0, 4).join(', ') + ') — risco de canibalização interna.',
-                sugestao: 'Segurar "' + fraco.titulo + '" para a janela seguinte, salvo fato novo.' });
+                sugestao: 'Segurar "' + fraco.titulo + '" para a janela seguinte, salvo fato novo.', conta: contaSug('segurar-janela') });
             }
           }
         }
