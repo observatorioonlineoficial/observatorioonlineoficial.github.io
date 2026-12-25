@@ -397,15 +397,6 @@
          23/12/2026) */
       .dia-topo .totalizador .tot-lbl{font-size:.68rem;letter-spacing:.14em;line-height:1.1;margin:0 0 3px}
       .dia-topo .totalizador .tot-num{font-size:1.6rem;margin:0;white-space:nowrap}
-      /* CONTADOR DE PUBLICAÇÕES HOJE ao lado do de Visitantes (ordem
-         de Giovani em 25/12/2026, com emenda do mesmo dia): mesmo
-         bloco visual do vizinho, um pouco mais estreito; sob o número
-         do dia vai a linha miúda do RITMO médio real do dia. */
-      .dia-topo .pub-hoje{flex:0 1 138px;max-width:158px;min-width:106px}
-      .dia-topo .pub-ritmo{font-size:.62rem;font-weight:800;letter-spacing:.05em;color:var(--sec);line-height:1.15;margin-top:2px;white-space:nowrap}
-      @media(max-width:899px){.dia-topo .pub-hoje{flex:0 1 108px;min-width:0;max-width:none}}
-      @media(max-width:640px){.dia-topo .pub-hoje{flex:0 0 auto}.dia-topo .pub-ritmo{font-size:.52rem}}
-      @media(max-width:400px){.dia-topo .pub-ritmo{font-size:.48rem}}
       /* FAIXA DOS DIAS EM UMA LINHA SÓ NO CELULAR (correção de
          23/12/2026): abaixo de 900px nada mais ocupa a largura
          inteira — botões, contador e tempo encolhem lado a lado.
@@ -2483,20 +2474,6 @@
         <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
           <div class="tot-lbl">Visitantes</div>
           <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
-        </div>
-        <!-- CONTADOR DE PUBLICAÇÕES DO DIA — ao lado do contador de
-             Visitantes (ordem de Giovani em 25/12/2026, com emenda do
-             mesmo dia para mostrar também o RITMO): VOLUME = cards do
-             dia corrente (America/Belem) dentro de #diaGrid, a mesma
-             grade que alimenta o Feed Agora — matérias realmente no
-             ar hoje (edições + extras/furos), sem base inventada.
-             RITMO = média real do dia até o momento (volume ÷ horas
-             decorridas desde a meia-noite em Belém). Ao virar o dia,
-             zera sozinho. Preenchido pelo script no fim da página. -->
-        <div class="totalizador pub-hoje" id="pubHoje" aria-label="Publicações de hoje no portal">
-          <div class="tot-lbl">Publicações hoje</div>
-          <div class="tot-num" id="pubHojeNum">0</div>
-          <div class="pub-ritmo" id="pubRitmo">—/hora hoje</div>
         </div>
         <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
              (espaço apontado e aprovado pelo dono em 23/12/2026):
@@ -6744,18 +6721,6 @@
                   <h3>A PRIMEIRA ÁRVORE DE NATAL DA DONA DAG</h3>
                 </figcaption>
               </figure>
-              <figure class="vid-embed short" id="video-variante" data-track-view="video-variante-pj21-fiocruz">
-                <div class="vid-frame r916">
-                  <button type="button" class="yt-facade" data-embed="https://www.youtube.com/embed/KnHz2LAQ5JM" data-title="Short — COVID: NOVA VARIANTE PJ.2.1 JÁ ESTÁ EM TODAS AS REGIÕES DO BRASIL" data-track="video-variante-pj21-fiocruz">
-                    <img src="assets/portal-2026-12-25-furo-variante-covid.jpg?v=20261225" alt="Vídeo: Nova variante da Covid já circula em todas as regiões do Brasil e é 66% das amostras, diz Fiocruz" loading="lazy" />
-                  </button>
-                  <noscript><iframe src="https://www.youtube.com/embed/KnHz2LAQ5JM" title="Short — COVID: NOVA VARIANTE PJ.2.1 JÁ ESTÁ EM TODAS AS REGIÕES DO BRASIL" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></noscript>
-                </div>
-                <figcaption>
-                  <span class="k">Short · Extra</span>
-                  <h3>NOVA VARIANTE DA COVID JÁ CIRCULA EM TODAS AS REGIÕES DO BRASIL</h3>
-                </figcaption>
-              </figure>
               <figure class="vid-embed short" id="video-nortemix" data-track-view="video-nortemix-escalas-trt8">
                 <div class="vid-frame r916">
                   <button type="button" class="yt-facade" data-embed="https://www.youtube.com/embed/999wh5ViUps" data-title="Short — CANAÃ: NATAL NÃO É FOLGA DA ESCALA, DECIDE A JUSTIÇA" data-track="video-nortemix-escalas-trt8">
@@ -8957,7 +8922,6 @@
           { k:'indio', resumo:'Júlio Neto preside a associação de moradores do bairro, às margens da PA-160, km 64.',
             meta:'Canaã dos Carajás · Edição de 20/12', muda:'A história do Vale Canaã é contada por quem vive nela: conheça o trabalho da associação de moradores do bairro.', video:true, yt:'3FxwRB7WOzg' },
           { k:'dona dag', video:true, yt:'UwwLvH2JQAs' },
-          { k:'nova variante da covid', video:true, yt:'KnHz2LAQ5JM' },
           { k:'refazer as escalas', video:true, yt:'999wh5ViUps' },
           { k:'1.447 premiacoes', video:true, yt:'0UrikOsl0jQ', w:1 },
           { k:'cheque pecuaria', video:true, yt:'wD-N7PbYAGY', w:1 },
@@ -10554,10 +10518,10 @@
           "UCuiLR4p6wQ3xLEm15pEn1Xw": "h1DwCykSmxY",
           "UCvdwhh_fDyWccR42-rReZLw": "0x0vYrpjg-A",
           "UCd7VVhgnd2eCv9JEghvR_1w": "XkSiyJow-M4",
-          "UCKdKqdPhuSzEmiYiM1bQ89w": "hZW5s2ktSac",
+          "UCKdKqdPhuSzEmiYiM1bQ89w": "XKp6GEaofj8",
           "UC7MUmXqD_kEChxYFME0bdtg": "pKa1cybPt2c",
           "UCLA_DiR1FfKNvjuUpBHmylQ": "-7rurBIgjgw",
-          "UCP391YRAjSOdM_bwievgaZA": "RLKf_YWUHrk",
+          "UCP391YRAjSOdM_bwievgaZA": "_1GKiKDaDbQ",
           "UC376n347Ob5Lwzq2WGzF1AA": "juxIbtq7x7Q",
           "UCwQ6N3gJGWFG8bXgaxkedIw": "Nr9muBR6v9Y",
           "UCDqQY7P_5eVPR1JctquwpPQ": "6NocD2RQQOw",
@@ -12715,55 +12679,5 @@
 })();
 
     </script>
-  <script>
-  // Contador de PUBLICAÇÕES DO DIA (ordem de Giovani, 25/12/2026):
-  // bloco ao lado do contador de Visitantes, na faixa dos dias.
-  // VOLUME: conta os cards do dia corrente (America/Belem) dentro de
-  // #diaGrid — a mesma grade que alimenta o Feed Agora — ou seja, as
-  // matérias realmente no ar hoje (edições + extras/furos), sem
-  // nenhuma base inventada. RITMO: média real do dia até o momento =
-  // volume ÷ horas decorridas desde a meia-noite (America/Belem),
-  // com piso de 1h no denominador para a primeira hora do dia não
-  // distorcer a média. Recalcula a cada 60s (o ritmo anda com o
-  // relógio) e na virada do dia zera sozinho, porque a data de
-  // referência muda. Sem JavaScript o bloco fica em 0: o número
-  // nunca é decorativo.
-  (function(){
-    var numEl = document.getElementById('pubHojeNum');
-    var ritEl = document.getElementById('pubRitmo');
-    var bloco = document.getElementById('pubHoje');
-    if (!numEl || !ritEl) return;
-    function hojeBelem(){
-      try {
-        return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Belem', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-      } catch(e){ return null; }
-    }
-    function horasBelem(){
-      try {
-        var partes = new Intl.DateTimeFormat('en-US', {timeZone:'America/Belem', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).formatToParts(new Date());
-        var h = 0, m = 0, s = 0;
-        for (var i = 0; i < partes.length; i++){
-          if (partes[i].type === 'hour') h = parseInt(partes[i].value, 10) % 24;
-          if (partes[i].type === 'minute') m = parseInt(partes[i].value, 10);
-          if (partes[i].type === 'second') s = parseInt(partes[i].value, 10);
-        }
-        return h + m/60 + s/3600;
-      } catch(e){ return null; }
-    }
-    function atualizar(){
-      var hoje = hojeBelem();
-      if (!hoje) return;
-      var total = document.querySelectorAll('#diaGrid a.card[data-dia="' + hoje + '"]').length;
-      numEl.textContent = total.toLocaleString('pt-BR');
-      var horas = horasBelem();
-      var ritmo = (horas && horas > 0) ? total / Math.max(horas, 1) : 0;
-      var ritmoTxt = ritmo.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
-      ritEl.textContent = ritmoTxt + '/hora hoje';
-      if (bloco) bloco.setAttribute('aria-label', 'Publicações de hoje no portal: ' + total + ' até agora; ritmo médio de ' + ritmoTxt + ' publicações por hora hoje');
-    }
-    atualizar();
-    setInterval(atualizar, 60000);
-  })();
-  </script>
 </body>
 </html>
