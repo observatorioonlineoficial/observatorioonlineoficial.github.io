@@ -12395,7 +12395,7 @@
          Ordem de Giovani em chamada de voz, 25/12/2026 ~07:29-07:35.
          Capa/destaque e furos seguem FORA do algoritmo. -->
     <script type="application/json" id="obsFichaSchemaV2">{
-  "ficha": "OBS_FICHA v2 — desempenho por card e por tema (coleta anônima e agregada; neste aparelho até a coleta global ser ligada)",
+  "ficha": "OBS_FICHA v2 — desempenho por card e por tema (coleta anônima e agregada; neste aparelho, com espelho global no GA4 desde a v2.6)",
   "fonteUnica": "FONTE ÚNICA (ordem de Giovani, 25/12/2026 ~07:39): os mesmos números alimentam (a) as decisões do algoritmo, (b) a ficha e a auditoria diária das 06:01 e (c) o Painel Modo Deus — MTBF, SLA e KPIs da Dashboard Macro leem desta base. Não existem contadores paralelos divergentes.",
   "registroDeEvento": {
     "track": "data-track único da matéria",
@@ -12444,7 +12444,7 @@
     "destino": "morto para o ranking, a ficha NÃO se apaga: fica arquivada para o estudo semanal (balanço de domingo) e mensal",
     "nota": "parâmetros iniciais de 25/12/2026, a calibrar com Giovani"
   },
-  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_SUGESTOES",
+  "consulta": "window.OBS_FICHA.card(track) · window.OBS_FICHA.tema(nome) · window.OBS_FICHA.resumo() · window.OBS_FICHA.exportar() · window.OBS_FICHA.indicador() · window.OBS_SUGESTOES",
   "governancaSugestoes": {
     "regra": "Governança das sugestões do algoritmo (Giovani, 25/12/2026 ~07:44)",
     "vies": "Toda sugestão nasce TENDENCIOSA A MAIS VIEWS do portal.",
@@ -12469,6 +12469,14 @@
     }
   },
   "dicionario": "Dicionário de Eventos v1.0 + EMENDA v1 (25/12/2026, aplicada antes do início efetivo da coleta — não é versão nova; definições integrais no log da aplicação)",
+  "integracaoSensoresV26": {
+    "aplicadaEm": "25/12/2026 — ordem de Giovani ~13:19: aplicar todas as pendências do algoritmo, incluindo os sensores agregados depois (GA4, Clarity, YouTube, CounterAPI)",
+    "ga4": "GA4 G-W929JMZ42X: todo evento de card do Dicionário v1.0 é ESPELHADO para o GA4 (gtag: obs_abertura, obs_leitura_completa, obs_video, obs_continue_lendo, obs_compartilhamento, obs_tempo_leitura) com track/tema/edicao/tipo_dia/faixa (+rede no compartilhamento, +tempo_seg no tempo). É a consolidação GLOBAL da mesma fonte única — espelhar NÃO muda nenhuma definição de coleta (leitura padrão preservada).",
+    "clarity": "Microsoft Clarity zynbm516qc: a cada evento, o motor grava as tags de sessão tipoDia e faixa (clarity set), para filtrar gravações e mapas de calor pelo calendário e pela faixa do algoritmo. Mascaramento rígido inalterado.",
+    "youtube": "Sensor YouTube (APIs oficiais): coleta diária automática por rotina; o retrato do canal é registrado no Painel Modo Deus (seção Sensor — YouTube), a mesma base que a auditoria lê. É sensor externo de canal; não é evento do Dicionário.",
+    "counterapi": "CounterAPI: visitas do portal (contador VISITANTES) — camada de audiência da mesma medição; não gera evento por card.",
+    "indicadorRelevancia": "OBS_FICHA.indicador(): sinaliza as matérias relevantes para crescer (relevância viva) e as faltas na base (buscas sem resultado = insumo que o algoritmo pede à produção). Expectativa de Giovani, 25/12/2026 ~10:08. Derivação dos sinais coletados; sem sinal, semDados=true (⚪ — nada estimado)."
+  },
   "emendaV1": {
     "tv": {
       "canal": "nome do canal escolhido (data-tv-name)",
@@ -12741,7 +12749,40 @@
       sv.s++; if (r === 'whatsapp'){ tf.sharesWhats++; sv.w++; }
     }
     salvar();
+    espelhaSensores(track, meta, campo, rede, seg);
   }
+
+  // ---------- INTEGRAÇÃO DOS SENSORES v2.6 (25/12/2026) ----------
+  // Ordem de Giovani (~13:19): aplicar TODAS as pendências do algoritmo,
+  // incluindo os sensores agregados depois (GA4 e Clarity, instalados
+  // por ele). Os eventos de card do Dicionário v1.0 ganham um segundo
+  // destino: o GA4 vira a consolidação GLOBAL da mesma fonte única.
+  // Espelhar NÃO muda nenhuma definição de coleta (leitura padrão:
+  // a camada de medição é contrato estável; isto é destino novo dos
+  // mesmos eventos, não evento novo). O Clarity recebe tags de sessão
+  // (tipoDia/faixa) para filtrar gravações e mapas de calor pelo
+  // calendário e pela faixa do algoritmo. Tudo isolado em try/catch:
+  // sensor fora do ar nunca derruba a coleta local nem a página.
+  var NOMES_GA4 = { a: 'obs_abertura', c: 'obs_leitura_completa', v: 'obs_video', n: 'obs_continue_lendo', s: 'obs_compartilhamento', t: 'obs_tempo_leitura' };
+  function espelhaSensores(track, meta, campo, rede, seg){
+    try{
+      if (typeof window.gtag === 'function' && NOMES_GA4[campo]){
+        var ag = agora();
+        var p = { track: track, tema: (meta && meta.tema) || '', edicao: (meta && meta.edicao) || '', tipo_dia: tipoDia(ag.iso), faixa: faixaDeHora(ag.hora) };
+        if (campo === 's') p.rede = rede || 'outro';
+        if (campo === 't') p.tempo_seg = Math.round(seg || 0);
+        window.gtag('event', NOMES_GA4[campo], p);
+      }
+    }catch(e){}
+    try{
+      if (typeof window.clarity === 'function'){
+        var ag2 = agora();
+        window.clarity('set', 'tipoDia', tipoDia(ag2.iso));
+        window.clarity('set', 'faixa', faixaDeHora(ag2.hora));
+      }
+    }catch(e){}
+  }
+
   function placarVivo(track, temaN, txt){
     var bs = ficha.sinais[track]; if (!bs) return 0;
     var agoraMs = Date.now(), total = 0;
@@ -13035,11 +13076,41 @@
     });
     return tot;
   }
+
+  // ---------- INDICADOR DE RELEVÂNCIA v2.6 (25/12/2026) ----------
+  // Expectativa do Giovani (25/12/2026 ~10:08): "quem tem que fazer o
+  // indicador da matéria que é relevante para crescer é o algoritmo" —
+  // e o algoritmo é o SENSOR que declara o que falta na base (insumo).
+  // Derivação pura dos sinais já coletados (Dicionário v1.0): não cria
+  // evento novo, não muda a coleta. Sem sinal coletado, semDados=true
+  // (semáforo ⚪ — nada é estimado nem apresentado como medido).
+  function indicadorRelevancia(){
+    var ag = agora(), df = diaFicha(ag.iso);
+    var cards = Object.keys(df.cards).map(function(tr){
+      var c = df.cards[tr];
+      var sh = 0; for (var r in c.shares) sh += c.shares[r] || 0;
+      return { track: tr, tema: c.tema, aberturas: c.aberturas, concluidas: c.concluidas, videos: c.videos, continues: c.continues, shares: sh, relevanciaViva: +placarVivo(tr, norm(c.tema)).toFixed(2) };
+    }).filter(function(c){ return c.relevanciaViva > 0 || c.aberturas > 0; })
+      .sort(function(a, b){ return b.relevanciaViva - a.relevanciaViva; }).slice(0, 10);
+    var temas = Object.keys(df.temas).map(function(t){
+      var x = df.temas[t];
+      return { tema: t, aberturas: x.aberturas, concluidas: x.concluidas, sharesTotal: x.sharesTotal, sharesWhats: x.sharesWhats, forca: x.aberturas + 2 * x.concluidas + 4 * x.sharesTotal };
+    }).sort(function(a, b){ return b.forca - a.forca; }).slice(0, 8);
+    var faltas = Object.keys(df.buscas).map(function(t){
+      return { termo: t, vezes: df.buscas[t].vezes, semResultado: df.buscas[t].semResultado };
+    }).filter(function(b){ return b.semResultado > 0; })
+      .sort(function(a, b){ return b.vezes - a.vezes; }).slice(0, 10);
+    var temSinal = cards.length > 0 || temas.length > 0 || faltas.length > 0;
+    return { dia: ag.iso, tipoDia: df.tipoDia, semDados: !temSinal,
+             relevantesParaCrescer: cards, temasRelevantes: temas, faltasNaBase: faltas,
+             leitura: 'relevantesParaCrescer = matérias de maior relevância viva (sinal do Dicionário v1.0, meia-vida 12h) — o indicador da matéria relevante para crescer; faltasNaBase = termos que o leitor buscou e NÃO achou — o insumo que o algoritmo pede à produção. Sem sinal coletado neste aparelho, semDados=true (⚪).' };
+  }
   window.OBS_FICHA = {
     versao: 2,
     tipoDia: function(iso){ return tipoDia(iso || agora().iso); },
     card: totaisCard,
     tema: totaisTema,
+    indicador: indicadorRelevancia,
     resumo: function(){
       var ag = agora(), df = diaFicha(ag.iso);
       var temas = Object.keys(df.temas).map(function(t){
@@ -13056,9 +13127,9 @@
                buscas: { totalSemResultado: df.buscasSemResultado, top: buscasTop },
                jornada: { visitas: df.jornada.visitas, hist: df.jornada.hist, transicoes: df.jornada.transicoes, rejeicoes: df.jornada.rejeicoes, taxaRejeicao: df.jornada.visitas ? +(df.jornada.rejeicoes / df.jornada.visitas).toFixed(3) : null, limiarRejeicaoSeg: LIMIAR_REJEICAO_SEG }, erros: df.erros, anuncios: df.anuncios,
                tv: df.tv, radio: df.radio,
-               temas: temas, cardsMaisRelevantes: cards.slice(0, 10),
+               temas: temas, cardsMaisRelevantes: cards.slice(0, 10), indicador: indicadorRelevancia(),
                parametros: { meiaVidaH: MEIA_VIDA_H, vidaAtivaH: VIDA_ATIVA_H, morteH: MORTE_H, arquivoDias: ARQUIVO_DIAS },
-               escopo: 'Coleta por aparelho (localStorage) até a coleta global (GA4/GTM ou CounterAPI) ser ligada.' };
+               escopo: 'Coleta por aparelho (localStorage) + espelho global dos mesmos eventos no GA4 G-W929JMZ42X (v2.6) + tags de sessão no Clarity (tipoDia/faixa).' };
     },
     exportar: function(){ return JSON.parse(JSON.stringify(ficha)); }
   };
