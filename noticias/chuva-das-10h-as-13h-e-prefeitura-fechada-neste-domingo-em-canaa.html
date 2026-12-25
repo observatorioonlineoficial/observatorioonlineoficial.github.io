@@ -108,8 +108,23 @@ footer b{color:#fff}
 </main>
 <footer><b>A Gazeta Diária — Observatório Online</b><br>Primeiro a verdade. Depois a clareza. Por último, a elegância da apresentação.<br>Fique com a gente, fique bem informado.</footer>
 <script>
+function urlMarcada(canal){
+  var base=window.location.href.split('#')[0].split('?')[0];
+  var camp='';
+  var og=document.querySelector('meta[property="og:image"]');
+  var oc=og?og.getAttribute('content'):'';
+  var m=oc.match(/portal-(\d{4}-\d{2}-\d{2})-(\d{1,2}h|extra|furo)/);
+  if(m){camp=m[1]+'-'+m[2];}
+  if(!camp){
+    var t=document.querySelector('time[datetime]');
+    var e=(document.body?document.body.textContent:'').match(/Edição das (\d{1,2})h/);
+    if(t){camp=t.getAttribute('datetime').slice(0,10)+(e?'-'+e[1]+'h':'');}
+    else{var m2=oc.match(/(\d{4}-\d{2}-\d{2})/);if(m2)camp=m2[1];}
+  }
+  return base+'?utm_source='+canal+'&utm_medium=compartilhamento&utm_campaign='+camp;
+}
 function compartilhar(){
-  var d={title:document.title,url:window.location.href};
+  var d={title:document.title,url:urlMarcada('portal')};
   if(navigator.share){navigator.share(d).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(d.url);alert('Link copiado: '+d.url);}
 }

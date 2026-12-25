@@ -10001,6 +10001,9 @@
           }
           d.resumo = txt(el.querySelector('p'));
           d.meta = txt(el.querySelector('.meta'));
+          var dd = el.getAttribute('data-dia'), de = el.getAttribute('data-edicao');
+          if (!dd && el.closest){ var sec = el.closest('[data-dia]'); if (sec){ dd = sec.getAttribute('data-dia'); de = de || sec.getAttribute('data-edicao'); } }
+          d.campanha = dd ? (dd + (de ? '-' + de : '')) : '';
           var ex = extraFor(d.titulo);
           if (ex){
             if (!d.resumo && ex.resumo) d.resumo = ex.resumo;
@@ -10036,12 +10039,22 @@
         function slugDaMateria(titulo){
           return (titulo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
         }
-        function setShare(titulo, comVideo){
+        function setShare(titulo, comVideo, campanha){
           var slug = slugDaMateria(titulo);
           var urlMateria = slug ? PORTAL_BASE + '/noticias/' + slug + '.html' : PORTAL_BASE + '/';
+          // MARCAÇÃO DE TODOS OS LINKS (ordem de Giovani, 25/12/2026
+          // 16:56): todo link de matéria que SAI no compartilhamento
+          // carrega utm_source do canal + utm_medium=compartilhamento
+          // + utm_campaign=<data>-<edição> da própria matéria. A URL
+          // canônica e os links internos NÃO mudam.
+          function marcar(url, canal){
+            if (!campanha) return url;
+            var sep = url.indexOf('?') >= 0 ? '&' : '?';
+            return url + sep + 'utm_source=' + canal + '&utm_medium=compartilhamento&utm_campaign=' + encodeURIComponent(campanha);
+          }
           function aplicar(origem){
             var texto = encodeURIComponent(titulo + ' — Observatório Online');
-            var alvo = encodeURIComponent(origem);
+            var alvo = encodeURIComponent(marcar(origem, 'portal'));
             var wa = document.getElementById('shareWa');
             var tg = document.getElementById('shareTg');
             var fb = document.getElementById('shareFb');
@@ -10049,14 +10062,14 @@
             var bsky = document.getElementById('shareBsky');
             var li = document.getElementById('shareIn');
             var mail = document.getElementById('shareMail');
-            if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
-            if (tg) tg.href = 'https://t.me/share/url?url=' + alvo + '&text=' + texto;
-            if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + alvo + '&quote=' + texto;
-            if (x) x.href = 'https://x.com/intent/tweet?text=' + texto + '&url=' + alvo;
-            if (bsky) bsky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + origem);
-            if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + alvo;
+            if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + marcar(origem, 'whatsapp'));
+            if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(marcar(origem, 'telegram')) + '&text=' + texto;
+            if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(marcar(origem, 'facebook')) + '&quote=' + texto;
+            if (x) x.href = 'https://x.com/intent/tweet?text=' + texto + '&url=' + encodeURIComponent(marcar(origem, 'x'));
+            if (bsky) bsky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + marcar(origem, 'bluesky'));
+            if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(marcar(origem, 'linkedin'));
             if (mail) mail.href = 'mailto:?subject=' + texto + '&body=' +
-              encodeURIComponent(titulo + '\n\n' + origem + '\n\nObservatório Online — Canaã dos Carajás (PA)');
+              encodeURIComponent(titulo + '\n\n' + marcar(origem, 'email') + '\n\nObservatório Online — Canaã dos Carajás (PA)');
           }
           aplicar(urlMateria);
           if (slug && window.fetch){
@@ -10085,7 +10098,7 @@
           currentWide = d.wide || false;
           if (playerFrame) playerFrame.innerHTML = '';
           if (playerBox) playerBox.hidden = true;
-          setShare(d.titulo, d.video);
+          setShare(d.titulo, d.video, d.campanha);
           reader.hidden = false;
           document.body.classList.add('reader-open');
           panel.scrollTop = 0;
