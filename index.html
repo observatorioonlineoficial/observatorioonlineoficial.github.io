@@ -2758,7 +2758,7 @@
                     <!-- DIA 24/12/2026 — EXTRA NATAL (MENSAGEM DO TIME) -->
           <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Natal</div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="feliz natal mensagem familia observatorio online gazeta diaria time estudio equipe canaa" data-track="noticia-do-dia-feliz-natal-a-familia-observatorio-online-agradece-a-voce">
-            <span class="ph"><img src="assets/portal-2026-12-24-natal-time.webp?v=20261224" alt="Equipe do Observatório Online reunida no estúdio de telejornal, em volta da bancada com a logomarca do portal, com decoração de Natal ao fundo" loading="lazy" /><span class="dia-selo">Extra</span></span>
+            <span class="ph" style="position:relative;display:block"><img src="assets/portal-2026-12-24-natal-time.webp?v=20261224" alt="Equipe do Observatório Online reunida no estúdio de telejornal, em volta da bancada com a logomarca do portal, com decoração de Natal ao fundo" loading="lazy"  /><canvas class="neve-card" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><span class="dia-selo">Extra</span></span>
             <span class="bd">
               <span class="tag line" style="align-self:flex-start">Natal</span>
               <h3>Feliz Natal! A família Observatório Online agradece a você</h3>
@@ -11318,27 +11318,26 @@
       })();
     </script>
   
-<!-- NEVE DE NATAL — efeito pedido pelo Giovani em 24/12/2026 -->
-<canvas id="neve-natal" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998"></canvas>
+
+<!-- NEVE NO CARD DE NATAL — efeito pedido pelo Giovani em 24/12/2026 -->
 <script>
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cv = document.getElementById('neve-natal'), ctx = cv.getContext('2d');
-  var W, H, flocos = [];
-  function tam(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  var cv = document.querySelector('.neve-card');
+  if (!cv) return;
+  var ctx = cv.getContext('2d'), W, H, flocos = [];
+  function tam(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(50, r.width); H = cv.height = Math.max(50, r.height); }
   tam(); window.addEventListener('resize', tam);
-  var N = Math.min(140, Math.floor(window.innerWidth / 10));
-  for (var i = 0; i < N; i++) flocos.push({x: Math.random()*2000, y: Math.random()*2000, r: 1 + Math.random()*2.6, v: 0.5 + Math.random()*1.1, f: Math.random()*Math.PI*2, vf: 0.008 + Math.random()*0.02});
+  for (var i = 0; i < 45; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 0.8 + Math.random()*1.9, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
   (function loop(){
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.beginPath();
     for (var i = 0; i < flocos.length; i++){
       var f = flocos[i];
-      f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.6;
-      if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
-      if (f.x > W + 4) f.x = -4; if (f.x < -4) f.x = W + 4;
-      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.5;
+      if (f.y > H + 3){ f.y = -3; f.x = Math.random()*W; }
+      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
     }
     ctx.fill();
     requestAnimationFrame(loop);
