@@ -5281,13 +5281,13 @@
       </section>
 
       <section class="hero-grid" aria-label="Manchete principal">
-        <a class="hero" id="destaque" href="#video-indio" data-track="noticia-indio-a-voz-do-vale-canaa">
-          <img class="ph" src="assets/hero-canaa.jpg?v=20261223" alt="Vista aérea do centro de Canaã dos Carajás, no Pará" />
+        <a class="hero" id="destaque" href="#noticias-do-dia" data-track="noticia-do-dia-feliz-natal-a-familia-observatorio-online-agradece-a-voce" style="position:relative">
+          <img class="ph" src="assets/portal-2026-12-24-natal-time.webp?v=20261224" alt="Equipe do Observatório Online reunida no estúdio de telejornal, em volta da bancada com a logomarca do portal, com decoração de Natal ao fundo" />
+          <canvas class="neve-card" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
           <span class="hero-txt">
-            <span class="tag">Canaã · Perfil</span>
-            <h1>Índio: a voz do Vale Canaã</h1>
-            <p>Júlio Neto preside a associação de moradores do bairro, às margens da PA-160, km 64.</p>
-            <span class="btn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir ao vídeo</span>
+            <span class="tag">Natal · Extra</span>
+            <h1>Feliz Natal! A família Observatório Online agradece a você</h1>
+            <p>Que o seu Natal seja de paz, saúde e alegria, junto de quem você ama. Fique com a gente, fique bem informado.</p>
           </span>
         </a>
         <div class="hero-side">
@@ -11319,29 +11319,29 @@
     </script>
   
 
-<!-- NEVE NO CARD DE NATAL — efeito pedido pelo Giovani em 24/12/2026 -->
+<!-- NEVE NO CARD DE NATAL E NO DESTAQUE — efeito pedido pelo Giovani em 24/12/2026 -->
 <script>
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cv = document.querySelector('.neve-card');
-  if (!cv) return;
-  var ctx = cv.getContext('2d'), W, H, flocos = [];
-  function tam(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(50, r.width); H = cv.height = Math.max(50, r.height); }
-  tam(); window.addEventListener('resize', tam);
-  for (var i = 0; i < 45; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 0.8 + Math.random()*1.9, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
-  (function loop(){
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.beginPath();
-    for (var i = 0; i < flocos.length; i++){
-      var f = flocos[i];
-      f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.5;
-      if (f.y > H + 3){ f.y = -3; f.x = Math.random()*W; }
-      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-    }
-    ctx.fill();
-    requestAnimationFrame(loop);
-  })();
+  document.querySelectorAll('.neve-card').forEach(function(cv){
+    var ctx = cv.getContext('2d'), W, H, flocos = [];
+    function tam(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(50, r.width); H = cv.height = Math.max(50, r.height); }
+    tam(); window.addEventListener('resize', tam);
+    for (var i = 0; i < 45; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 0.8 + Math.random()*1.9, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
+    (function loop(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.beginPath();
+      for (var i = 0; i < flocos.length; i++){
+        var f = flocos[i];
+        f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.5;
+        if (f.y > H + 3){ f.y = -3; f.x = Math.random()*W; }
+        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      }
+      ctx.fill();
+      requestAnimationFrame(loop);
+    })();
+  });
 })();
 </script>
 
