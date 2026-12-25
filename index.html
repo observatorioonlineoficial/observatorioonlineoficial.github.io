@@ -11788,6 +11788,16 @@
       "uso": "Regra registrada para o distribuidor e para as edições aplicarem quando o bloco/tranche não tiver card à altura. Não é bloqueio automático: é a ordem de preenchimento do slot fraco.",
       "adiado": "Funil por bloco e orçamento geográfico das capitais: registrados, NÃO aplicar agora — entram depois dos primeiros 5 dias de dados."
     }
+  },
+  "metricasDerivadas": {
+    "taxaRejeicao": {
+      "definicao": "Visita que sai SEM abrir um segundo card E com permanência abaixo do limiar. KPI derivado nomeado do Dicionário v1 (emenda de Giovani, 25/12/2026 ~08:11).",
+      "formula": "jornada.rejeicoes / jornada.visitas (visitas com abertura de card, fechadas ao sair/ocultar a página)",
+      "limiarSeg": 10,
+      "limiarStatus": "PARÂMETRO INICIAL — a calibrar com Giovani",
+      "fontes": "Deriva dos eventos já coletados: jornada da visita (profundidade), permanência da visita (início/fim da sessão), tempo de leitura e quartis — NENHUM evento novo.",
+      "referencia": "Métrica derivada referenciada ao Dicionário de Eventos v1.0 + Emenda v1 (leitura padrão: derivada não altera a coleta)."
+    }
   }
 }</script>
     <script>
@@ -11943,7 +11953,8 @@
   function garanteCamposDia(df){
     if (!df.buscas) df.buscas = {};
     if (typeof df.buscasSemResultado !== 'number') df.buscasSemResultado = 0;
-    if (!df.jornada) df.jornada = { visitas:0, hist:{}, transicoes:{} };
+    if (!df.jornada) df.jornada = { visitas:0, hist:{}, transicoes:{}, rejeicoes:0 };
+    if (typeof df.jornada.rejeicoes !== 'number') df.jornada.rejeicoes = 0;
     if (!df.erros) df.erros = { total:0, porTipo:{}, porRecurso:{} };
     if (!df.anuncios) df.anuncios = {};
     if (!df.tv) df.tv = { plays:0, tempoSeg:0, canais:{} };
@@ -12301,7 +12312,7 @@
       return { dia: ag.iso, tipoDia: df.tipoDia, faixa: faixaDeHora(ag.hora), visitas: df.visitas, origens: df.origens,
                contexto: df.contexto, acoesPraticas: df.acoesPraticas,
                buscas: { totalSemResultado: df.buscasSemResultado, top: buscasTop },
-               jornada: df.jornada, erros: df.erros, anuncios: df.anuncios,
+               jornada: { visitas: df.jornada.visitas, hist: df.jornada.hist, transicoes: df.jornada.transicoes, rejeicoes: df.jornada.rejeicoes, taxaRejeicao: df.jornada.visitas ? +(df.jornada.rejeicoes / df.jornada.visitas).toFixed(3) : null, limiarRejeicaoSeg: LIMIAR_REJEICAO_SEG }, erros: df.erros, anuncios: df.anuncios,
                tv: df.tv, radio: df.radio,
                temas: temas, cardsMaisRelevantes: cards.slice(0, 10),
                parametros: { meiaVidaH: MEIA_VIDA_H, vidaAtivaH: VIDA_ATIVA_H, morteH: MORTE_H, arquivoDias: ARQUIVO_DIAS },
@@ -12489,11 +12500,18 @@
     }, true);
   }
 
+  // TAXA DE REJEIÇÃO — KPI derivado nomeado do Dicionário v1 (emenda
+  // dele, 25/12/2026 ~08:11): visita que sai SEM abrir um segundo card
+  // E com permanência abaixo do limiar. Deriva dos eventos já coletados
+  // (jornada + tempos) — NENHUM evento novo. Limiar = PARÂMETRO INICIAL.
+  var LIMIAR_REJEICAO_SEG = 10;
+
   // --- Jornada da visita: profundidade e sequência (agregado)
   function jornadaToque(track){
     try{
       var raw = window.sessionStorage.getItem('obsJornadaV2');
-      var j = raw ? JSON.parse(raw) : { abertos:0, ultimo:'', contado:false };
+      var j = raw ? JSON.parse(raw) : { abertos:0, ultimo:'', contado:false, inicio: Date.now() };
+      if (!j.inicio) j.inicio = Date.now();
       j.abertos++;
       if (j.ultimo && j.ultimo !== track){
         var df = diaFicha(agora().iso);
@@ -12519,6 +12537,10 @@
       df.jornada.visitas++;
       var k = String(Math.min(j.abertos, 6));
       df.jornada.hist[k] = (df.jornada.hist[k] || 0) + 1;
+      // Derivação da rejeição: permanência da visita = fim - início da
+      // sessão (instantes que a própria jornada já carrega).
+      var permanencia = j.inicio ? Math.round((Date.now() - j.inicio) / 1000) : 0;
+      if (j.abertos <= 1 && permanencia < LIMIAR_REJEICAO_SEG) df.jornada.rejeicoes++;
       salvar();
     }catch(e){}
   }
