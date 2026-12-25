@@ -473,6 +473,32 @@
         .dia-topo .n247-cad{font-size:.48rem}
         .dia-topo .n247-live{font-size:.5rem;padding:3px 5px}
       }
+      /* BOTÃO ENTRAR NO GRUPO — WhatsApp (ordem de Giovani em
+         25/12/2026, link de convite enviado por ele no mesmo dia):
+         botão ÚNICO do grupo "Gazeta Diária", em largura cheia logo
+         abaixo da fileira dos contadores (.dia-topo), na paleta
+         travada (navy #081028, vermelho #E02028, branco). O botão
+         do canal NÃO entra agora: o canal ainda não foi criado
+         (sem botão morto). Responsivo: largura cheia em qualquer
+         tela; fonte e padding encolhem até 640px. */
+      .grupo-zap{
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        margin-top:10px;padding:12px 16px;background:#081028;
+        border:2px solid #E02028;border-radius:12px;color:#fff;
+        text-decoration:none;font-weight:900;font-size:1.05rem;
+        letter-spacing:.02em;text-align:center;
+      }
+      .grupo-zap:hover{background:#E02028}
+      .grupo-zap .gz-badge{
+        flex:none;background:#E02028;color:#fff;font-weight:900;
+        font-size:.68rem;letter-spacing:.12em;line-height:1;
+        padding:5px 9px;border-radius:5px;
+      }
+      .grupo-zap:hover .gz-badge{background:#081028}
+      @media(max-width:640px){
+        .grupo-zap{font-size:.95rem;padding:11px 12px;gap:8px}
+        .grupo-zap .gz-badge{font-size:.6rem;padding:4px 8px}
+      }
       /* FAIXA DOS DIAS EM UMA LINHA SÓ NO CELULAR (correção de
          23/12/2026): abaixo de 900px nada mais ocupa a largura
          inteira — botões, contador e tempo encolhem lado a lado.
@@ -2598,6 +2624,11 @@
              hoje, mesma fonte do bloco da lateral e do painel. O
              clique abre o painel interno com a previsão completa. -->
         </div>
+        <!-- BOTÃO ENTRAR NO GRUPO — WhatsApp (ordem de Giovani em
+             25/12/2026): link de convite do grupo "Gazeta Diária",
+             criado e enviado por ele. Só o GRUPO: o canal ainda não
+             foi criado, então nenhum botão de canal entra agora. -->
+        <a class="grupo-zap" href="https://chat.whatsapp.com/DU2ZaheSInK5gMTBQJBaWK" target="_blank" rel="noopener" data-track="grupo-whatsapp-entrar" aria-label="Entrar no grupo Gazeta Diária no WhatsApp"><span class="gz-badge">WHATSAPP</span><span>Entrar no grupo</span></a>
         <p class="dia-status" id="diaStatus" role="status"></p>
         <div class="dia-grid" id="diaGrid">
           <!-- DIA 25/12/2026 — EDIÇÃO DAS 13H -->
