@@ -11770,6 +11770,24 @@
       "inApp": "abertura dentro de app: whatsapp | instagram | facebook",
       "acoesPraticas": "cliques em ligar (tel:), WhatsApp (wa.me), e-mail (mailto:), mapa e painéis de emprego/serviços"
     }
+  },
+  "dayparting": {
+    "regra": "Dayparting aprovado por Giovani em 25/12/2026 ~08:08 ('Pode aplica') — seção 16 do estudo. A faixa do dia multiplica com o tipo do dia no placar vivo.",
+    "faixas": {
+      "manha (05h-10h59)": "utilidade/saúde/serviços/tempo/emprego x1,4 (público 60+)",
+      "almoco (11h-13h59)": "política x1,35",
+      "tarde (14h-18h59)": "neutro (x1,0)",
+      "noite (19h-04h59)": "esporte x1,3; TV promovida pela regra de house ads"
+    },
+    "hora": "relógio do aparelho do leitor",
+    "parametros": "INICIAIS, a calibrar com dados reais"
+  },
+  "regrasAprovadas": {
+    "houseAds": {
+      "regra": "HOUSE ADS (aprovada por Giovani em 25/12/2026 ~08:08): slot fraco de tranche NÃO é preenchido com notícia fraca — promove o ECOSSISTEMA: TV do portal, rádio, YouTube, NPS (@assistente.social.perito) e a perfumaria da Fátima.",
+      "uso": "Regra registrada para o distribuidor e para as edições aplicarem quando o bloco/tranche não tiver card à altura. Não é bloqueio automático: é a ordem de preenchimento do slot fraco.",
+      "adiado": "Funil por bloco e orçamento geográfico das capitais: registrados, NÃO aplicar agora — entram depois dos primeiros 5 dias de dados."
+    }
   }
 }</script>
     <script>
@@ -11804,6 +11822,8 @@
 //     a pauta/distribuição, nunca bloqueio de publicação.
 //  6) FICHA CONSULTÁVEL: window.OBS_FICHA (card/tema/resumo/exportar) e
 //     window.OBS_SUGESTOES, no esquema do #obsFichaSchemaV2.
+// DAYPARTING (aprovado 25/12/2026 ~08:08): pesos por faixa do dia
+// multiplicados com o tipo do dia no cálculo da ordem da grade.
 // EMENDA v1 (25/12/2026 ~07:55): TV/rádio, busca interna, quartis de
 // rolagem, jornada, erros no aparelho, anúncios e contexto de celular
 // entram na coleta ANTES do período efetivo de coleta (definições na
@@ -11870,6 +11890,30 @@
       return 1;
     }
     return 1;
+  }
+
+  // DAYPARTING (aprovado por ele em 25/12/2026 ~08:08, "Pode aplica",
+  // seção 16 do estudo): a faixa do dia entra no cálculo da ordem da
+  // grade JUNTO do tipo do dia (os dois fatores se multiplicam).
+  // Manhã 05h-10h59: utilidade/saúde pesam mais (público 60+).
+  // Almoço 11h-13h59: política pesa mais. Tarde 14h-18h59: neutro.
+  // Noite 19h-04h59: esporte pesa mais; a TV à noite é promovida pela
+  // regra de HOUSE ADS do ecossistema (registrada no esquema da ficha).
+  // Hora = relógio do aparelho do leitor. Parâmetros iniciais.
+  function faixaDeHora(h){
+    if (h >= 5 && h < 11) return 'manha';
+    if (h >= 11 && h < 14) return 'almoco';
+    if (h >= 14 && h < 19) return 'tarde';
+    return 'noite';
+  }
+  function fatorDaypart(temaN, txt){
+    var f = faixaDeHora(agora().hora);
+    if (f === 'tarde') return 1;
+    var u = UTIL.indexOf(temaN) >= 0;
+    if (!u && txt) u = /(saude|vacina|vacinas|inss|aposentadoria|aposentado|aposentados|idoso|idosos|beneficio|beneficios|emprego|empregos|utilidade|servicos|pe-de-meia|farmacia|hospital|ubs)/.test(txt);
+    if (f === 'manha') return u ? 1.4 : 1;
+    if (f === 'almoco') return temaN === 'politica' ? 1.35 : 1;
+    return /esporte/.test(temaN) ? 1.3 : 1; // noite
   }
 
   // ---------- ficha (arquivo de estudo) + sinais vivos ----------
@@ -11945,7 +11989,7 @@
     }
     salvar();
   }
-  function placarVivo(track, temaN){
+  function placarVivo(track, temaN, txt){
     var bs = ficha.sinais[track]; if (!bs) return 0;
     var agoraMs = Date.now(), total = 0;
     for (var b in bs){
@@ -11957,7 +12001,7 @@
       total += w * (s.a * 1 + s.c * 2 + s.v * 1.5 + s.s * 4 + s.w * 3);
     }
     var ag = agora();
-    return total * pesoTema(temaN || '', tipoDia(ag.iso), ag.hora);
+    return total * pesoTema(temaN || '', tipoDia(ag.iso), ag.hora) * fatorDaypart(temaN || '', txt || '');
   }
 
   // ---------- metadados de um cartão ----------
@@ -12086,7 +12130,7 @@
     fechaBloco();
     blocos.forEach(function(bloco){
       var itens = bloco.map(function(el, i){
-        return { el: el, i: i, p: placarVivo(el.getAttribute('data-track') || '', norm(metaDe(el).tema)) };
+        return { el: el, i: i, p: placarVivo(el.getAttribute('data-track') || '', norm(metaDe(el).tema), el.getAttribute('data-t') || '') };
       });
       var algum = itens.some(function(x){ return x.p > 0; });
       if (!algum) return; // sem sinal vivo: vale a ordem editorial
@@ -12161,7 +12205,7 @@
       var meta = metaDe(el), temaN = norm(meta.tema);
       if (!temaN) return;
       var track = el.getAttribute('data-track') || '';
-      var item = { track: track, titulo: tituloDe(el).slice(0, 90), tema: meta.tema, temaN: temaN, edicao: edicaoAtual, toks: tokensDe(el), p: placarVivo(track, temaN) };
+      var item = { track: track, titulo: tituloDe(el).slice(0, 90), tema: meta.tema, temaN: temaN, edicao: edicaoAtual, toks: tokensDe(el), p: placarVivo(track, temaN, el.getAttribute('data-t') || '') };
       porEdicao[edicaoAtual] = porEdicao[edicaoAtual] || {};
       porEdicao[edicaoAtual][temaN] = porEdicao[edicaoAtual][temaN] || [];
       porEdicao[edicaoAtual][temaN].push(item);
@@ -12254,7 +12298,7 @@
         return { track: tr, tema: c.tema, aberturas: c.aberturas, relevanciaViva: placarVivo(tr, norm(c.tema)) };
       }).sort(function(a, b){ return b.relevanciaViva - a.relevanciaViva; });
       var buscasTop = Object.keys(df.buscas).map(function(t){ return { termo: t, vezes: df.buscas[t].vezes, resultados: df.buscas[t].resultados, semResultado: df.buscas[t].semResultado }; }).sort(function(a, b){ return b.vezes - a.vezes; }).slice(0, 10);
-      return { dia: ag.iso, tipoDia: df.tipoDia, visitas: df.visitas, origens: df.origens,
+      return { dia: ag.iso, tipoDia: df.tipoDia, faixa: faixaDeHora(ag.hora), visitas: df.visitas, origens: df.origens,
                contexto: df.contexto, acoesPraticas: df.acoesPraticas,
                buscas: { totalSemResultado: df.buscasSemResultado, top: buscasTop },
                jornada: df.jornada, erros: df.erros, anuncios: df.anuncios,
@@ -12508,6 +12552,7 @@
     carregar(); podar();
     var ag = agora();
     document.documentElement.setAttribute('data-tipo-dia', tipoDia(ag.iso));
+    document.documentElement.setAttribute('data-faixa', faixaDeHora(ag.hora));
     diaFicha(ag.iso);
     registrarOrigem();
     // Cada coletor da emenda roda isolado: uma falha num coletor nunca
