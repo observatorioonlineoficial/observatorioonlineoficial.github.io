@@ -1871,6 +1871,11 @@
       .busca-msg.show{display:block}
       .hidden-card{display:none !important}
       .busca-hit{outline:3px solid var(--red);outline-offset:2px}
+      .busca-res{margin:24px 0 4px;scroll-margin-top:84px}
+      .busca-res-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--red);padding-bottom:10px}
+      .busca-res-msg{font-weight:800;font-size:1.08rem;margin:0;color:#fff}
+      .busca-res-limpar{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800;font-size:.95rem;cursor:pointer}
+      .busca-res-limpar:hover{filter:brightness(1.15)}
 
       /* ---------- rodapé ---------- */
       footer{background:var(--navy);color:#fff;margin-top:36px}
@@ -2575,6 +2580,24 @@
            portal (retenção: nada sai do portal), igual às demais
            grades. Conteúdo da prévia: edições reais de 23/12 (7h,
            10h e 13h) e de 22/12 (7h, 10h, 13h e 19h). -->
+      <!-- RESULTADOS DA BUSCA — correção pedida pelo dono em
+           25/12/2026 (ele buscou "josemira" e a página o jogou na
+           visão do dia, sem mostrar a matéria): buscou um termo, os
+           cartões que casam com o termo aparecem AQUI, no topo do
+           fluxo, no "pezinho" da busca, de TODOS os dias — sem
+           depender do dia selecionado e sem rolar o portal inteiro.
+           A seção é montada pelo script da busca com clones dos
+           cartões; o clique no clone dispara o clique do cartão
+           original (abre o leitor dentro do portal e conta a
+           abertura no algoritmo de leitura). -->
+      <section class="busca-res" id="buscaResultados" aria-label="Resultados da busca" hidden>
+        <div class="busca-res-topo">
+          <p class="busca-res-msg" id="buscaResMsg" role="status"></p>
+          <button type="button" class="busca-res-limpar" id="buscaLimpar">Limpar busca</button>
+        </div>
+        <div class="dia-grid" id="buscaResGrid"></div>
+      </section>
+
       <section class="dia" id="noticias-do-dia" aria-label="Notícias do dia — escolha o dia e veja as notícias de cada edição">
         <h2>Notícias <em>do dia</em></h2>
         <div class="dia-topo">
@@ -9428,38 +9451,79 @@
         }
       })();
 
-      // Busca: filtra as manchetes desta página
+      // Busca: resultados no topo do fluxo, no "pezinho" da busca
+      // (correção do dono, 25/12/2026 — ele buscou "josemira" e a
+      // página o jogou na visão do dia, sem mostrar a matéria dela,
+      // que é de outro dia). Ao buscar um termo, TODOS os cartões que
+      // casam com o termo — de TODOS os dias, sem depender do dia
+      // selecionado na grade — aparecem na seção #buscaResultados,
+      // logo abaixo da barra de busca, sem rolar o portal inteiro.
+      // Os resultados são CLONES dos cartões: o original fica intacto
+      // na grade (filtro de dia, contadores e algoritmo leem os
+      // originais). O clique no clone dispara o clique do cartão
+      // original — abre o leitor dentro do portal e conta a abertura
+      // no algoritmo, igual a um clique normal. Matéria repetida em
+      // mais de uma grade entra UMA vez (chave: data-pagina).
+      // A linha em #buscaMsg segue no formato que a telemetria de
+      // buscas do algoritmo de leitura lê (registrarBusca).
       (function(){
         var form = document.getElementById('busca');
         var input = document.getElementById('buscaTxt');
         var msg = document.getElementById('buscaMsg');
+        var res = document.getElementById('buscaResultados');
+        var resMsg = document.getElementById('buscaResMsg');
+        var resGrid = document.getElementById('buscaResGrid');
+        var limparBtn = document.getElementById('buscaLimpar');
         if (!form || !input) return;
         function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+        function limparBusca(){
+          if (resGrid) resGrid.innerHTML = '';
+          if (resMsg) resMsg.textContent = '';
+          if (res) res.hidden = true;
+          if (msg){ msg.textContent=''; msg.classList.remove('show'); }
+        }
         form.addEventListener('submit', function(ev){
           ev.preventDefault();
-          var q = norm(input.value.trim());
-          var itens = document.querySelectorAll('.card, .hero, .side-card, .live-short, .lidas li');
+          var termo = input.value.trim();
+          var q = norm(termo);
+          if (!q){ limparBusca(); return; }
+          if (resGrid) resGrid.innerHTML = '';
+          var vistos = {};
           var n = 0;
-          var primeiro = null;
-          itens.forEach(function(it){
-            var hit = !!q && norm((it.getAttribute('data-t') || '') + ' ' + it.textContent).indexOf(q) !== -1;
-            if (it.classList.contains('card')) it.classList.toggle('hidden-card', !!q && !hit);
-            it.classList.toggle('busca-hit', hit);
-            if (hit){ n++; if (!primeiro) primeiro = it; }
+          document.querySelectorAll('.card').forEach(function(c){
+            if (c.hasAttribute('data-busca-clone')) return;
+            var hit = norm((c.getAttribute('data-t') || '') + ' ' + c.textContent).indexOf(q) !== -1;
+            if (!hit) return;
+            var chave = c.getAttribute('data-pagina') || c.getAttribute('data-track') || norm(c.textContent).slice(0, 80);
+            if (vistos[chave]) return;
+            vistos[chave] = 1;
+            n++;
+            if (resGrid){
+              var cl = c.cloneNode(true);
+              cl.removeAttribute('id');
+              cl.classList.remove('dia-off');
+              cl.classList.remove('hidden-card');
+              cl.classList.remove('busca-hit');
+              cl.setAttribute('data-busca-clone', '1');
+              (function(orig){
+                cl.addEventListener('click', function(e2){ e2.preventDefault(); orig.click(); });
+              })(c);
+              resGrid.appendChild(cl);
+            }
           });
+          if (resMsg){
+            resMsg.textContent = n ? (n + (n === 1 ? ' resultado' : ' resultados') + ' para \u201C' + termo + '\u201D') : ('Nenhuma notícia encontrada para \u201C' + termo + '\u201D.');
+          }
+          if (res) res.hidden = false;
           if (msg){
-            if (q){ msg.textContent = n ? (n + (n===1 ? ' manchete encontrada' : ' manchetes encontradas') + ' nesta página para “' + input.value.trim() + '”.') : 'Nenhuma manchete encontrada nesta página para “' + input.value.trim() + '”.'; msg.classList.add('show'); }
-            else { msg.textContent=''; msg.classList.remove('show'); }
+            msg.textContent = n ? (n + (n === 1 ? ' manchete encontrada' : ' manchetes encontradas') + ' nesta página para \u201C' + termo + '\u201D.') : ('Nenhuma manchete encontrada nesta página para \u201C' + termo + '\u201D.');
+            msg.classList.add('show');
           }
-          if (primeiro) primeiro.scrollIntoView({behavior:'smooth', block:'center'});
+          if (res) res.scrollIntoView({ behavior:'smooth', block:'start' });
         });
-
+        if (limparBtn) limparBtn.addEventListener('click', function(){ input.value = ''; limparBusca(); input.focus(); });
         input.addEventListener('input', function(){
-          if (!input.value.trim()){
-            document.querySelectorAll('.card').forEach(function(c){ c.classList.remove('hidden-card'); });
-            document.querySelectorAll('.busca-hit').forEach(function(el){ el.classList.remove('busca-hit'); });
-            if (msg){ msg.textContent=''; msg.classList.remove('show'); }
-          }
+          if (!input.value.trim()) limparBusca();
         });
       })();
 
