@@ -2556,11 +2556,15 @@
            abaixo do cabeçalho e antes das editorias: seletor de dias
            em botões grandes (a linha de data por extenso foi removida
            pelo dono em 23/12/2026 — os botões já dizem o dia) e
-           grade SÓ com as notícias do dia escolhido (dia cheio = 30
-           notícias: 6 edições × 5 posts), agrupadas por edição com
-           separadores ("10H — Segunda Edição", "7H — Primeira
-           Edição"), da edição mais recente para a mais antiga, e cada
-           cartão com o selo do horário da edição. A home ABRE na
+           grade SÓ com as notícias do dia escolhido, em fluxo
+           contínuo, da notícia mais recente para a mais antiga, e
+           cada cartão com o selo do horário da edição. AS FAIXAS
+           DIVISORAS DE EDIÇÃO E O CABEÇALHO-CONTADOR DO BLOCO
+           FORAM REMOVIDOS por ordem do dono (ordem original de
+           24/12/2026, reafirmada em 25/12/2026 — elemento na LISTA
+           DE BLOQUEIO, não recriar): restam apenas marcadores
+           invisíveis .dia-sep (display:none, sem texto), lidos pelo
+           filtro de dia e pelo algoritmo de leitura. A home ABRE na
            vista de hoje — a antiga grade mista de "Últimas notícias"
            foi removida neste refino; abaixo da vista do dia vêm
            direto as editorias. Os cartões carregam data-dia (ISO) e
@@ -2629,10 +2633,8 @@
              criado e enviado por ele. Só o GRUPO: o canal ainda não
              foi criado, então nenhum botão de canal entra agora. -->
         <a class="grupo-zap" href="https://chat.whatsapp.com/DU2ZaheSInK5gMTBQJBaWK" target="_blank" rel="noopener" data-track="grupo-whatsapp-entrar" aria-label="Entrar no grupo Gazeta Diária no WhatsApp"><span class="gz-badge">WHATSAPP</span><span>Entrar no grupo</span></a>
-        <p class="dia-status" id="diaStatus" role="status"></p>
         <div class="dia-grid" id="diaGrid">
-          <!-- DIA 25/12/2026 — EDIÇÃO DAS 16H -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="16h" data-t="canaa fecha 2026 cidade recebeu royalties mineracao brasil r 490,8 milhoes ano" data-track="noticia-do-dia-canaa-fecha-2026-como-a-cidade-que-mais-recebeu-royalties-da" data-pagina="noticias/canaa-royalties-mineracao-490-milhoes-2026.html">
             <span class="ph"><img src="assets/portal-2026-12-25-16h-post01.jpg?v=20261225" alt="Card do giro: vista aérea de planta de mineração, com correias e pilhas de minério; manchete sobre Canaã fechar 2026 como a cidade que mais recebeu royalties da mineração no Brasil, R$ 490,8 milhões no ano." loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -2903,8 +2905,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 25/12</span>
             </span>
           </a>
-          <!-- DIA 25/12/2026 — EDIÇÃO DAS 13H -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="13h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="13h" data-t="caso master pgr pede stf processo saia andre mendonca volte edson fachin" data-track="noticia-do-dia-caso-master-pgr-pede-ao-stf-que-o-processo-saia-de-andre" data-pagina="noticias/caso-master-pgr-pede-ao-stf-que-o-processo-saia-de-andre-mendonca-e-volte-para-edson-fachin.html">
             <span class="ph"><img src="assets/portal-2026-12-25-13h-post01.jpg?v=20261225" alt="Card de política: arquivo do STF/Justiça; manchete sobre o pedido da PGR para o caso Master voltar a Fachin." loading="lazy" /><span class="dia-selo">Edição 13h</span></span>
             <span class="bd">
@@ -3175,8 +3176,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 25/12</span>
             </span>
           </a>
-          <!-- DIA 25/12/2026 — EDIÇÃO DAS 10H -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="10h" data-t="indulto natal 2026 exclui crimes contra democracia entenda quem decreto lula alcanca fica fora" data-track="noticia-do-dia-indulto-de-natal-de-2026-exclui-crimes-contra-a-democracia" data-pagina="noticias/indulto-de-natal-de-2026-exclui-crimes-contra-a-democracia-entenda-quem-o-decreto-de-lula-alcanca-e-quem-fica-de-fora.html">
             <span class="ph"><img src="assets/portal-2026-12-25-10h-post01.jpg?v=20261225" alt="Card de política: documento oficial em arquivo; manchete sobre o indulto de Natal de 2026 excluir crimes contra a democracia." loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -3447,8 +3447,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 25/12</span>
             </span>
           </a>
-          <!-- DIA 25/12/2026 — EXTRA FURO VARIANTE COVID PJ.2.1 (FIOCRUZ) -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="extra"><span class="hora-selo">EXTRA</span> Última hora — Brasil</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="extra" data-t="covid variante pj21 fiocruz sarscov2 srag para infogripe vacina oms linhagem sequenciamento gisaid" data-track="noticia-do-dia-nova-variante-da-covid-ja-circula-em-todas-as-regioes-do" data-pagina="noticias/nova-variante-da-covid-ja-circula-em-todas-as-regioes-do-brasil-e-e-66-das-amostras-diz-fiocruz.html">
             <span class="ph"><img src="assets/portal-2026-12-25-furo-variante-covid.jpg?v=20261225" alt="Card de saúde: cientistas em laboratório de vigilância genômica analisando a árvore filogenética do vírus em tela (foto de arquivo); manchete sobre a nova variante da Covid-19, PJ.2.1, que já circula em todas as regiões do Brasil, segundo a Fiocruz" loading="lazy" /><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -3458,8 +3457,7 @@
               <span class="meta"><b>Brasil</b> · Extra — 25/12</span>
             </span>
           </a>
-          <!-- DIA 25/12/2026 — EXTRA FURO NORTE MIX (TRT-8) -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="extra"><span class="hora-selo">EXTRA</span> Última hora — Canaã dos Carajás</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="extra" data-t="supermercado canaa escalas natal folga justica trabalho trt8 norte mix repouso semanal feriado multa sindicato comercio" data-track="noticia-do-dia-supermercado-de-canaa-tera-de-refazer-as-escalas-natal-nao">
             <span class="ph"><img src="assets/portal-2026-12-25-extra-nortemix.jpg?v=20261225" alt="Card de justiça do trabalho: funcionário de supermercado em corredor de gôndolas (foto de arquivo); manchete sobre a decisão do TRT-8 que manda um supermercado de Canaã dos Carajás refazer as escalas do Natal e do Ano Novo" loading="lazy" /><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -3469,8 +3467,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Extra — 25/12</span>
             </span>
           </a>
-          <!-- DIA 25/12/2026 — EDIÇÃO DAS 07H -->
-          <div class="dia-sep" data-dia="2026-12-25" data-edicao="07h"><span class="hora-selo">7H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-25" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-25" data-edicao="07h" data-t="tarifa zero fins semana 2027 anunciada natal ela ainda precisa passar congresso entenda caminho" data-track="noticia-do-dia-tarifa-zero-aos-fins-de-semana-em-2027-anunciada-no-natal-ela">
             <span class="ph"><img src="assets/portal-2026-12-25-07h-post01.jpg?v=20261225fix" alt="Card de política: ônibus de transporte público em arquivo; manchete sobre a tarifa zero aos fins de semana depender da PEC 18/2026 no Congresso." loading="lazy" /><span class="dia-selo">Edição 07h</span></span>
             <span class="bd">
@@ -3741,8 +3738,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 7h — 25/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 22H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="22h"><span class="hora-selo">22H</span> Sexta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="22h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="22h" data-t="pronunciamento exibido lula anuncia tarifa zero transporte publico fins semana partir 2027" data-track="noticia-do-dia-pronunciamento-exibido-lula-anuncia-tarifa-zero-no-transporte">
             <span class="ph"><img src="assets/portal-2026-12-24-22h-post01.jpg?v=20261224" alt="Card de política: retrato de arquivo de Lula; manchete sobre o anúncio da tarifa zero no transporte aos fins de semana em 2027, no pronunciamento exibido às 20h30." loading="lazy" /><span class="dia-selo">Edição 22h</span></span>
             <span class="bd">
@@ -4013,8 +4009,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 24/12</span>
             </span>
           </a>
-                    <!-- DIA 24/12/2026 — EXTRA NATAL (MENSAGEM DO TIME) -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Natal</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="feliz natal mensagem familia observatorio online gazeta diaria time estudio equipe canaa" data-track="noticia-do-dia-feliz-natal-a-familia-observatorio-online-agradece-a-voce">
             <span class="ph" style="position:relative;display:block"><img src="assets/portal-2026-12-24-natal-time.webp?v=20261224" alt="Equipe do Observatório Online reunida no estúdio de telejornal, em volta da bancada com a logomarca do portal, com decoração de Natal ao fundo" loading="lazy"  /><canvas class="neve-card" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -4024,8 +4019,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Extra — 24/12</span>
             </span>
           </a>
-<!-- DIA 24/12/2026 — EXTRA PREFEITA (NATAL DA DONA DAG) -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Vídeo oficial da prefeita</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="prefeita josemira gadelha dona dag primeira arvore de natal casa propria presepio canaa" data-track="noticia-do-dia-a-primeira-arvore-de-natal-da-dona-dag-prefeita-josemira">
             <span class="ph"><img src="assets/portal-2026-12-24-extra-prefeita.webp?v=20261224" alt="Card de Canaã dos Carajás: a prefeita Josemira Gadelha conversa com a família da Dona Dag ao lado da primeira árvore de Natal da família; vídeo oficial do canal Prefeita do Futuro." loading="lazy" /><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -4035,8 +4029,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Extra — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EXTRA FURO GUARULHOS (AGÊNCIA BRASIL) -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Última hora — Brasil</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="voos cancelados guarulhos mau tempo vespera de natal gol latam passageiros conexoes anac gru airport" data-track="noticia-do-dia-mau-tempo-cancela-voos-em-guarulhos-na-vespera-de-natal">
             <span class="ph"><img src="assets/portal-2026-12-24-extra-guarulhos.webp?v=20261224" alt="Vista aérea do Aeroporto Internacional de Guarulhos (SP): terminais, torre de controle e aviões da Gol e da Latam no pátio, em dia de cancelamentos por mau tempo na véspera de Natal" loading="lazy" /><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -4046,8 +4039,7 @@
               <span class="meta"><b>Guarulhos (SP)</b> · Extra — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EXTRA NATAL (SOBRAS DA CEIA) -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Natal</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="sobras ceia natal dia seguinte peru geladeira anvisa salpicao maionese comida leve canja frutas" data-track="noticia-do-dia-ceia-de-natal-no-dia-seguinte-como-aproveitar-as-sobras-com">
             <span class="ph"><img src="assets/portal-2026-12-24-extra-ceia.webp?v=20261224" alt="Sobras da ceia de Natal em travessas sobre a bancada da cozinha: peru fatiado em refratário de vidro, purê, vagem e molho, prontas para guardar na geladeira e reaproveitar no dia seguinte" loading="lazy" /><span class="dia-selo">Extra</span></span>
             <span class="bd">
@@ -4057,8 +4049,7 @@
               <span class="meta"><b>Brasil</b> · Extra — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — BLOCO VÍDEOS DO GOVERNO (TRÊS ESFERAS) -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">VÍDEO</span> Vídeos do Governo — Município, Estado e União</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="educacao canaa 1447 premiacoes olimpiadas selo ouro mec ideb video prefeitura" data-track="noticia-do-dia-educacao-de-canaa-fecha-2026-com-1447-premiacoes">
             <span class="ph"><img src="assets/portal-2026-12-24-gov-video-01.jpg?v=20261224" alt="Card de Canaã dos Carajás: vista aérea da cidade; manchete sobre os resultados da educação municipal em 2026, com vídeo oficial da Prefeitura." loading="lazy" /><span class="dia-selo">Vídeo</span></span>
             <span class="bd">
@@ -4149,8 +4140,7 @@
               <span class="meta"><b>Brasil</b> · Vídeos do Governo — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EXTRAS SAÚDE/UTILIDADE + INSS -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra"><span class="hora-selo">EXTRA</span> Saúde e utilidade pública</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="extra" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="extra" data-t="mpox maraba 3 casos confirmados saiba os sintomas onde procurar atendimento" data-track="noticia-do-dia-mpox-em-maraba-3-casos-confirmados-saiba-os-sintomas-e-onde">
             <span class="ph"><img src="assets/portal-2026-12-24-extra3-mpox-guia.webp?v=20261224" alt="Atendimento em unidade básica de saúde; card do Observatório Online com o guia da mpox em Marabá: sintomas, onde procurar atendimento e as regras do isolamento" loading="lazy" /><span class="dia-selo">Extra Saúde</span></span>
             <span class="bd">
@@ -4196,8 +4186,7 @@
               <span class="meta"><b>Brasil</b> · Extra 60+ — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 19H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="19h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="19h" data-t="lula fala pais as 20h30 pronunciamento natal faz balanco mandato antecipa 4" data-track="noticia-do-dia-lula-fala-ao-pais-hoje-as-20h30-pronunciamento-de-natal-faz-o">
             <span class="ph"><img src="assets/portal-2026-12-24-19h-post01.jpg?v=20261224" alt="Card de política: retrato de arquivo de Lula; manchete sobre o pronunciamento de Natal de hoje, às 20h30, em cadeia nacional." loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
             <span class="bd">
@@ -4468,8 +4457,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 19h — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 16H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="16h" data-t="r 68,9 bilhoes jogo stf pode rever as emendas impositivas orcamento 2027 inflou" data-track="noticia-do-dia-r-68-9-bilhoes-em-jogo-stf-pode-rever-as-emendas-impositivas">
             <span class="ph"><img src="assets/portal-2026-12-24-16h-post01.jpg?v=20261224" alt="Card de política: fachada do STF; manchete sobre a Corte poder rever as emendas impositivas de R$ 68,9 bilhões do Orçamento de 2027." loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -4740,8 +4728,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 13H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="13h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="13h" data-t="pf indicia paulo guedes suspeita fraude criptomoedas contrato r 10,8 milhoes" data-track="noticia-do-dia-pf-indicia-paulo-guedes-por-suspeita-de-fraude-com">
             <span class="ph"><img src="assets/portal-2026-12-24-13h-post01.jpg?v=20261224" alt="Card de política: viatura/arquivo policial; manchete sobre a PF indiciar Paulo Guedes por suspeita de fraude com criptomoedas, contrato de R$ 10,8 milhões." loading="lazy" /><span class="dia-selo">Edição 13h</span></span>
             <span class="bd">
@@ -4922,8 +4909,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 10H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="10h" data-t="tregua natal ucrania zelensky pede duas semanas sem guerra primeira pausa 48 horas ja" data-track="noticia-do-dia-tregua-de-natal-na-ucrania-zelensky-pede-duas-semanas-sem">
             <span class="ph"><img src="assets/portal-2026-12-24-10h-post01.jpg?v=20261224" alt="Card de última hora internacional: imagem de arquivo; manchete sobre Zelensky pedir duas semanas de trégua de Natal com a Rússia." loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -5104,8 +5090,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 24/12</span>
             </span>
           </a>
-          <!-- DIA 24/12/2026 — EDIÇÃO DAS 7H -->
-          <div class="dia-sep" data-dia="2026-12-24" data-edicao="07h"><span class="hora-selo">7H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-24" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-24" data-edicao="07h" data-t="indulto natal lula exclui condenados 8 janeiro crimes faccao voce concorda" data-track="noticia-do-dia-indulto-de-natal-de-lula-exclui-condenados-do-8-de-janeiro-e">
             <span class="ph"><img src="assets/portal-2026-12-24-07h-post01.jpg?v=20261224" alt="Card de política: fachada de tribunal; manchete sobre o indulto de Natal que exclui condenados do 8/1 e crimes de facção." loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
             <span class="bd">
@@ -5286,8 +5271,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 7h — 24/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 22H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="22h"><span class="hora-selo">22H</span> Sexta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="22h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="22h" data-t="parada natal muda trecho noites 24 25/12" data-track="noticia-do-dia-parada-de-natal-muda-de-trecho-nas-noites-de-24-e-25-12">
             <span class="ph"><img src="assets/portal-2026-12-23-22h-post01.jpg?v=20261223" alt="Card de vida da cidade: desfile natalino noturno com carros iluminados e multidão na rua; manchete sobre a mudança de trecho da Parada de Natal de Canaã na véspera e no dia de Natal." loading="lazy" /><span class="dia-selo">Edição 22h</span></span>
             <span class="bd">
@@ -5333,8 +5317,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 19H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="19h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="19h" data-t="maraba justica 15 dias dnit pelo cronograma ponte itacaiunas" data-track="noticia-do-dia-maraba-justica-da-15-dias-ao-dnit-pelo-cronograma-da-ponte-do">
             <span class="ph"><img src="assets/portal-2026-12-23-19h-post01.jpg?v=20261223" alt="Card regional de Marabá: vista aérea de duas pontes paralelas sobre rio de águas marrons, com carros na pista; manchete sobre o prazo de 15 dias dado pela Justiça ao Dnit pelo cronograma da ponte do Itacaiúnas." loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
             <span class="bd">
@@ -5380,8 +5363,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 19h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 16H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="16h" data-t="vale mineracao caminhao capotou 9 metros s11d serra sul operador acidente canaa" data-track="noticia-do-dia-vale-operador-passa-bem-apos-caminhao-capotar-de-9-metros-no-s11d" data-pagina="noticias/vale-operador-passa-bem-apos-caminhao-capotar-de-9-metros-no-s11d.html">
             <span class="ph"><img src="assets/portal-2026-12-23-16h-post01.jpg?v=20261223" alt="Card de mineração: vista aérea do complexo Serra Sul (S11D); manchete sobre a nota da Vale de que o operador do caminhão que capotou passa bem e foi liberado." loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -5427,8 +5409,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 13H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="13h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="13h" data-t="itupiranga confronto pm suspeitos mortos assalto vila capistrano abreu policia" data-track="noticia-do-dia-itupiranga-confronto-com-a-pm-deixa-dois-suspeitos-mortos" data-pagina="noticias/itupiranga-confronto-com-a-pm-deixa-dois-suspeitos-mortos.html">
             <span class="ph"><img src="assets/pf-operacao.jpg?v=20261223" alt="Agentes de polícia durante operação policial" loading="lazy" /><span class="dia-selo">Edição 13h</span></span>
             <span class="bd">
@@ -5474,8 +5455,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 10H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="10h" data-t="ultimo dia concurso ufra 19 vagas parauapebas" data-track="noticia-do-dia-ultimo-dia-concurso-da-ufra-tem-19-vagas-em-parauapebas" data-pagina="noticias/ultimo-dia-concurso-da-ufra-tem-19-vagas-em-parauapebas.html">
             <span class="ph"><img src="assets/parauapebas.jpg?v=20261223" alt="Vista aérea de Parauapebas, no Pará, com lago e área urbana" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -5521,8 +5501,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 23/12/2026 — EDIÇÃO DAS 7H -->
-          <div class="dia-sep" data-dia="2026-12-23" data-edicao="07h"><span class="hora-selo">7H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-23" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-23" data-edicao="07h" data-t="parada natal utilidade publica canaa weyne cavalcante" data-track="noticia-do-dia-parada-de-natal-e-utilidade-publica-em-canaa" data-pagina="noticias/vila-natalina-e-desfiles-de-natal-movimentam-canaa-dos-carajas.html">
             <span class="ph"><img src="assets/vila-natal.jpg?v=20261223" alt="Vila natalina iluminada à noite, com árvore de Natal verde e arcos de luzes" loading="lazy" /><span class="dia-selo">Edição 7h</span></span>
             <span class="bd">
@@ -5568,8 +5547,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 7h — 23/12</span>
             </span>
           </a>
-          <!-- DIA 22/12/2026 — BACKFILL COMPLETO (preparado em 23/12/2026, sem publicar) -->
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="22h"><span class="hora-selo">22H</span> Sexta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="22h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="22h" data-t="parada natal av pioneiros vila natalina reaberta lago prefeitura" data-track="noticia-do-dia-parada-de-natal-na-av-pioneiros-e-vila-natalina-reaberta-no">
             <span class="ph"><img src="assets/portal-2026-12-22-22h-post01.jpg?v=20261223" alt="Card de vida da cidade: desfile natalino noturno; manchete sobre a Parada de hoje na Av. Pioneiros e a reabertura da Vila Natalina no Lago da Prefeitura." loading="lazy" /><span class="dia-selo">Edição 22h</span></span>
             <span class="bd">
@@ -5615,7 +5593,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 22/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="19h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="19h" data-t="1.007 prefeituras nao fecham 2026 sem deficit diz levantamento cnm" data-track="noticia-do-dia-1-007-prefeituras-nao-fecham-2026-sem-deficit-diz" data-pagina="noticias/1-007-prefeituras-nao-fecham-2026-sem-deficit-diz-levantamento-da-cnm.html">
             <span class="ph"><img src="assets/portal-2026-12-22-19h-post01.jpg?v=20261223" alt="Card de dinheiro público: prédio de câmara municipal; manchete sobre as 1.007 prefeituras que não fecham 2026 sem déficit, segundo a CNM." loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
             <span class="bd">
@@ -5661,7 +5639,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 19h — 22/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="16h" data-t="anm repassa r 651,4 milhoes cfem municipios afetados pela mineracao" data-track="noticia-do-dia-anm-repassa-r-651-4-milhoes-da-cfem-a-municipios-afetados" data-pagina="noticias/anm-repassa-r-651-4-milhoes-da-cfem-a-municipios-afetados-pela.html">
             <span class="ph"><img src="assets/portal-2026-12-22-16h-post01.jpg?v=20261223" alt="Card de mineração: foto de área de mineração; manchete sobre o repasse de R$ 651,4 milhões da CFEM pela ANM a municípios afetados, maior volume mensal em três anos." loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -5707,7 +5685,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 22/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="13h" style="display:none" aria-hidden="true"></div>
 <a class="card destaque dia-off" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="13h" data-t="maraba trio preso mil operacao policia civil" data-track="noticia-do-dia-maraba-trio-e-preso-com-mais-de-r-42-mil-em-operacao-da-policia" data-pagina="noticias/maraba-trio-e-preso-com-mais-de-r-42-mil-em-operacao-da-policia-civil.html">
             <span class="ph"><img src="assets/portal-2026-12-22-13h-post01.jpg?v=20261223" alt="Card de polícia regional: foto de policiais civis com suspeitos algemados de costas; manchete sobre o trio preso em Marabá com mais de R$ 42 mil apreendidos." loading="lazy" /><span class="dia-selo">Edição 13h</span><span class="dia-selo dest">Destaque do dia</span></span>
             <span class="bd">
@@ -5753,7 +5731,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 22/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="10h" data-t="ultimo vagas engenharia vale sossego so ate 22" data-track="noticia-do-dia-ultimo-dia-vagas-de-engenharia-da-vale-no-sossego-so-ate-hoje" data-pagina="noticias/ultimo-dia-vagas-de-engenharia-da-vale-no-sossego-so-ate-hoje-22.html">
             <span class="ph"><img src="assets/portal-2026-12-22-10h-post01.jpg?v=20261223" alt="Card de emprego: fundo com esteira da mina de cobre do Sossego; manchete sobre vagas de engenharia da Vale com prazos de hoje (22) e dia 28, requisições 8894, 8845 e 9061 e alerta de golpe." loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -5799,7 +5777,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 22/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-22" data-edicao="07h"><span class="hora-selo">07H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-22" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-22" data-edicao="07h" data-t="parada natal 22 as 19h av pioneiros vila natalina reabre noite" data-track="noticia-do-dia-parada-de-natal-hoje-22-as-19h-na-av-pioneiros-vila-natalina" data-pagina="noticias/parada-de-natal-hoje-22-as-19h-na-av-pioneiros-vila-natalina-reabre-a.html">
             <span class="ph"><img src="assets/portal-2026-12-22-07h-post01.jpg?v=20261223" alt="Parada de Natal hoje (22) às 19h na Av. Pioneiros; Vila Natalina reabre à noite" loading="lazy" /><span class="dia-selo">Edição 07h</span></span>
             <span class="bd">
@@ -5845,8 +5823,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 07h — 22/12</span>
             </span>
           </a>
-          <!-- DIA 21/12/2026 — BACKFILL COMPLETO (preparado em 23/12/2026, sem publicar) -->
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="22h"><span class="hora-selo">22H</span> Sexta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="22h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="22h" data-t="parada natal av weyne cavalcante amanha 22 pioneiros" data-track="noticia-do-dia-parada-de-natal-hoje-na-av-weyne-cavalcante-e-amanha-22-na-av" data-pagina="noticias/parada-de-natal-hoje-na-av-weyne-cavalcante-e-amanha-22-na-av.html">
             <span class="ph"><img src="assets/portal-2026-12-21-22h-post01.jpg?v=20261223" alt="Foto de desfile natalino noturno; manchete sobre a Parada de hoje na Weyne Cavalcante e amanhã na Av. Pioneiros." loading="lazy" /><span class="dia-selo">Edição 22h</span></span>
             <span class="bd">
@@ -5892,7 +5869,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 21/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="19h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="19h" data-t="parauapebas camara cobra explicacoes ata r 15,29 milhoes passagens aereas" data-track="noticia-do-dia-parauapebas-camara-cobra-explicacoes-sobre-ata-de-r-15-29" data-pagina="noticias/parauapebas-camara-cobra-explicacoes-sobre-ata-de-r-15-29-milhoes.html">
             <span class="ph"><img src="assets/portal-2026-12-21-19h-post01.jpg?v=20261223" alt="Card regional: fundo de viagem aérea; manchete sobre a Câmara de Parauapebas cobrar explicações sobre a ata de R$ 15,29 milhões para passagens aéreas da Prefeitura." loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
             <span class="bd">
@@ -5938,7 +5915,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 19h — 21/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="16h" data-t="carajas responde quase metade minerio ferro produzido pela vale" data-track="noticia-do-dia-carajas-responde-por-quase-metade-do-minerio-de-ferro" data-pagina="noticias/carajas-responde-por-quase-metade-do-minerio-de-ferro-produzido-pela.html">
             <span class="ph"><img src="assets/portal-2026-12-21-16h-post01.jpg?v=20261223" alt="Card de mineração: fundo de mina; manchete sobre Carajás responder por quase metade do minério de ferro produzido pela Vale, em Canaã dos Carajás." loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -5984,7 +5961,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 21/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="13h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="13h" data-t="parauapebas contrato emergencial combustivel sem licitacao ja soma r 22,68 milhoes" data-track="noticia-do-dia-parauapebas-contrato-emergencial-de-combustivel-sem-licitacao" data-pagina="noticias/parauapebas-contrato-emergencial-de-combustivel-sem-licitacao-ja-soma.html">
             <span class="ph"><img src="assets/portal-2026-12-21-13h-post01.jpg?v=20261223" alt="Card regional: fundo de cidade; manchete sobre o contrato emergencial de combustível de Parauapebas, de R$ 22,68 milhões sem licitação." loading="lazy" /><span class="dia-selo">Edição 13h</span></span>
             <span class="bd">
@@ -6030,7 +6007,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 21/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="10h" data-t="painel vagas 3 vale sossego encerram amanha 22" data-track="noticia-do-dia-painel-de-vagas-3-vagas-da-vale-no-sossego-encerram-amanha-22" data-pagina="noticias/painel-de-vagas-3-vagas-da-vale-no-sossego-encerram-amanha-22.html">
             <span class="ph"><img src="assets/portal-2026-12-21-10h-post01.jpg?v=20261223" alt="Card de emprego: fundo de obra industrial; manchete sobre 3 vagas da Vale no Sossego que encerram amanhã (22), em Canaã dos Carajás." loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -6076,7 +6053,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 21/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-21" data-edicao="07h"><span class="hora-selo">07H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-21" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-21" data-edicao="07h" data-t="parada natal 21 as 19h av weyne cavalcante" data-track="noticia-do-dia-parada-de-natal-hoje-21-as-19h-na-av-weyne-cavalcante" data-pagina="noticias/parada-de-natal-hoje-21-as-19h-na-av-weyne-cavalcante.html">
             <span class="ph"><img src="assets/portal-2026-12-21-07h-post01.jpg?v=20261223" alt="Parada de Natal hoje (21) às 19h na Av. Weyne Cavalcante" loading="lazy" /><span class="dia-selo">Edição 07h</span></span>
             <span class="bd">
@@ -6122,8 +6099,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 07h — 21/12</span>
             </span>
           </a>
-          <!-- DIA 20/12/2026 — BACKFILL COMPLETO (preparado em 23/12/2026, sem publicar) -->
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="22h"><span class="hora-selo">22H</span> Sexta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="22h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="22h" data-t="vila natalina ultima noite espetaculos patinacao gelo lago prefeitura" data-track="noticia-do-dia-vila-natalina-ultima-noite-dos-espetaculos-de-patinacao-no">
             <span class="ph"><img src="assets/portal-2026-12-20-22h-post01.jpg?v=20261223" alt="Card: Vila Natalina: última noite dos espetáculos de patinação no gelo, no Lago da Prefeitura" loading="lazy" /><span class="dia-selo">Edição 22h</span></span>
             <span class="bd">
@@ -6169,7 +6145,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 22h — 20/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="19h"><span class="hora-selo">19H</span> Quinta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="19h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="19h" data-t="parauapebas camara vota terca 22 duodecimo receita bruta" data-track="noticia-do-dia-parauapebas-camara-vota-na-terca-22-o-duodecimo-sobre-a" data-pagina="noticias/parauapebas-camara-vota-na-terca-22-o-duodecimo-sobre-a-receita-bruta.html">
             <span class="ph"><img src="assets/portal-2026-12-20-19h-post01.jpg?v=20261223" alt="Parauapebas: Câmara vota na terça (22) o duodécimo sobre a receita bruta" loading="lazy" /><span class="dia-selo">Edição 19h</span></span>
             <span class="bd">
@@ -6215,7 +6191,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 19h — 20/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="16h"><span class="hora-selo">16H</span> Quarta Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="16h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="16h" data-t="canaa lidera os royalties mineracao brasil r 54,8 milhoes cfem 10 anos s11d" data-track="noticia-do-dia-canaa-lidera-os-royalties-da-mineracao-no-brasil-r-54-8" data-pagina="noticias/canaa-lidera-os-royalties-da-mineracao-no-brasil-r-54-8-milhoes-de.html">
             <span class="ph"><img src="assets/portal-2026-12-20-16h-post01.jpg?v=20261223" alt="Canaã lidera os royalties da mineração no Brasil: R$ 54,8 milhões de CFEM nos 10 anos do S11D" loading="lazy" /><span class="dia-selo">Edição 16h</span></span>
             <span class="bd">
@@ -6261,7 +6237,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 16h — 20/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="13h"><span class="hora-selo">13H</span> Terceira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="13h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="13h" data-t="parauapebas justica garante upa 100 servidores durante as greves" data-track="noticia-do-dia-parauapebas-justica-garante-upa-com-100-dos-servidores">
             <span class="ph"><img src="assets/portal-2026-12-20-13h-post01.jpg?v=20261223" alt="Card: Parauapebas: Justiça garante UPA com 100% dos servidores durante as greves" loading="lazy" /><span class="dia-selo">Edição 13h</span></span>
             <span class="bd">
@@ -6307,7 +6283,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 13h — 20/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="10h"><span class="hora-selo">10H</span> Segunda Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="10h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="10h" data-t="2 vagas vale canaa encerram 20 outras vao ate terca 22" data-track="noticia-do-dia-2-vagas-da-vale-em-canaa-encerram-hoje-20-outras-vao-ate">
             <span class="ph"><img src="assets/portal-2026-12-20-10h-post01.jpg?v=20261223" alt="Card: 2 vagas da Vale em Canaã encerram hoje (20); outras vão até terça (22)" loading="lazy" /><span class="dia-selo">Edição 10h</span></span>
             <span class="bd">
@@ -6353,7 +6329,7 @@
               <span class="meta"><b>Canaã dos Carajás</b> · Edição das 10h — 20/12</span>
             </span>
           </a>
-          <div class="dia-sep" data-dia="2026-12-20" data-edicao="07h"><span class="hora-selo">07H</span> Primeira Edição</div>
+          <div class="dia-sep" data-dia="2026-12-20" data-edicao="07h" style="display:none" aria-hidden="true"></div>
           <a class="card" href="#noticias-do-dia" data-dia="2026-12-20" data-edicao="07h" data-t="prefeitura canaa recesso ate 4 janeiro servicos essenciais seguem plantao" data-track="noticia-do-dia-prefeitura-de-canaa-em-recesso-ate-4-de-janeiro-servicos">
             <span class="ph"><img src="assets/portal-2026-12-20-07h-post01.jpg?v=20261223" alt="Card: Prefeitura de Canaã em recesso até 4 de janeiro; serviços essenciais seguem de plantão" loading="lazy" /><span class="dia-selo">Edição 07h</span></span>
             <span class="bd">
@@ -6445,7 +6421,7 @@
               if (mostra && c.classList.contains('card')) n++;
             });
             if (vazioEl) vazioEl.hidden = n > 0;
-            if (statusEl) statusEl.textContent = n ? (n + (n === 1 ? ' notícia neste dia' : ' notícias neste dia')) : '';
+            /* cabeçalho-contador removido por ordem do dono (24-25/12/2026) */
             diasEl.querySelectorAll('.dia-btn').forEach(function(b){
               b.setAttribute('aria-pressed', b.getAttribute('data-dia') === alvo ? 'true' : 'false');
             });
