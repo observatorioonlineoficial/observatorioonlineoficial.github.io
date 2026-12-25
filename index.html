@@ -11725,6 +11725,51 @@
       "leads": "efeito em leads",
       "saldo": "saldo líquido — só nasce sugestão com saldo positivo"
     }
+  },
+  "dicionario": "Dicionário de Eventos v1.0 + EMENDA v1 (25/12/2026, aplicada antes do início efetivo da coleta — não é versão nova; definições integrais no log da aplicação)",
+  "emendaV1": {
+    "tv": {
+      "canal": "nome do canal escolhido (data-tv-name)",
+      "plays": "cliques em canal da grade (escolha do canal)",
+      "tempoSeg": "tempo com o player da TV aberto naquele canal"
+    },
+    "radio": {
+      "plays": "inícios de reprodução (evento playing do <audio>, inclui autoplay quando o navegador permite)",
+      "tempoSeg": "tempo ouvido acumulado"
+    },
+    "busca": {
+      "termo": "texto digitado, normalizado, até 60 caracteres",
+      "vezes": "quantas vezes o termo foi buscado",
+      "resultados": "nº de manchetes encontradas na última busca",
+      "semResultado": "buscas com 0 resultados (detector de falha de radar e sugestão de pauta)"
+    },
+    "rolagemQuartis": {
+      "q25": "aberturas que passaram de 25% do painel",
+      "q50": "idem 50%",
+      "q75": "idem 75%",
+      "q100": "idem ~100% (fim do painel)"
+    },
+    "jornada": {
+      "visitas": "visitas com abertura de card",
+      "hist": "histograma da profundidade: quantas visitas abriram exatamente N cards (chave 6 = 6 ou mais)",
+      "transicoes": "contagem de pares card A > card B abertos em sequência na mesma visita"
+    },
+    "erros": {
+      "total": "erros capturados no aparelho do leitor",
+      "porTipo": "imagem | midia | iframe | recurso | script",
+      "porRecurso": "arquivo que falhou (nome, sem caminho) — alimenta o MTBF técnico pelo lado de quem lê"
+    },
+    "anuncios": {
+      "chave": "posição (data-track) + anunciante",
+      "exibicoes": "vezes com 50%+ do anúncio visível (1 por elemento/sessão)",
+      "cliques": "cliques no anúncio/botões dele"
+    },
+    "contextoCelular": {
+      "aparelhos": "celular | tablet | computador (1x por sessão)",
+      "conexoes": "effectiveType do navegador (4g, 3g...), quando disponível",
+      "inApp": "abertura dentro de app: whatsapp | instagram | facebook",
+      "acoesPraticas": "cliques em ligar (tel:), WhatsApp (wa.me), e-mail (mailto:), mapa e painéis de emprego/serviços"
+    }
   }
 }</script>
     <script>
@@ -11759,6 +11804,10 @@
 //     a pauta/distribuição, nunca bloqueio de publicação.
 //  6) FICHA CONSULTÁVEL: window.OBS_FICHA (card/tema/resumo/exportar) e
 //     window.OBS_SUGESTOES, no esquema do #obsFichaSchemaV2.
+// EMENDA v1 (25/12/2026 ~07:55): TV/rádio, busca interna, quartis de
+// rolagem, jornada, erros no aparelho, anúncios e contexto de celular
+// entram na coleta ANTES do período efetivo de coleta (definições na
+// seção EMENDA v1 do log da aplicação).
 // Coleta GLOBAL consolidada (todos os leitores somados) depende de
 // GA4/GTM ou de contadores criados no painel do CounterAPI — gesto do
 // Giovani; registrado como pendente no log da aplicação. Até lá, a
@@ -11847,12 +11896,25 @@
       if (!Object.keys(bs).length) delete ficha.sinais[t];
     }
   }
+  function garanteCamposDia(df){
+    if (!df.buscas) df.buscas = {};
+    if (typeof df.buscasSemResultado !== 'number') df.buscasSemResultado = 0;
+    if (!df.jornada) df.jornada = { visitas:0, hist:{}, transicoes:{} };
+    if (!df.erros) df.erros = { total:0, porTipo:{}, porRecurso:{} };
+    if (!df.anuncios) df.anuncios = {};
+    if (!df.tv) df.tv = { plays:0, tempoSeg:0, canais:{} };
+    if (!df.radio) df.radio = { plays:0, tempoSeg:0 };
+    if (!df.contexto) df.contexto = { aparelhos:{}, conexoes:{}, inApp:{} };
+    if (!df.acoesPraticas) df.acoesPraticas = {};
+    return df;
+  }
   function diaFicha(iso){
-    if (!ficha.dias[iso]) ficha.dias[iso] = { tipoDia: tipoDia(iso), visitas:0, origens:{}, cards:{}, temas:{} };
-    return ficha.dias[iso];
+    if (!ficha.dias[iso]) ficha.dias[iso] = garanteCamposDia({ tipoDia: tipoDia(iso), visitas:0, origens:{}, cards:{}, temas:{} });
+    return garanteCamposDia(ficha.dias[iso]);
   }
   function cardFicha(df, track, meta){
-    if (!df.cards[track]) df.cards[track] = { tema: meta.tema||'', edicao: meta.edicao||'', aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, shares:{ whatsapp:0, telegram:0, facebook:0, x:0, bluesky:0, linkedin:0, email:0 } };
+    if (!df.cards[track]) df.cards[track] = { tema: meta.tema||'', edicao: meta.edicao||'', aberturas:0, tempoSeg:0, concluidas:0, videos:0, continues:0, rolagem:{ q25:0, q50:0, q75:0, q100:0 }, shares:{ whatsapp:0, telegram:0, facebook:0, x:0, bluesky:0, linkedin:0, email:0 } };
+    if (!df.cards[track].rolagem) df.cards[track].rolagem = { q25:0, q50:0, q75:0, q100:0 };
     return df.cards[track];
   }
   function temaFicha(df, temaN){
@@ -11980,6 +12042,15 @@
     if (!atual) return;
     if (atual.seg > 0) registrar(atual.track, atual.meta, 't', null, atual.seg);
     if (atual.fim || atual.seg >= 45) registrar(atual.track, atual.meta, 'c');
+    if (atual.maxQ > 0){
+      var df = diaFicha(agora().iso);
+      var cf = cardFicha(df, atual.track, atual.meta);
+      if (atual.maxQ >= 25) cf.rolagem.q25++;
+      if (atual.maxQ >= 50) cf.rolagem.q50++;
+      if (atual.maxQ >= 75) cf.rolagem.q75++;
+      if (atual.maxQ >= 100) cf.rolagem.q100++;
+      salvar();
+    }
     atual = null;
     reordenarGrade();
   }
@@ -12182,13 +12253,255 @@
         var c = df.cards[tr];
         return { track: tr, tema: c.tema, aberturas: c.aberturas, relevanciaViva: placarVivo(tr, norm(c.tema)) };
       }).sort(function(a, b){ return b.relevanciaViva - a.relevanciaViva; });
+      var buscasTop = Object.keys(df.buscas).map(function(t){ return { termo: t, vezes: df.buscas[t].vezes, resultados: df.buscas[t].resultados, semResultado: df.buscas[t].semResultado }; }).sort(function(a, b){ return b.vezes - a.vezes; }).slice(0, 10);
       return { dia: ag.iso, tipoDia: df.tipoDia, visitas: df.visitas, origens: df.origens,
+               contexto: df.contexto, acoesPraticas: df.acoesPraticas,
+               buscas: { totalSemResultado: df.buscasSemResultado, top: buscasTop },
+               jornada: df.jornada, erros: df.erros, anuncios: df.anuncios,
+               tv: df.tv, radio: df.radio,
                temas: temas, cardsMaisRelevantes: cards.slice(0, 10),
                parametros: { meiaVidaH: MEIA_VIDA_H, vidaAtivaH: VIDA_ATIVA_H, morteH: MORTE_H, arquivoDias: ARQUIVO_DIAS },
                escopo: 'Coleta por aparelho (localStorage) até a coleta global (GA4/GTM ou CounterAPI) ser ligada.' };
     },
     exportar: function(){ return JSON.parse(JSON.stringify(ficha)); }
   };
+
+  // ---------- EMENDA v1 do Dicionário (25/12/2026 ~07:55, pré-coleta) ----------
+  // Giovani autorizou incluir TUDO o que falta antes do período de
+  // coleta ("dado não coletado não se recupera"): TV e rádio dentro do
+  // portal, busca interna (inclusive sem resultado), ponto de abandono
+  // em quartis, jornada da visita, erro no aparelho do leitor, anúncio
+  // (exibição/clique) e os 3 itens de celular (origem do toque/in-app,
+  // ações práticas, aparelho+conexão). Definições exatas no log da
+  // aplicação, seção EMENDA v1 — é emenda do Dicionário v1.0, aplicada
+  // antes do início efetivo da coleta, NÃO uma versão nova.
+
+  // --- contexto do aparelho (1x por sessão): aparelho, conexão, in-app
+  function registrarContexto(){
+    var df = diaFicha(agora().iso);
+    try{
+      if (window.sessionStorage.getItem('obsContextoV2')) return;
+      window.sessionStorage.setItem('obsContextoV2', '1');
+    }catch(e){}
+    var ua = navigator.userAgent || '';
+    var aparelho = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone|iPod/i.test(ua) ? 'celular' : 'computador';
+    df.contexto.aparelhos[aparelho] = (df.contexto.aparelhos[aparelho] || 0) + 1;
+    var conexao = 'desconhecida';
+    try{ if (navigator.connection && navigator.connection.effectiveType) conexao = navigator.connection.effectiveType; }catch(e){}
+    df.contexto.conexoes[conexao] = (df.contexto.conexoes[conexao] || 0) + 1;
+    var inApp = /WhatsApp/i.test(ua) ? 'whatsapp' : /Instagram/i.test(ua) ? 'instagram' : /(FBAN|FBAV|FB_IAB)/i.test(ua) ? 'facebook' : '';
+    if (inApp) df.contexto.inApp[inApp] = (df.contexto.inApp[inApp] || 0) + 1;
+    salvar();
+  }
+
+  // --- busca interna: termo, nº de resultados, sem-resultado
+  function registrarBusca(){
+    var form = document.getElementById('busca');
+    var input = document.getElementById('buscaTxt');
+    var msg = document.getElementById('buscaMsg');
+    if (!form || !input) return;
+    form.addEventListener('submit', function(){
+      var termo = norm(input.value || '').slice(0, 60);
+      if (!termo) return;
+      setTimeout(function(){
+        var n = null;
+        if (msg){
+          var t = msg.textContent || '';
+          var m = /(\d+)\s+manchete/.exec(t);
+          if (m) n = parseInt(m[1], 10);
+          else if (/Nenhuma manchete/.test(t)) n = 0;
+        }
+        if (n === null) return;
+        var df = diaFicha(agora().iso);
+        if (!df.buscas[termo] && Object.keys(df.buscas).length >= 200) termo = '(outros termos)';
+        if (!df.buscas[termo]) df.buscas[termo] = { vezes:0, resultados:0, semResultado:0 };
+        df.buscas[termo].vezes++;
+        df.buscas[termo].resultados = n;
+        if (n === 0){ df.buscas[termo].semResultado++; df.buscasSemResultado++; }
+        salvar();
+      }, 400);
+    });
+  }
+
+  // --- TV dentro do portal: canal escolhido (play) + tempo assistido
+  var tvAtual = null; // { nome, seg }
+  function flushTv(){
+    if (!tvAtual) return;
+    if (tvAtual.seg > 0){
+      var df = diaFicha(agora().iso);
+      df.tv.tempoSeg += tvAtual.seg;
+      if (!df.tv.canais[tvAtual.nome]) df.tv.canais[tvAtual.nome] = { plays:0, tempoSeg:0 };
+      df.tv.canais[tvAtual.nome].tempoSeg += tvAtual.seg;
+      salvar();
+    }
+    tvAtual = null;
+  }
+  function registrarTv(){
+    var modal = document.getElementById('tvModal');
+    document.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-open-tv]') : null;
+      if (!b) return;
+      var nome = b.getAttribute('data-tv-name') || b.getAttribute('data-track') || 'canal';
+      flushTv();
+      tvAtual = { nome: nome, seg: 0 };
+      var df = diaFicha(agora().iso);
+      df.tv.plays++;
+      if (!df.tv.canais[nome]) df.tv.canais[nome] = { plays:0, tempoSeg:0 };
+      df.tv.canais[nome].plays++;
+      salvar();
+    }, true);
+    if (modal && window.MutationObserver){
+      new MutationObserver(function(){ if (modal.hidden) flushTv(); }).observe(modal, { attributes:true, attributeFilter:['hidden'] });
+    }
+    setInterval(function(){ if (tvAtual && modal && !modal.hidden) tvAtual.seg++; }, 1000);
+  }
+
+  // --- Rádio dentro do portal: play + tempo ouvido (eventos do <audio>)
+  var radioSeg = 0, radioTocando = false;
+  function registrarRadio(){
+    var audio = document.getElementById('radioAudio');
+    if (!audio) return;
+    audio.addEventListener('playing', function(){
+      var df = diaFicha(agora().iso);
+      df.radio.plays++;
+      salvar();
+      radioTocando = true;
+    });
+    function parou(){
+      if (radioSeg > 0){
+        var df = diaFicha(agora().iso);
+        df.radio.tempoSeg += radioSeg;
+        salvar();
+        radioSeg = 0;
+      }
+      radioTocando = false;
+    }
+    audio.addEventListener('pause', parou);
+    audio.addEventListener('ended', parou);
+    setInterval(function(){ if (radioTocando && !audio.paused) radioSeg++; }, 1000);
+  }
+
+  // --- Anúncio: exibição (50% visível, 1x por elemento/sessão) e clique
+  function registrarAnuncios(){
+    var vistos = {};
+    function posicaoDe(el){
+      var loja = el.closest ? el.closest('.loja-teste') : null;
+      return {
+        posicao: el.getAttribute('data-track') || (loja ? (loja.getAttribute('data-track') || 'loja') : 'anuncio'),
+        anunciante: loja ? (loja.getAttribute('data-nome') || 'loja') : 'Anuncie aqui — Observatório (comercial)'
+      };
+    }
+    function garante(df, chave){
+      if (!df.anuncios[chave]) df.anuncios[chave] = { exibicoes:0, cliques:0, anunciante:'' };
+      return df.anuncios[chave];
+    }
+    var alvos = document.querySelectorAll('.loja-teste, .btn-anuncie');
+    if (window.IntersectionObserver){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          var el = en.target, chave = posicaoDe(el).posicao + '|' + posicaoDe(el).anunciante;
+          if (vistos[chave]) return;
+          vistos[chave] = 1;
+          var df = diaFicha(agora().iso);
+          var a = garante(df, chave);
+          a.exibicoes++;
+          a.anunciante = posicaoDe(el).anunciante;
+          salvar();
+          io.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      alvos.forEach(function(el){ io.observe(el); });
+    }
+    document.addEventListener('click', function(ev){
+      var el = ev.target && ev.target.closest ? ev.target.closest('.loja-teste .btn-mapa, .loja-teste .ph, .btn-anuncie') : null;
+      if (!el) return;
+      var base = el.closest('.loja-teste') || el;
+      var p = posicaoDe(base);
+      var chave = p.posicao + '|' + p.anunciante;
+      var df = diaFicha(agora().iso);
+      var a = garante(df, chave);
+      a.cliques++;
+      a.anunciante = p.anunciante;
+      salvar();
+    }, true);
+  }
+
+  // --- Erro no aparelho do leitor (alimenta o MTBF técnico pelo lado de quem lê)
+  function registrarErros(){
+    window.addEventListener('error', function(ev){
+      var df = diaFicha(agora().iso);
+      var tipo = 'script', recurso = '';
+      var t = ev.target;
+      if (t && t !== window && t.tagName){
+        var tag = t.tagName.toUpperCase();
+        tipo = tag === 'IMG' ? 'imagem' : tag === 'IFRAME' ? 'iframe' : (tag === 'VIDEO' || tag === 'AUDIO' || tag === 'SOURCE') ? 'midia' : 'recurso';
+        recurso = (t.getAttribute && (t.getAttribute('src') || t.getAttribute('href')) || '').split('/').pop().split('?')[0].slice(0, 80);
+      }
+      df.erros.total++;
+      df.erros.porTipo[tipo] = (df.erros.porTipo[tipo] || 0) + 1;
+      if (recurso) df.erros.porRecurso[recurso] = (df.erros.porRecurso[recurso] || 0) + 1;
+      salvar();
+    }, true);
+  }
+
+  // --- Jornada da visita: profundidade e sequência (agregado)
+  function jornadaToque(track){
+    try{
+      var raw = window.sessionStorage.getItem('obsJornadaV2');
+      var j = raw ? JSON.parse(raw) : { abertos:0, ultimo:'', contado:false };
+      j.abertos++;
+      if (j.ultimo && j.ultimo !== track){
+        var df = diaFicha(agora().iso);
+        var chave = j.ultimo + '>' + track;
+        if (df.jornada.transicoes[chave] || Object.keys(df.jornada.transicoes).length < 300){
+          df.jornada.transicoes[chave] = (df.jornada.transicoes[chave] || 0) + 1;
+          salvar();
+        }
+      }
+      j.ultimo = track;
+      window.sessionStorage.setItem('obsJornadaV2', JSON.stringify(j));
+    }catch(e){}
+  }
+  function jornadaFecha(){
+    try{
+      var raw = window.sessionStorage.getItem('obsJornadaV2');
+      if (!raw) return;
+      var j = JSON.parse(raw);
+      if (j.contado || !j.abertos) return;
+      j.contado = true;
+      window.sessionStorage.setItem('obsJornadaV2', JSON.stringify(j));
+      var df = diaFicha(agora().iso);
+      df.jornada.visitas++;
+      var k = String(Math.min(j.abertos, 6));
+      df.jornada.hist[k] = (df.jornada.hist[k] || 0) + 1;
+      salvar();
+    }catch(e){}
+  }
+
+  // --- Ações práticas (celular): ligar, WhatsApp, e-mail, mapa, painéis
+  function acaoPratica(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    var tipo = '';
+    if (a){
+      var href = a.getAttribute('href') || '';
+      if (/^tel:/.test(href)) tipo = 'ligar';
+      else if (/wa\.me|api\.whatsapp/.test(href)) tipo = 'whatsapp';
+      else if (/^mailto:/.test(href)) tipo = 'email';
+      else if (/google\.com\/maps|maps\.google|goo\.gl\/maps/.test(href)) tipo = 'mapa';
+    }
+    if (!tipo && ev.target && ev.target.closest){
+      if (ev.target.closest('[data-open-emprego]')) tipo = 'painel-emprego';
+      else if (ev.target.closest('[data-open-servicos]')) tipo = 'painel-servicos';
+      else if (ev.target.closest('.btn-mapa')) tipo = 'mapa';
+    }
+    if (!tipo) return;
+    var df = diaFicha(agora().iso);
+    if (!df.acoesPraticas) df.acoesPraticas = {};
+    df.acoesPraticas[tipo] = (df.acoesPraticas[tipo] || 0) + 1;
+    salvar();
+  }
+
 
   // ---------- ligações ----------
   function iniciar(){
@@ -12197,15 +12510,30 @@
     document.documentElement.setAttribute('data-tipo-dia', tipoDia(ag.iso));
     diaFicha(ag.iso);
     registrarOrigem();
+    // Cada coletor da emenda roda isolado: uma falha num coletor nunca
+    // derruba os outros nem a página.
+    [registrarContexto, registrarBusca, registrarTv, registrarRadio, registrarAnuncios, registrarErros].forEach(function(f){
+      try{ f(); }catch(e){}
+    });
     reader = document.getElementById('reader');
     panel = document.getElementById('readerPanel');
-    if (panel) panel.addEventListener('scroll', function(){ if (atual && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 48) atual.fim = true; }, { passive:true });
+    if (panel) panel.addEventListener('scroll', function(){
+      if (!atual) return;
+      if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 48) atual.fim = true;
+      var h = panel.scrollHeight - panel.clientHeight;
+      if (h > 0){
+        var pct = Math.round(100 * (panel.scrollTop + panel.clientHeight) / panel.scrollHeight);
+        var q = pct >= 97 ? 100 : pct >= 75 ? 75 : pct >= 50 ? 50 : pct >= 25 ? 25 : 0;
+        if (q > atual.maxQ) atual.maxQ = q;
+      }
+    }, { passive:true });
     if (reader && window.MutationObserver){
       new MutationObserver(function(){ if (reader.hidden) flushAtual(); }).observe(reader, { attributes:true, attributeFilter:['hidden'] });
     }
     document.addEventListener('click', function(ev){
       var alvo = ev.target;
       if (!alvo || !alvo.closest) return;
+      acaoPratica(ev);
       // compartilhar (UTM + evento)
       var a = alvo.closest('a');
       if (a && ehShareIntent(a.getAttribute('href') || '')){
@@ -12230,13 +12558,14 @@
         var tr = card.getAttribute('data-track');
         if (tr){
           if (atual && atual.track !== tr) flushAtual();
-          atual = { track: tr, meta: metaDe(card), seg: 0, fim: false };
+          atual = { track: tr, meta: metaDe(card), seg: 0, fim: false, maxQ: 0 };
           registrar(tr, atual.meta, 'a');
+          jornadaToque(tr);
         }
       }
     }, true);
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) flushAtual(); });
-    window.addEventListener('pagehide', flushAtual);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden){ flushAtual(); jornadaFecha(); } });
+    window.addEventListener('pagehide', function(){ flushAtual(); flushTv(); jornadaFecha(); });
     reordenarGrade();
     var sug = gerarSugestoes();
     window.OBS_SUGESTOES = sug;
