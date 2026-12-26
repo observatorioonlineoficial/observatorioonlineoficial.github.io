@@ -12950,10 +12950,51 @@
           if (u) return 0.3;
           return 1;
         }
+        // APRENDIZADO PELA LEITURA — FECHA O CICLO (ordem de Giovani,
+        // 26/12/2026 ~09:09, chamada de voz): a ficha local do portal
+        // (OBS_FICHA v2, localStorage obsFichaV2 — aberturas, tempo e
+        // leituras completas por card/tema, ja coletados e espelhados
+        // no GA4) passa a realimentar a ordem DESTA lista: card que
+        // reteve (tempo + leitura completa + continue lendo) sobe;
+        // abandono rapido repetido desce. Peso moderado e limitado
+        // [-2, +3]: nunca passa por cima do slot por horario, e as
+        // posicoes garantidas ficam fora desta lista, como sempre.
+        // Sem ficha ou sem historico, retorna 0 — a ordem fica
+        // exatamente a de antes. Respeita o botao Pausar (quem pausa
+        // volta a ordem por horario e recencia, como o texto promete).
+        function feedbackLeitura(e){
+          try{
+            if (!window.OBS_FICHA) return 0;
+            var f = 0;
+            var track = (e.el && e.el.getAttribute) ? (e.el.getAttribute('data-track') || '') : '';
+            if (track){
+              var c = window.OBS_FICHA.card(track);
+              if (c && c.aberturas > 0){
+                var tempoMedio = c.tempoSeg / c.aberturas;
+                f += Math.min(c.concluidas, 3) * 0.9;
+                f += Math.min(c.continues, 3) * 0.5;
+                if (tempoMedio >= 30) f += 0.8;
+                else if (tempoMedio >= 15) f += 0.4;
+                if (c.aberturas >= 2 && c.concluidas === 0 && tempoMedio < 8) f -= 1.5;
+              }
+            }
+            var t = window.OBS_FICHA.tema(e.tema || '');
+            if (t && t.aberturas >= 3){
+              var tm = t.tempoSeg / t.aberturas;
+              if (t.concluidas > 0) f += Math.min(0.8, t.concluidas * 0.15);
+              if (tm >= 30) f += 0.4;
+              else if (tm < 8 && t.concluidas === 0) f -= 0.6;
+            }
+            if (f > 3) f = 3;
+            if (f < -2) f = -2;
+            return f;
+          }catch(err){ return 0; }
+        }
         function placar(e, slot){
           var p = afinidade(e.temaN, slot) * 2.2 + recencia(e) * 0.8;
           if (!mem.pausado){
             p += (mem.temas[e.temaN] || 0) * 1.6 + (mem.aberturas[e.key] || 0) * 1.2 - (mem.aberturas[e.key] ? 3 : 0);
+            p += feedbackLeitura(e);
           }
           return p;
         }
@@ -13138,6 +13179,15 @@
         if (capa) document.getElementById('algoCapa').textContent = 'Capa do dia: “' + capa.titulo + '” — abre a página no topo e o algoritmo não move.';
         renderAlgo();
         renderLidas();
+        // A ficha v2 (OBS_FICHA) e definida por um script posterior
+        // desta mesma pagina: quando o DOM fecha, renderiza de novo
+        // para a ordem ja nascer com o aprendizado pela leitura.
+        // Sem ficha, esta segunda chamada repete a ordem de antes.
+        if (document.readyState === 'loading'){
+          document.addEventListener('DOMContentLoaded', function(){ setTimeout(renderAlgo, 60); });
+        } else {
+          setTimeout(renderAlgo, 60);
+        }
         setInterval(function(){ if (!slotOverride) renderAlgo(); }, 60000);
       })();
     </script>
@@ -13593,6 +13643,20 @@
     }catch(e){}
   }
 
+  // MARCOS DE PERMANENCIA (26/12/2026, ordem de Giovani ~09:09): o
+  // mesmo evento obs_tempo_leitura ganha marcos simples (15/30/60/
+  // 120s) durante a leitura, com marco:1 — o total da leitura segue
+  // sendo registrado uma unica vez no flush, como sempre; o marco e
+  // so espelho no GA4, nao altera a ficha local nem a coleta.
+  var MARCOS_SEG = [15, 30, 60, 120];
+  function espelhaMarco(at, seg){
+    try{
+      if (typeof window.gtag !== 'function') return;
+      var ag = agora();
+      window.gtag('event', 'obs_tempo_leitura', { track: at.track, tema: (at.meta && at.meta.tema) || '', edicao: (at.meta && at.meta.edicao) || '', tipo_dia: tipoDia(ag.iso), faixa: faixaDeHora(ag.hora), tempo_seg: seg, marco: 1 });
+    }catch(e){}
+  }
+
   function placarVivo(track, temaN, txt){
     var bs = ficha.sinais[track]; if (!bs) return 0;
     var agoraMs = Date.now(), total = 0;
@@ -13703,7 +13767,14 @@
     reordenarGrade();
   }
   setInterval(function(){
-    if (atual && reader && !reader.hidden) atual.seg++;
+    if (atual && reader && !reader.hidden){
+      atual.seg++;
+      if (!atual.marcos) atual.marcos = {};
+      for (var mi = 0; mi < MARCOS_SEG.length; mi++){
+        var mseg = MARCOS_SEG[mi];
+        if (atual.seg >= mseg && !atual.marcos[mseg]){ atual.marcos[mseg] = 1; espelhaMarco(atual, mseg); }
+      }
+    }
   }, 1000);
 
   // ---------- grade viva (reordenação por relevância do momento) ----------
