@@ -10536,7 +10536,12 @@
             var bsky = document.getElementById('shareBsky');
             var li = document.getElementById('shareIn');
             var mail = document.getElementById('shareMail');
-            if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — Observatório Online: ' + marcar(origem, 'whatsapp'));
+            // CORREÇÃO ESTRUTURAL (26/12/2026): no WhatsApp, SÓ a URL da
+            // matéria, sem título nem assinatura antes do link — o texto
+            // pronto suprimia a prévia (a «figurinha») e a mensagem chegava
+            // só como texto. Só o link força o WhatsApp a montar a prévia
+            // pelas og tags da página da matéria (título, descrição e capa).
+            if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(marcar(origem, 'whatsapp'));
             if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(marcar(origem, 'telegram')) + '&text=' + texto;
             if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(marcar(origem, 'facebook')) + '&quote=' + texto;
             if (x) x.href = 'https://x.com/intent/tweet?text=' + texto + '&url=' + encodeURIComponent(marcar(origem, 'x'));
