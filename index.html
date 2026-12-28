@@ -14998,7 +14998,7 @@
     var ctx = cv.getContext('2d'), W, H, flocos = [];
     function tam(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(50, r.width); H = cv.height = Math.max(50, r.height); }
     tam(); window.addEventListener('resize', tam);
-    for (var i = 0; i < 45; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 0.8 + Math.random()*1.9, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
+    for (var i = 0; i < 76; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 1.2 + Math.random()*2.85, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
     (function loop(){
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -15025,8 +15025,8 @@
   var W, H, flocos = [];
   function tam(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
   tam(); window.addEventListener('resize', tam);
-  var N = Math.min(140, Math.floor(window.innerWidth / 10));
-  for (var i = 0; i < N; i++) flocos.push({x: Math.random()*2000, y: Math.random()*2000, r: 1 + Math.random()*2.6, v: 0.5 + Math.random()*1.1, f: Math.random()*Math.PI*2, vf: 0.008 + Math.random()*0.02});
+  var N = Math.min(230, Math.floor(window.innerWidth / 6));
+  for (var i = 0; i < N; i++) flocos.push({x: Math.random()*2000, y: Math.random()*2000, r: 1.5 + Math.random()*3.9, v: 0.5 + Math.random()*1.1, f: Math.random()*Math.PI*2, vf: 0.008 + Math.random()*0.02});
   (function loop(){
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
