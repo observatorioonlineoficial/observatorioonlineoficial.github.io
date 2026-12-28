@@ -18,17 +18,17 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Casa no Vale do Canaã — 3 quartos (aluguel) | Imóveis — A Gazeta Diária</title>
-<meta name="description" content="Casa para alugar no Vale do Canaã, em Canaã dos Carajás: 3 quartos, sala, cozinha americana, banheiro, área de serviço e garagem. Toda forrada na cerâmica, com poço artesiano. Aluguel: R$ 1.200,00/mês. Fale direto com a corretora no WhatsApp." />
-<meta property="og:title" content="Casa no Vale do Canaã — 3 quartos (aluguel) | A Gazeta Diária" />
-<meta property="og:description" content="3 quartos · Sala · Cozinha americana · Garagem · Poço artesiano. Aluguel: R$ 1.200,00/mês. Fale direto com a corretora no WhatsApp." />
+<title>Casa para alugar, Vale do Canaã - Canaã dos Carajás/PA | Imóveis — A Gazeta Diária</title>
+<meta name="description" content="Casa para alugar no Vale do Canaã, em Canaã dos Carajás: 3 quartos, sala, cozinha americana, banheiro, área de serviço e garagem. Toda forrada na cerâmica, com poço artesiano. Aluguel: R$ 1.200,00/mês. Código do imóvel: 007. Fale direto com a corretora no WhatsApp." />
+<meta property="og:title" content="Casa para alugar, Vale do Canaã - Canaã dos Carajás/PA | A Gazeta Diária" />
+<meta property="og:description" content="3 quartos · Sala · Cozinha americana · Banheiro · Área de serviço · Garagem · Poço artesiano. Aluguel: R$ 1.200,00/mês. Cód. 007." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://agazetadiaria.com.br/imovel-teste-casa-3-quartos-vale-canaa.html" />
 <meta property="og:image" content="https://agazetadiaria.com.br/assets/imoveis/07-casa-aluguel-3-quartos-vale-do-canaa.jpg" />
 <meta property="og:locale" content="pt_BR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Casa no Vale do Canaã — 3 quartos (aluguel) | A Gazeta Diária" />
-<meta name="twitter:description" content="3 quartos · Sala · Cozinha americana · Garagem · Poço artesiano. Aluguel: R$ 1.200,00/mês." />
+<meta name="twitter:title" content="Casa para alugar, Vale do Canaã - Canaã dos Carajás/PA | A Gazeta Diária" />
+<meta name="twitter:description" content="3 quartos · Sala · Cozinha americana · Garagem · Poço artesiano. Aluguel: R$ 1.200,00/mês. Cód. 007." />
 <meta name="twitter:image" content="https://agazetadiaria.com.br/assets/imoveis/07-casa-aluguel-3-quartos-vale-do-canaa.jpg" />
 <link rel="icon" href="assets/logo.png?v=20261223" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,7 +61,8 @@
   .cab{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
   .cab .tipo{display:inline-block;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.74rem;letter-spacing:.08em;background:var(--red);color:#fff;border-radius:999px;padding:4px 11px;margin-bottom:8px}
   .cab h1{margin:0;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;color:var(--navy);line-height:1.15}
-  .cab .local{margin:6px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:1rem;color:var(--muted)}
+  .cab .padrao{margin:8px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:1rem;font-weight:700;color:var(--ink)}
+  .cab .codigo{margin:4px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.88rem;font-weight:700;color:var(--muted)}
   .cab .preco-bloco{text-align:right}
   .cab .preco-rot{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
   .cab .preco{margin:2px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--navy)}
@@ -79,11 +80,24 @@
   .galeria .pontos{display:flex;gap:7px;justify-content:center;padding:10px 0 12px;background:var(--navy)}
   .galeria .pontos button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
   .galeria .pontos button.ativo{background:var(--red)}
+  /* RESUMO RÁPIDO */
+  .resumo{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin:16px 0 4px}
+  @media(min-width:700px){.resumo{grid-template-columns:repeat(4,1fr)}}
+  .resumo .item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+  .resumo .item b{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.15rem;color:var(--navy)}
+  .resumo .item span{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .cols{display:grid;gap:20px;grid-template-columns:1fr;margin:18px 0 10px}
   @media(min-width:900px){.cols{grid-template-columns:1.6fr 1fr}}
   .bloco{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
   .bloco h2{margin:0 0 12px;font-size:1.2rem;font-weight:900;color:var(--navy)}
   .bloco p{margin:0 0 10px;font-size:1.02rem;line-height:1.6}
+  .bloco h3{margin:16px 0 8px;font-size:.95rem;font-weight:900;color:var(--navy);letter-spacing:.04em;text-transform:uppercase}
+  .bloco h3:first-of-type{margin-top:4px}
+  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px 18px;grid-template-columns:1fr}
+  @media(min-width:560px){ul.checks{grid-template-columns:1fr 1fr}}
+  ul.checks li{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;font-weight:600;color:var(--ink);display:flex;gap:9px;align-items:baseline}
+  ul.checks li::before{content:"✓";color:var(--red);font-weight:900}
+  .nota{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:12px 0 0}
   table.ficha{width:100%;border-collapse:collapse;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem}
   table.ficha th,table.ficha td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
   table.ficha th{color:var(--muted);font-weight:700;width:46%}
@@ -95,10 +109,24 @@
   .corretora .creci{color:var(--muted)}
   .btn-wa{display:block;margin-top:14px;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1rem;background:var(--red);color:#fff;text-decoration:none;text-align:center;border-radius:10px;padding:14px 16px}
   .btn-wa:hover{background:var(--red-dark)}
-  .share{margin:6px 0 42px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .share{margin:6px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .share b{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--navy)}
   .share a,.share button{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.88rem;border:1px solid var(--line);background:var(--surface-2);color:var(--navy);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
   .share a:hover,.share button:hover{border-color:var(--navy)}
+  /* VEJA TAMBÉM — lista dinâmica dos outros anúncios */
+  .veja{margin:0 0 42px}
+  .veja h2{font-size:1.2rem;font-weight:900;color:var(--navy);margin:0 0 12px}
+  .veja .lista{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:700px){.veja .lista{grid-template-columns:1fr 1fr}}
+  .veja .mini{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;align-items:center}
+  .veja .mini img{width:74px;height:92px;object-fit:cover;object-position:center;border-radius:8px;background:var(--navy);flex:0 0 auto}
+  .veja .mini .info{min-width:0}
+  .veja .mini .cod{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .veja .mini h3{margin:2px 0;font-size:.98rem;font-weight:800;color:var(--navy);line-height:1.25}
+  .veja .mini .pr{margin:0;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.92rem;color:var(--navy)}
+  .veja .mini .pr.consulta{color:var(--muted);font-size:.85rem}
+  .veja .todos{display:inline-block;margin-top:14px;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.95rem;background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px}
+  .veja .todos:hover{background:var(--navy-2)}
   footer{background:var(--navy);color:var(--sec);padding:26px 0 34px;margin-top:10px}
   .f-in{display:flex;gap:16px;align-items:flex-start}
   .f-in img{width:46px;height:46px;object-fit:contain}
@@ -116,12 +144,13 @@
   </div>
 </header>
 <main class="wrap">
-  <p class="migalha"><a href="imoveis-teste.html">Imóveis</a> › Vale do Canaã › Casa para alugar — 3 quartos</p>
+  <p class="migalha"><a href="imoveis-teste.html">Imóveis</a> › Vale do Canaã › Casa para alugar</p>
   <div class="cab">
     <div>
       <span class="tipo">ALUGA-SE</span>
-      <h1>Casa no Vale do Canaã — 3 quartos</h1>
-      <p class="local">Vale do Canaã · Canaã dos Carajás/PA</p>
+      <h1>Casa para alugar, Vale do Canaã - Canaã dos Carajás/PA</h1>
+      <p class="padrao">Casa - Vale do Canaã - Canaã dos Carajás</p>
+      <p class="codigo">Código do imóvel: 007</p>
     </div>
     <div class="preco-bloco">
       <div class="preco-rot">Aluguel</div>
@@ -131,7 +160,7 @@
 
   <section class="galeria" aria-label="Galeria de fotos do imóvel">
     <div class="trilha" id="trilha">
-      <figure><img src="assets/imoveis/07-casa-aluguel-3-quartos-vale-do-canaa.jpg" alt="Fotos internas da casa para alugar no Vale do Canaã: sala, quartos, banheiro e varanda." /></figure>
+      <figure><img src="assets/imoveis/07-casa-aluguel-3-quartos-vale-do-canaa.jpg" alt="Montagem de fotos internas da casa para alugar no Vale do Canaã: sala, quartos, banheiro e varanda." /></figure>
     </div>
     <button class="seta ant" id="btnAnt" aria-label="Foto anterior">‹</button>
     <button class="seta prox" id="btnProx" aria-label="Próxima foto">›</button>
@@ -139,13 +168,38 @@
     <div class="pontos" id="pontos"></div>
   </section>
 
+  <section class="resumo" aria-label="Resumo do imóvel">
+    <div class="item"><b>3</b><span>Quartos</span></div>
+    <div class="item"><b>Sim</b><span>Banheiro</span></div>
+    <div class="item"><b>Sim</b><span>Garagem</span></div>
+    <div class="item"><b>Sim</b><span>Poço artesiano</span></div>
+  </section>
+
   <div class="cols">
     <div>
       <section class="bloco" aria-label="Descrição do imóvel">
         <h2>Descrição</h2>
-        <p>Casa para alugar no Vale do Canaã, em Canaã dos Carajás, com 3 quartos, sala e cozinha americana — ambientes práticos para o dia a dia da família.</p>
-        <p>A casa conta ainda com banheiro, área de serviço e garagem. É toda forrada na cerâmica e tem poço artesiano, o que ajuda no abastecimento de água da casa.</p>
-        <p>Interessou? Toque no botão ao lado e fale direto com a corretora no WhatsApp — a conversa já começa identificando este imóvel. Agende sua visita.</p>
+        <p>Casa para alugar no Vale do Canaã, em Canaã dos Carajás, com 3 quartos, sala, cozinha americana, banheiro, área de serviço e garagem. É toda forrada na cerâmica e tem poço artesiano, que ajuda no abastecimento de água da casa.</p>
+        <p>Ambientes práticos para o dia a dia da família, em um dos bairros mais conhecidos da cidade. A área do terreno e a área construída são informadas pela corretora no atendimento — constam como "a consultar" nesta ficha porque ainda não foram passadas para o anúncio.</p>
+        <p>Interessou? Toque no botão ao lado e fale direto com a corretora no WhatsApp — a conversa já começa identificando este imóvel (código 007). Agende sua visita.</p>
+      </section>
+      <section class="bloco" style="margin-top:20px" aria-label="Características do imóvel">
+        <h2>Características</h2>
+        <h3>Cômodos e itens do imóvel</h3>
+        <ul class="checks">
+          <li>3 quartos</li>
+          <li>Sala</li>
+          <li>Cozinha americana</li>
+          <li>Banheiro</li>
+          <li>Área de serviço</li>
+          <li>Garagem</li>
+        </ul>
+        <h3>Diferenciais</h3>
+        <ul class="checks">
+          <li>Toda forrada na cerâmica</li>
+          <li>Poço artesiano</li>
+        </ul>
+        <p class="nota">Características de segurança e de lazer não constam do anúncio original: a consultar com a corretora.</p>
       </section>
       <section class="bloco" style="margin-top:20px" aria-label="Localização">
         <h2>Localização</h2>
@@ -157,36 +211,48 @@
       <section class="bloco" aria-label="Ficha técnica do imóvel">
         <h2>Ficha técnica</h2>
         <table class="ficha">
+          <tr><th>Código do imóvel</th><td>007</td></tr>
           <tr><th>Tipo</th><td>Casa</td></tr>
           <tr><th>Finalidade</th><td>Aluguel</td></tr>
+          <tr><th>Preço</th><td>R$ 1.200,00/mês</td></tr>
           <tr><th>Quartos</th><td>3</td></tr>
+          <tr><th>Suítes</th><td>A consultar</td></tr>
+          <tr><th>Banheiro</th><td>Sim (quantidade a consultar)</td></tr>
+          <tr><th>Vagas de garagem</th><td>Garagem: sim (quantidade a consultar)</td></tr>
           <tr><th>Sala</th><td>Sim</td></tr>
           <tr><th>Cozinha</th><td>Americana</td></tr>
-          <tr><th>Banheiro</th><td>Sim</td></tr>
           <tr><th>Área de serviço</th><td>Sim</td></tr>
-          <tr><th>Garagem</th><td>Sim</td></tr>
           <tr><th>Acabamento</th><td>Toda forrada na cerâmica</td></tr>
           <tr><th>Poço artesiano</th><td>Sim</td></tr>
-          <tr><th>Medidas / área</th><td>A consultar</td></tr>
+          <tr><th>Área do terreno</th><td>A consultar</td></tr>
+          <tr><th>Área construída</th><td>A consultar</td></tr>
+          <tr><th>Medidas do terreno</th><td>A consultar</td></tr>
           <tr><th>Bairro</th><td>Vale do Canaã</td></tr>
           <tr><th>Cidade</th><td>Canaã dos Carajás/PA</td></tr>
+          <tr><th>Endereço</th><td>A consultar (endereço exato com a corretora)</td></tr>
         </table>
       </section>
       <section class="bloco corretora" style="margin-top:20px" aria-label="Corretora responsável">
         <h2>Corretora Maria Cunha</h2>
         <p>WhatsApp: (94) 99268-4849</p>
         <p class="creci">CRECI-PA: nº a incluir</p>
-        <a class="btn-wa" href="https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Casa%20para%20alugar%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%203%20quartos%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" data-track="imovel-07-whatsapp">Falar com a corretora no WhatsApp</a>
+        <a class="btn-wa" href="https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Casa%20para%20alugar%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%203%20quartos%20(c%C3%B3digo%20007)%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" data-track="imovel-007-whatsapp">Falar com a corretora no WhatsApp</a>
       </section>
     </div>
   </div>
 
   <section class="share" aria-label="Compartilhar este imóvel">
     <b>Compartilhar este imóvel:</b>
-    <a href="https://wa.me/?text=Casa%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%203%20quartos%20(aluguel%20R%24%201.200%2C00%2Fm%C3%AAs)%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%3A%20https%3A%2F%2Fagazetadiaria.com.br%2Fimovel-teste-casa-3-quartos-vale-canaa.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://wa.me/?text=Casa%20para%20alugar%2C%20Vale%20do%20Cana%C3%A3%20-%20Cana%C3%A3%20dos%20Caraj%C3%A1s%2FPA%20(aluguel%20R%24%201.200%2C00%2Fm%C3%AAs%2C%20c%C3%B3d.%20007)%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%3A%20https%3A%2F%2Fagazetadiaria.com.br%2Fimovel-teste-casa-3-quartos-vale-canaa.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fagazetadiaria.com.br%2Fimovel-teste-casa-3-quartos-vale-canaa.html" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://twitter.com/intent/tweet?text=Casa%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%203%20quartos%20(aluguel)&url=https%3A%2F%2Fagazetadiaria.com.br%2Fimovel-teste-casa-3-quartos-vale-canaa.html" target="_blank" rel="noopener">X</a>
+    <a href="https://twitter.com/intent/tweet?text=Casa%20para%20alugar%2C%20Vale%20do%20Cana%C3%A3%20-%20Cana%C3%A3%20dos%20Caraj%C3%A1s%2FPA%20(c%C3%B3d.%20007)&url=https%3A%2F%2Fagazetadiaria.com.br%2Fimovel-teste-casa-3-quartos-vale-canaa.html" target="_blank" rel="noopener">X</a>
     <button type="button" id="btnCopiar">Copiar link</button>
+  </section>
+
+  <section class="veja" aria-label="Outros imóveis anunciados">
+    <h2>Veja também</h2>
+    <div class="lista" id="vejaLista"></div>
+    <a class="todos" href="imoveis-teste.html">Ver todos os imóveis e filtrar</a>
   </section>
 </main>
 <footer>
@@ -243,6 +309,25 @@
     if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});return;}
     if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){copiar.textContent='Link copiado!';setTimeout(function(){copiar.textContent='Copiar link';},2000);});}
   });
+
+  /* VEJA TAMBÉM — outros anúncios do backup oficial da seção (sem o 007).
+     Dados somente do backup; link leva à vitrine de teste, dentro do portal. */
+  var OUTROS=[
+    {cod:'001',titulo:'Lote 10 x 35 m — Rua da Amizade',precoTxt:'Preço sob consulta',consulta:true,foto:'assets/imoveis/01-lote-10x35-rua-da-amizade.jpg',alt:'Foto do lote de 10 por 35 metros na Rua da Amizade.'},
+    {cod:'002',titulo:'Terreno em Canaã dos Carajás',precoTxt:'Preço sob consulta',consulta:true,foto:'assets/imoveis/02-terreno-av-canaa.jpg',alt:'Foto do terreno próximo à Avenida Canaã.'},
+    {cod:'003',titulo:'Lote 12 x 30 m — Mariza Letícia',precoTxt:'R$ 25 mil',consulta:false,foto:'assets/imoveis/03-lote-12x30-mariza-leticia.jpg',alt:'Cartão informativo do lote no bairro Mariza Letícia.'},
+    {cod:'004',titulo:'Meio lote 5 x 25 m — Av. Canaã',precoTxt:'R$ 43.000,00',consulta:false,foto:'assets/imoveis/04-meio-lote-5x25-av-canaa.jpg',alt:'Foto do meio lote na Avenida Canaã.'},
+    {cod:'005',titulo:'Lote 10 x 30 m — frente para a PA-160',precoTxt:'Preço sob consulta',consulta:true,foto:'assets/imoveis/05-lote-10x30-pa160.jpg',alt:'Foto da placa da borracharia ao lado do lote, de frente para a PA-160.'},
+    {cod:'006',titulo:'Casa no Vale do Canaã — 2 quartos',precoTxt:'Preço sob consulta',consulta:true,foto:'assets/imoveis/06-casa-2-quartos-vale-do-canaa.jpg',alt:'Foto da casa de tijolos à venda no Vale do Canaã.'},
+    {cod:'008',titulo:'Casa — Ponto Comercial na Av. Vitória',precoTxt:'Preço sob consulta',consulta:true,foto:'assets/imoveis/08-casa-ponto-comercial-av-vitoria.jpg',alt:'Montagem de fotos internas da casa ponto comercial na Avenida Vitória.'}
+  ];
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  document.getElementById('vejaLista').innerHTML = OUTROS.map(function(p){
+    return '<div class="mini"><img src="'+esc(p.foto)+'" alt="'+esc(p.alt)+'" loading="lazy" />'
+      +'<div class="info"><span class="cod">Cód. '+p.cod+'</span>'
+      +'<h3>'+esc(p.titulo)+'</h3>'
+      +'<p class="pr'+(p.consulta?' consulta':'')+'">'+esc(p.precoTxt)+'</p></div></div>';
+  }).join('');
 })();
 </script>
 </body>
