@@ -80,6 +80,19 @@
   .galeria .pontos{display:flex;gap:7px;justify-content:center;padding:10px 0 12px;background:var(--navy)}
   .galeria .pontos button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
   .galeria .pontos button.ativo{background:var(--red)}
+  .galeria figure{cursor:zoom-in}
+  .galeria .dica{position:absolute;left:12px;top:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 12px;pointer-events:none}
+  /* LIGHTBOX — slide ampliado ao clicar na foto, sem sair da página */
+  .lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,16,40,.95);display:none;align-items:center;justify-content:center}
+  .lightbox.aberto{display:flex}
+  .lightbox figure{margin:0;max-width:94vw;text-align:center}
+  .lightbox img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:10px;background:var(--navy)}
+  .lightbox .lb-contador{margin-top:10px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.9rem}
+  .lightbox .lb-btn{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .lightbox .lb-btn:hover{background:rgba(8,16,40,.95)}
+  .lightbox .lb-fechar{top:16px;right:16px;width:46px;height:46px;font-size:1.5rem;line-height:1}
+  .lightbox .lb-ant{left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
+  .lightbox .lb-prox{right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
   /* RESUMO RÁPIDO */
   .resumo{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin:16px 0 4px}
   @media(min-width:700px){.resumo{grid-template-columns:repeat(4,1fr)}}
@@ -165,6 +178,7 @@
     <button class="seta ant" id="btnAnt" aria-label="Foto anterior">‹</button>
     <button class="seta prox" id="btnProx" aria-label="Próxima foto">›</button>
     <span class="contador" id="contador">Foto 1 de 1</span>
+    <span class="dica">Toque na foto para ampliar</span>
     <div class="pontos" id="pontos"></div>
   </section>
 
@@ -328,6 +342,66 @@
       +'<h3>'+esc(p.titulo)+'</h3>'
       +'<p class="pr'+(p.consulta?' consulta':'')+'">'+esc(p.precoTxt)+'</p></div></div>';
   }).join('');
+})();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada do imóvel">
+  <figure>
+    <img id="lbImg" src="" alt="" />
+    <figcaption class="lb-contador" id="lbContador"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-fechar" id="lbFechar" aria-label="Fechar foto ampliada">×</button>
+  <button type="button" class="lb-btn lb-ant" id="lbAnt" aria-label="Foto anterior">‹</button>
+  <button type="button" class="lb-btn lb-prox" id="lbProx" aria-label="Próxima foto">›</button>
+</div>
+<script>
+/* LIGHTBOX — clicar numa foto da galeria abre o slide ampliado na própria
+   página (padrão da ficha de referência): foto grande, anterior/próxima,
+   fechar no X, no fundo ou no Esc. Nada sai do portal. */
+(function(){
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lbImg');
+  var lbContador=document.getElementById('lbContador');
+  var btnAnt=document.getElementById('lbAnt');
+  var btnProx=document.getElementById('lbProx');
+  var figs=document.querySelectorAll('#trilha figure img');
+  var fotos=[],i;
+  for(i=0;i<figs.length;i++){fotos.push({src:figs[i].getAttribute('src'),alt:figs[i].getAttribute('alt')||''});}
+  var atual=0;
+  function mostrar(n){
+    if(!fotos.length)return;
+    atual=(n+fotos.length)%fotos.length;
+    lbImg.src=fotos[atual].src;
+    lbImg.alt=fotos[atual].alt;
+    lbContador.textContent='Foto '+(atual+1)+' de '+fotos.length;
+    var multi=fotos.length>1;
+    btnAnt.style.display=multi?'flex':'none';
+    btnProx.style.display=multi?'flex':'none';
+  }
+  function abrir(n){
+    mostrar(n);
+    lb.classList.add('aberto');
+    document.body.style.overflow='hidden';
+  }
+  function fechar(){
+    lb.classList.remove('aberto');
+    document.body.style.overflow='';
+  }
+  for(i=0;i<figs.length;i++){
+    (function(n){
+      figs[n].addEventListener('click',function(){abrir(n);});
+      figs[n].setAttribute('title','Clique para ampliar');
+    })(i);
+  }
+  document.getElementById('lbFechar').addEventListener('click',fechar);
+  btnAnt.addEventListener('click',function(){mostrar(atual-1);});
+  btnProx.addEventListener('click',function(){mostrar(atual+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb){fechar();}});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('aberto'))return;
+    if(e.key==='Escape'){fechar();}
+    else if(e.key==='ArrowLeft'){mostrar(atual-1);}
+    else if(e.key==='ArrowRight'){mostrar(atual+1);}
+  });
 })();
 </script>
 </body>
