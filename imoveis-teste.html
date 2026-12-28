@@ -154,6 +154,15 @@
   .gostou .acoes{display:flex;flex-wrap:wrap;gap:10px}
   .gostou .acoes a{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.98rem;text-decoration:none;border-radius:10px;padding:13px 20px;display:inline-flex;align-items:center;gap:9px}
   .gostou .acoes a svg{width:19px;height:19px;flex:0 0 auto}
+  /* LOCALIZACAO — endereco, codigo do imovel e mapa embutido (o visitante
+     nao sai do portal). Mapa do OpenStreetMap: gratuito, sem chave de API. */
+  .localizacao{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+  .localizacao h2{margin:0;font-size:1.35rem;font-weight:900;color:var(--navy)}
+  .localizacao .endereco{display:flex;align-items:center;gap:9px;margin:12px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--ink)}
+  .localizacao .endereco svg{width:20px;height:20px;flex:0 0 auto;color:var(--red)}
+  .localizacao .codigo{margin:6px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.92rem;color:var(--muted)}
+  .localizacao .mapa{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .localizacao .mapa iframe{display:block;width:100%;height:320px;border:0}
   .btn-agendar{background:var(--laranja);color:#fff}
   .btn-agendar:hover{background:var(--laranja-dark)}
   .btn-proposta{background:transparent;color:var(--navy);border:2px solid var(--navy)}
@@ -263,8 +272,16 @@
       <p>Agende uma visita ou envie sua proposta.</p>
     </div>
     <div class="acoes">
-      <a class="btn-agendar" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agendar visita</a>
-      <a class="btn-proposta" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20fazer%20uma%20proposta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Fazer proposta</a>
+      <a class="btn-agendar" href="https://wa.me/5594992684849?text=Im%C3%B3vel%20n%C2%BA%20TESTE-001%20%E2%80%94%20Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agendar visita</a>
+      <a class="btn-proposta" href="https://wa.me/5594992684849?text=Im%C3%B3vel%20n%C2%BA%20TESTE-001%20%E2%80%94%20Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20fazer%20uma%20proposta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Fazer proposta</a>
+    </div>
+  </section>
+  <section class="localizacao" aria-label="Localização do imóvel em teste">
+    <h2>Localização</h2>
+    <p class="endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Endereço de demonstração — Canaã dos Carajás, PA</p>
+    <p class="codigo">Código do imóvel: TESTE-001</p>
+    <div class="mapa">
+      <iframe title="Mapa da localização do imóvel em teste — Canaã dos Carajás, PA" src="https://www.openstreetmap.org/export/embed.html?bbox=-49.8744%2C-6.5154%2C-49.8024%2C-6.4794&amp;layer=mapnik&amp;marker=-6.4974%2C-49.8384" loading="lazy"></iframe>
     </div>
   </section>
     </div>
@@ -275,7 +292,7 @@
         <span id="telNumero">(94) 9····-4849</span>
         <button type="button" class="ver-tel" id="verTelefone">Ver Telefone</button>
       </div>
-      <a class="btn-wa" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+      <a class="btn-wa" href="https://wa.me/5594992684849?text=Im%C3%B3vel%20n%C2%BA%20TESTE-001%20%E2%80%94%20Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
       <form id="formContato" novalidate>
         <input type="text" id="ctNome" placeholder="Insira seu nome" aria-label="Seu nome" autocomplete="name" />
         <input type="email" id="ctEmail" placeholder="Insira seu e-mail" aria-label="Seu e-mail" autocomplete="email" />
@@ -422,6 +439,7 @@
    mensagem com as perguntas marcadas e abrem o WhatsApp da corretora. */
 (function(){
   var TITULO='Imóvel em teste — galeria de fotos';
+  var COD='Imóvel nº TESTE-001 — ';
   var WA='5594992684849';
   var cartoes=document.querySelectorAll('#gradePerguntas .cartao');
   var contador=document.getElementById('contadorPerg');
@@ -441,9 +459,9 @@
     else{contador.textContent=lista.length+' perguntas selecionadas';}
     var msg;
     if(lista.length===0){
-      msg='Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e quero mais informações.';
+      msg=COD+'Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e quero mais informações.';
     }else{
-      msg='Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e tenho estas dúvidas:\n'+lista.map(function(p){return '- '+p;}).join('\n');
+      msg=COD+'Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e tenho estas dúvidas:\n'+lista.map(function(p){return '- '+p;}).join('\n');
     }
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     btnWa.href=url;
@@ -485,7 +503,7 @@
       if(nome){linhas.push('Nome: '+nome);}
       if(email){linhas.push('E-mail: '+email);}
       if(fone){linhas.push('Telefone: +55 '+fone);}
-      var msg=(linhas.length?linhas.join('\n')+'\n\n':'')+(texto||'Olá, gostaria de ter mais informações sobre este imóvel que encontrei no portal A Gazeta Diária. Aguardo seu contato, obrigado.');
+      var msg='Imóvel nº TESTE-001 — '+(linhas.length?linhas.join('\n')+'\n\n':'')+(texto||'Olá, gostaria de ter mais informações sobre este imóvel que encontrei no portal A Gazeta Diária. Aguardo seu contato, obrigado.');
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
     });
   }
