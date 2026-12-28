@@ -94,7 +94,7 @@
   .lb-miniaturas button.ativo img{opacity:1}
   .lb-miniaturas button:hover img{opacity:1}
   /* BLOCO DE PERGUNTAS — cartões selecionáveis (modelo do print do dono) */
-  .perguntas{margin:22px 0 42px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+  .perguntas{margin:22px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
   .perguntas h2{margin:0;font-size:1.35rem;font-weight:900;color:var(--navy)}
   .perguntas .sub{margin:6px 0 18px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
   .perguntas .grade{display:grid;gap:12px;grid-template-columns:1fr}
@@ -120,6 +120,39 @@
   .btn-perg-wa:hover{background:var(--verde-wa-dark)}
   .btn-perg-enviar{background:var(--laranja)}
   .btn-perg-enviar:hover{background:var(--laranja-dark)}
+  /* FICHA EM DUAS COLUNAS — conteúdo à esquerda, contato fixo à direita */
+  .ficha-cols{display:grid;grid-template-columns:1fr;gap:26px;align-items:start;margin-bottom:42px}
+  @media(min-width:1020px){.ficha-cols{grid-template-columns:minmax(0,1fr) 350px}}
+  /* CAIXA "GOSTOU DESTE IMÓVEL?" — agendar visita ou fazer proposta */
+  .gostou{margin-top:22px;background:#fff5ef;border:1px solid #f3d3bf;border-radius:16px;padding:22px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between}
+  .gostou .txt h2{margin:0;font-size:1.25rem;font-weight:900;color:var(--navy)}
+  .gostou .txt p{margin:4px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+  .gostou .acoes{display:flex;flex-wrap:wrap;gap:10px}
+  .gostou .acoes a{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.98rem;text-decoration:none;border-radius:10px;padding:13px 20px;display:inline-flex;align-items:center;gap:9px}
+  .gostou .acoes a svg{width:19px;height:19px;flex:0 0 auto}
+  .btn-agendar{background:var(--laranja);color:#fff}
+  .btn-agendar:hover{background:var(--laranja-dark)}
+  .btn-proposta{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  .btn-proposta:hover{background:var(--surface-2)}
+  /* CAIXA DE CONTATO — lateral fixa (sticky) no desktop; abaixo no celular */
+  .contato{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;font-family:"Libre Franklin",system-ui,sans-serif}
+  @media(min-width:1020px){.contato{position:sticky;top:16px}}
+  .contato .tel-linha{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;color:var(--ink)}
+  .contato .tel-linha svg{width:19px;height:19px;flex:0 0 auto;color:var(--muted)}
+  .contato .ver-tel{margin-left:auto;background:none;border:none;padding:0;font:inherit;font-weight:800;font-size:.9rem;color:var(--laranja-dark);cursor:pointer;white-space:nowrap}
+  .contato .ver-tel:hover{text-decoration:underline}
+  .contato .btn-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--verde-wa);color:#fff;font-weight:900;font-size:1rem;text-decoration:none;border-radius:10px;padding:13px 16px;margin:14px 0 16px}
+  .contato .btn-wa:hover{background:var(--verde-wa-dark)}
+  .contato .btn-wa svg{width:20px;height:20px;flex:0 0 auto}
+  .contato input,.contato textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;margin:0 0 12px}
+  .contato input:focus,.contato textarea:focus{outline:none;border-color:var(--navy)}
+  .contato textarea{resize:vertical;min-height:96px;line-height:1.45}
+  .contato .fone-grupo{display:flex;gap:8px}
+  .contato .fone-grupo .prefixo{flex:0 0 auto;display:flex;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:0 13px;margin:0 0 12px;font-weight:700;color:var(--muted)}
+  .contato .fone-grupo input{flex:1;min-width:0}
+  .contato .btn-enviar{width:100%;background:var(--laranja);color:#fff;border:none;font:inherit;font-weight:900;font-size:1rem;border-radius:10px;padding:13px 16px;cursor:pointer}
+  .contato .btn-enviar:hover{background:var(--laranja-dark)}
+  .contato .nota{margin:12px 0 0;font-size:.78rem;line-height:1.5;color:var(--muted)}
   footer{background:var(--navy);color:var(--sec);padding:26px 0 34px;margin-top:10px}
   .f-in{display:flex;gap:16px;align-items:flex-start}
   .f-in img{width:46px;height:46px;object-fit:contain}
@@ -143,6 +176,8 @@
     <p class="padrao">Teste do slide de fotos e do bloco de perguntas da ficha de imóvel. As fotos são de exemplo, só para testar o mecanismo.</p>
   </div>
 
+  <div class="ficha-cols">
+    <div class="ficha-main">
   <section class="galeria" aria-label="Galeria de fotos do imóvel em teste">
     <div class="palco">
       <img id="fotoPrincipal" src="assets/imoveis/teste-slide/foto-01.jpg" alt="Espaço kids do condomínio, com brinquedos e parede colorida" title="Clique para ampliar" />
@@ -197,6 +232,39 @@
       </div>
     </div>
   </section>
+
+  <section class="gostou" aria-label="Agendar visita ou fazer proposta">
+    <div class="txt">
+      <h2>Gostou deste imóvel?</h2>
+      <p>Agende uma visita ou envie sua proposta.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn-agendar" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agendar visita</a>
+      <a class="btn-proposta" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20fazer%20uma%20proposta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Fazer proposta</a>
+    </div>
+  </section>
+    </div>
+
+    <aside class="contato" aria-label="Contato com a corretora responsável">
+      <div class="tel-linha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="telNumero">(94) 9····-4849</span>
+        <button type="button" class="ver-tel" id="verTelefone">Ver Telefone</button>
+      </div>
+      <a class="btn-wa" href="https://wa.me/5594992684849?text=Ol%C3%A1!%20Vi%20o%20im%C3%B3vel%20em%20teste%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+      <form id="formContato" novalidate>
+        <input type="text" id="ctNome" placeholder="Insira seu nome" aria-label="Seu nome" autocomplete="name" />
+        <input type="email" id="ctEmail" placeholder="Insira seu e-mail" aria-label="Seu e-mail" autocomplete="email" />
+        <div class="fone-grupo">
+          <span class="prefixo">+55</span>
+          <input type="tel" id="ctFone" placeholder="(94) 99999-9999" aria-label="Seu telefone" autocomplete="tel" inputmode="tel" />
+        </div>
+        <textarea id="ctMensagem" rows="4" aria-label="Sua mensagem">Olá, gostaria de ter mais informações sobre este imóvel que encontrei no portal A Gazeta Diária. Aguardo seu contato, obrigado.</textarea>
+        <button type="submit" class="btn-enviar">Enviar mensagem</button>
+      </form>
+      <p class="nota">Ao solicitar contato, seus dados serão compartilhados com a corretora responsável pelo anúncio.</p>
+    </aside>
+  </div>
 </main>
 <footer>
   <div class="wrap f-in">
@@ -351,6 +419,38 @@
     });
   });
   atualizar();
+})();
+
+/* CAIXA DE CONTATO — "Ver Telefone" revela o número completo da corretora;
+   "Enviar mensagem" monta nome, e-mail, telefone e a mensagem do visitante
+   e abre o WhatsApp da corretora (não há mensageria interna no portal —
+   é assim que o agendamento chega para ela). */
+(function(){
+  var WA='5594992684849';
+  var verTel=document.getElementById('verTelefone');
+  var telNumero=document.getElementById('telNumero');
+  if(verTel&&telNumero){
+    verTel.addEventListener('click',function(){
+      telNumero.textContent='(94) 99268-4849';
+      verTel.style.display='none';
+    });
+  }
+  var form=document.getElementById('formContato');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nome=document.getElementById('ctNome').value.trim();
+      var email=document.getElementById('ctEmail').value.trim();
+      var fone=document.getElementById('ctFone').value.trim();
+      var texto=document.getElementById('ctMensagem').value.trim();
+      var linhas=[];
+      if(nome){linhas.push('Nome: '+nome);}
+      if(email){linhas.push('E-mail: '+email);}
+      if(fone){linhas.push('Telefone: +55 '+fone);}
+      var msg=(linhas.length?linhas.join('\n')+'\n\n':'')+(texto||'Olá, gostaria de ter mais informações sobre este imóvel que encontrei no portal A Gazeta Diária. Aguardo seu contato, obrigado.');
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+    });
+  }
 })();
 </script>
 </body>
