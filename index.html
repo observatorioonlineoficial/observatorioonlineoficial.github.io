@@ -2599,6 +2599,95 @@
            cartões; o clique no clone dispara o clique do cartão
            original (abre o leitor dentro do portal e conta a
            abertura no algoritmo de leitura). -->
+      <!-- BUSCADOR DE CEP — utilidade pública pedida pelo dono em
+           28/12/2026 ("na cara do portal", "na porta do portal"):
+           o visitante digita o CEP e recebe o endereço SEM SAIR
+           DO PORTAL (regra soberana de retenção — nada de link
+           para os Correios; o embed oficial foi descartado porque
+           o site dos Correios responde X-Frame-Options: SAMEORIGIN
+           e a página do buscador é a página inteira deles, com a
+           identidade deles). Consulta pela API pública gratuita
+           ViaCEP (viacep.com.br), que devolve os dados postais
+           em JSON. Razão estratégica do dono: utilidade prende o
+           leitor — o portal vira referência. Medição: data-track
+           próprio + evento GA4 obs_cep_consulta. -->
+      <style>
+        .cep-busca{background:#081028;color:#fff;border-radius:14px;padding:16px 18px;margin:14px 0 6px;border:1px solid #081028}
+        .cep-busca h2{margin:0 0 2px;font-size:1.25rem;line-height:1.2;color:#fff}
+        .cep-busca h2 em{color:#ff5a5a;font-style:normal}
+        .cep-busca .cep-sub{margin:0 0 12px;font-size:.92rem;opacity:.88}
+        .cep-form{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+        .cep-form input{flex:1 1 200px;min-width:0;padding:12px 14px;font-size:1.05rem;border-radius:10px;border:2px solid #fff;background:#fff;color:#081028}
+        .cep-form button{flex:0 0 auto;padding:12px 22px;font-size:1.05rem;font-weight:700;border-radius:10px;border:2px solid #E02028;background:#E02028;color:#fff;cursor:pointer}
+        .cep-form button:active{transform:translateY(1px)}
+        .cep-res{margin-top:12px;font-size:1rem;line-height:1.45;background:rgba(255,255,255,.08);border-left:4px solid #E02028;border-radius:8px;padding:10px 14px}
+        .cep-res:empty{display:none}
+        .cep-res .cep-end{font-weight:700}
+        .cep-fonte{margin:10px 0 0;font-size:.8rem;opacity:.7}
+      </style>
+      <section class="cep-busca" id="buscador-cep" aria-label="Buscador de CEP — utilidade pública" data-track="utilidade-buscador-cep">
+        <h2>Buscador de <em>CEP</em></h2>
+        <p class="cep-sub">Digite o CEP e veja o endereço na hora — sem sair da Gazeta.</p>
+        <form class="cep-form" id="cepForm">
+          <input type="text" id="cepInput" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Ex.: 68356-491" aria-label="Digite o CEP" />
+          <button type="submit" id="cepBtn" data-track="utilidade-buscador-cep-buscar">Buscar CEP</button>
+        </form>
+        <div class="cep-res" id="cepResultado" role="status" aria-live="polite"></div>
+        <p class="cep-fonte">Base postal pública (ViaCEP/Correios). Achou um erro? Confira o CEP e tente de novo.</p>
+      </section>
+      <script>
+      (function(){
+        var form = document.getElementById('cepForm');
+        if (!form) return;
+        var input = document.getElementById('cepInput');
+        var btn = document.getElementById('cepBtn');
+        var res = document.getElementById('cepResultado');
+        function mede(resultado){
+          try{
+            if (typeof window.gtag === 'function'){
+              window.gtag('event', 'obs_cep_consulta', { track: 'utilidade-buscador-cep', resultado: resultado });
+            }
+          }catch(e){}
+        }
+        function mostra(html){ res.innerHTML = html; }
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var cep = (input.value || '').replace(/\D/g, '');
+          if (cep.length !== 8){
+            mostra('Digite um CEP válido, com 8 números — por exemplo, 68356-491.');
+            mede('invalido');
+            input.focus();
+            return;
+          }
+          btn.disabled = true;
+          mostra('Buscando o endereço do CEP ' + cep.replace(/^(\d{5})(\d{3})$/, '$1-$2') + '…');
+          fetch('https://viacep.com.br/ws/' + cep + '/json/', { headers: { 'Accept': 'application/json' } })
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+              btn.disabled = false;
+              if (!d || d.erro){
+                mostra('CEP <span class="cep-end">' + cep.replace(/^(\d{5})(\d{3})$/, '$1-$2') + '</span> não encontrado. Confira os números e tente de novo.');
+                mede('nao_encontrado');
+                return;
+              }
+              var partes = [];
+              if (d.logradouro) partes.push(d.logradouro);
+              if (d.bairro) partes.push(d.bairro);
+              var cidade = (d.localidade || '') + (d.uf ? '/' + d.uf : '');
+              if (cidade) partes.push(cidade);
+              var linha = partes.length ? partes.join(' — ') : ('CEP geral de ' + cidade);
+              mostra('<span class="cep-end">' + (d.cep || cep) + '</span><br />' + linha + (d.complemento ? '<br />Complemento: ' + d.complemento : ''));
+              mede('ok');
+            })
+            .catch(function(){
+              btn.disabled = false;
+              mostra('Não consegui consultar agora. Confira sua conexão e tente de novo em instantes.');
+              mede('falha_rede');
+            });
+        });
+      })();
+      </script>
+
       <section class="busca-res" id="buscaResultados" aria-label="Resultados da busca" hidden>
         <div class="busca-res-topo">
           <p class="busca-res-msg" id="buscaResMsg" role="status"></p>
