@@ -18,18 +18,16 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Imóveis (TESTE — novo modelo dinâmico) | A Gazeta Diária</title>
-<meta name="description" content="Página de teste do novo modelo da seção de imóveis do Observatório Online — A Gazeta Diária: busca com filtros, lotes e casas à venda e para alugar em Canaã dos Carajás, com página individual por imóvel." />
-<meta property="og:title" content="Imóveis em Canaã dos Carajás | A Gazeta Diária" />
-<meta property="og:description" content="Lotes e casas em Canaã dos Carajás anunciados pela corretora Maria Cunha. Atendimento direto no WhatsApp da corretora." />
+<title>Imóvel em teste — galeria de fotos | Imóveis — A Gazeta Diária</title>
+<meta name="description" content="Página de teste do slide de fotos de imóvel do portal A Gazeta Diária. Não é um anúncio." />
+<meta property="og:title" content="Imóvel em teste — galeria de fotos | A Gazeta Diária" />
+<meta property="og:description" content="Página de teste do slide de fotos de imóvel. Não é um anúncio." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://agazetadiaria.com.br/imoveis-teste.html" />
-<meta property="og:image" content="https://agazetadiaria.com.br/assets/imoveis/01-lote-10x35-rua-da-amizade.jpg" />
+<meta property="og:image" content="https://agazetadiaria.com.br/assets/imoveis/teste-slide/foto-01.jpg" />
 <meta property="og:locale" content="pt_BR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Imóveis em Canaã dos Carajás | A Gazeta Diária" />
-<meta name="twitter:description" content="Lotes e casas em Canaã dos Carajás anunciados pela corretora Maria Cunha. Atendimento direto no WhatsApp da corretora." />
-<meta name="twitter:image" content="https://agazetadiaria.com.br/assets/imoveis/01-lote-10x35-rua-da-amizade.jpg" />
+<meta name="twitter:image" content="https://agazetadiaria.com.br/assets/imoveis/teste-slide/foto-01.jpg" />
 <link rel="icon" href="assets/logo.png?v=20261223" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +37,8 @@
     --navy:#081028; --navy-2:#0d1838; --red:#E02028; --red-dark:#b3121a;
     --ink:#101828; --muted:#5b6b84; --line:#dde4ef; --bg:#f2f5fa;
     --surface:#ffffff; --surface-2:#eef2f9; --sec:#C6D2E2;
+    --lilas:#7c3aed; --lilas-claro:#f3efff; --lilas-borda:#c9bdf0; --lilas-icone:#efe9fb;
+    --verde-wa:#1eb356; --verde-wa-dark:#159a46; --laranja:#f26522; --laranja-dark:#d9531a;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -54,55 +54,72 @@
   .topo .marca span{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--sec);text-transform:uppercase}
   .topo .voltar{margin-left:auto;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.86rem;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:10px}
   .topo .voltar:hover{background:rgba(255,255,255,.08)}
-  .teste{background:var(--red);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-align:center;padding:8px 12px;text-transform:uppercase}
-  .faixa{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:30px 0 34px}
-  .faixa h1{margin:0;font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;letter-spacing:-.01em}
-  .faixa h1 em{font-style:normal;color:var(--red)}
-  .faixa p{margin:10px 0 0;font-size:1.05rem;color:var(--sec);max-width:680px;line-height:1.45}
-  .corretora{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:18px 20px;margin:24px 0 6px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
-  .corretora h2{margin:0;font-size:1.25rem;font-weight:900;color:var(--navy)}
-  .corretora p{margin:2px 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--ink)}
-  .corretora .creci{color:var(--muted)}
-  .corretora .btn-wa{margin-left:auto}
-  /* BUSCA / FILTROS — esqueleto tipo Rede Kaza, funcionamento dinâmico na página */
-  .busca{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 4px}
-  .busca h2{margin:0 0 4px;font-size:1.15rem;font-weight:900;color:var(--navy)}
-  .busca .ajuda{margin:0 0 14px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
-  .filtros{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-  @media(min-width:700px){.filtros{grid-template-columns:repeat(3,1fr)}}
-  @media(min-width:1020px){.filtros{grid-template-columns:repeat(4,1fr)}}
-  .campo{display:flex;flex-direction:column;gap:5px}
-  .campo label{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .campo select,.campo input{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;font-weight:600;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;width:100%}
-  .campo select:focus,.campo input:focus{outline:2px solid var(--navy);outline-offset:1px}
-  .busca .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-  .btn-limpar{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.9rem;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
-  .btn-limpar:hover{background:var(--navy-2)}
-  .resultado{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;font-weight:700;color:var(--navy)}
-  .grade{display:grid;gap:18px;grid-template-columns:1fr;margin:20px 0 42px}
-  @media(min-width:700px){.grade{grid-template-columns:1fr 1fr}}
-  @media(min-width:1020px){.grade{grid-template-columns:1fr 1fr 1fr}}
-  .imovel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .imovel .foto{position:relative}
-  .imovel .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;display:block;background:var(--navy)}
-  .imovel .cod{position:absolute;left:10px;bottom:10px;background:rgba(8,16,40,.85);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.78rem;border-radius:999px;padding:4px 11px}
-  .imovel .bd{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
-  .tipo{align-self:flex-start;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.74rem;letter-spacing:.08em;background:var(--red);color:#fff;border-radius:999px;padding:4px 11px}
-  .imovel h3{margin:0;font-size:1.12rem;font-weight:800;color:var(--navy);line-height:1.25}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .chips li{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.8rem;font-weight:700;color:var(--navy);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-  .det{margin:0;padding-left:18px;font-size:.95rem;line-height:1.5;color:var(--ink)}
-  .preco{margin:2px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.2rem;color:var(--navy)}
-  .preco.consulta{font-size:1rem;color:var(--muted)}
-  .botoes{margin-top:auto;display:flex;flex-direction:column;gap:9px}
-  .btn-detalhe{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.95rem;background:var(--navy);color:#fff;text-decoration:none;text-align:center;border-radius:10px;padding:13px 16px}
-  .btn-detalhe:hover{background:var(--navy-2)}
-  .btn-wa{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.95rem;background:var(--red);color:#fff;text-decoration:none;text-align:center;border-radius:10px;padding:13px 16px}
-  .btn-wa:hover{background:var(--red-dark)}
-  .em-breve{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.8rem;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:10px;padding:11px 12px;margin:0}
-  .vazio{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px 20px;margin:20px 0 42px;text-align:center}
-  .vazio p{margin:0 0 6px;font-size:1.05rem}
-  .vazio .ui{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;color:var(--navy)}
+  .teste{background:var(--red);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.06em;text-align:center;padding:10px 12px;text-transform:uppercase}
+  main{padding:22px 0 10px}
+  .migalha{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.85rem;font-weight:700;color:var(--muted);margin:0 0 12px}
+  .migalha a{color:var(--navy);text-decoration:none}
+  .cab h1{margin:0;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;color:var(--navy);line-height:1.15}
+  .cab .padrao{margin:8px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:1rem;font-weight:700;color:var(--ink)}
+  /* GALERIA — foto principal + miniaturas; clique abre o slide em tela cheia */
+  .galeria{position:relative;margin:20px 0 6px;background:var(--navy);border-radius:14px;overflow:hidden}
+  .galeria .palco{position:relative}
+  .galeria .palco img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;cursor:zoom-in}
+  .galeria .contador{position:absolute;right:12px;bottom:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.82rem;border-radius:999px;padding:5px 12px}
+  .galeria .seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .galeria .seta:hover{background:rgba(8,16,40,.92)}
+  .galeria .seta.ant{left:12px}
+  .galeria .seta.prox{right:12px}
+  .galeria .dica{position:absolute;left:12px;top:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 12px;pointer-events:none;z-index:2}
+  .miniaturas{display:flex;gap:8px;overflow-x:auto;padding:10px;background:var(--navy);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .miniaturas button{flex:0 0 auto;border:3px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;line-height:0}
+  .miniaturas button img{width:96px;height:72px;object-fit:cover;border-radius:5px;display:block;opacity:.65}
+  .miniaturas button.ativo{border-color:var(--red)}
+  .miniaturas button.ativo img{opacity:1}
+  .miniaturas button:hover img{opacity:1}
+  /* LIGHTBOX — slide em tela cheia */
+  .lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,16,40,.96);display:none;flex-direction:column;align-items:center;justify-content:center}
+  .lightbox.aberto{display:flex}
+  .lightbox figure{margin:0;max-width:94vw;text-align:center}
+  .lightbox .lb-foto{max-width:94vw;max-height:72vh;object-fit:contain;border-radius:10px;background:var(--navy)}
+  .lightbox .lb-contador{margin-top:10px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.95rem}
+  .lightbox .lb-btn{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:2}
+  .lightbox .lb-btn:hover{background:rgba(8,16,40,.95)}
+  .lightbox .lb-fechar{top:16px;right:16px;width:46px;height:46px;font-size:1.5rem;line-height:1}
+  .lightbox .lb-ant{left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
+  .lightbox .lb-prox{right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
+  .lb-miniaturas{display:flex;gap:8px;overflow-x:auto;max-width:94vw;padding:14px 4px 4px;scrollbar-width:thin}
+  .lb-miniaturas button{flex:0 0 auto;border:3px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;line-height:0}
+  .lb-miniaturas button img{width:84px;height:63px;object-fit:cover;border-radius:5px;display:block;opacity:.55}
+  .lb-miniaturas button.ativo{border-color:var(--red)}
+  .lb-miniaturas button.ativo img{opacity:1}
+  .lb-miniaturas button:hover img{opacity:1}
+  /* BLOCO DE PERGUNTAS — cartões selecionáveis (modelo do print do dono) */
+  .perguntas{margin:22px 0 42px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+  .perguntas h2{margin:0;font-size:1.35rem;font-weight:900;color:var(--navy)}
+  .perguntas .sub{margin:6px 0 18px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+  .perguntas .grade{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:760px){.perguntas .grade{grid-template-columns:1fr 1fr}}
+  .cartao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-family:"Libre Franklin",system-ui,sans-serif;transition:background .15s,border-color .15s}
+  .cartao:hover{border-color:var(--lilas-borda)}
+  .cartao:focus-visible{outline:3px solid var(--lilas-borda);outline-offset:2px}
+  .cartao .icone{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--lilas-icone);color:var(--lilas);display:flex;align-items:center;justify-content:center}
+  .cartao .icone svg{width:24px;height:24px}
+  .cartao .txt{min-width:0;flex:1}
+  .cartao .txt b{display:block;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.25}
+  .cartao .txt span{display:block;font-size:.86rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .cartao .marca{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--lilas-borda);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff}
+  .cartao .marca svg{width:15px;height:15px;opacity:0}
+  .cartao.sel{background:var(--lilas-claro);border-color:var(--lilas)}
+  .cartao.sel .marca{background:var(--lilas);border-color:var(--lilas)}
+  .cartao.sel .marca svg{opacity:1}
+  .perguntas .rodape{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+  .perguntas .contador-perg{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.92rem;font-weight:600;color:var(--muted)}
+  .perguntas .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+  .perguntas .acoes a{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.98rem;color:#fff;text-decoration:none;border-radius:10px;padding:13px 20px;text-align:center}
+  .btn-perg-wa{background:var(--verde-wa)}
+  .btn-perg-wa:hover{background:var(--verde-wa-dark)}
+  .btn-perg-enviar{background:var(--laranja)}
+  .btn-perg-enviar:hover{background:var(--laranja-dark)}
   footer{background:var(--navy);color:var(--sec);padding:26px 0 34px;margin-top:10px}
   .f-in{display:flex;gap:16px;align-items:flex-start}
   .f-in img{width:46px;height:46px;object-fit:contain}
@@ -111,7 +128,6 @@
 </style>
 </head>
 <body>
-<div class="teste">Página de teste — novo modelo da seção de Imóveis, em validação</div>
 <header class="topo">
   <div class="wrap topo-in">
     <img src="assets/logo.png?v=20261223" alt="Logo oficial do Observatório Online" />
@@ -119,372 +135,222 @@
     <a class="voltar" href="index.html">Voltar ao portal</a>
   </div>
 </header>
-<section class="faixa">
-  <div class="wrap">
-    <h1><em>Imóveis</em> em Canaã dos Carajás</h1>
-    <p>Lotes e casas à venda e para alugar, anunciados pela corretora parceira do portal. Use a busca abaixo para filtrar por tipo, bairro, quartos, valor e área — tudo sem sair do portal.</p>
-  </div>
-</section>
+<div class="teste">Página de teste — não é um anúncio</div>
 <main class="wrap">
-  <section class="corretora" aria-label="Corretora responsável pelos anúncios">
-    <div>
-      <h2>Corretora Maria Cunha</h2>
-      <p>WhatsApp: (94) 99268-4849</p>
-      <p class="creci">CRECI-PA: nº a incluir</p>
-    </div>
-    <a class="btn-wa" href="https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20a%20se%C3%A7%C3%A3o%20de%20Im%C3%B3veis%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" data-track="corretora-whatsapp-geral">Falar com a corretora no WhatsApp</a>
-  </section>
-
-  <section class="busca" aria-label="Buscar imóveis">
-    <h2>Buscar imóveis</h2>
-    <p class="ajuda">Os filtros funcionam na hora, nesta página. Imóveis com preço sob consulta ou dado não informado aparecem quando o campo correspondente fica em branco.</p>
-    <div class="filtros">
-      <div class="campo">
-        <label for="fCodigo">Código do imóvel</label>
-        <input type="text" id="fCodigo" inputmode="numeric" placeholder="Ex.: 007" autocomplete="off" />
-      </div>
-      <div class="campo">
-        <label for="fFinalidade">Finalidade</label>
-        <select id="fFinalidade">
-          <option value="">Todas</option>
-          <option value="venda">Venda</option>
-          <option value="aluguel">Aluguel</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fTipo">Tipo de imóvel</label>
-        <select id="fTipo">
-          <option value="">Todos</option>
-          <option value="Lote">Lote</option>
-          <option value="Terreno">Terreno</option>
-          <option value="Meio lote">Meio lote</option>
-          <option value="Casa">Casa</option>
-          <option value="Ponto comercial">Ponto comercial</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fLocal">Bairro / localização</label>
-        <select id="fLocal">
-          <option value="">Todos</option>
-          <option value="Rua da Amizade">Rua da Amizade</option>
-          <option value="Av. Canaã">Av. Canaã</option>
-          <option value="Mariza Letícia">Mariza Letícia</option>
-          <option value="PA-160">PA-160</option>
-          <option value="Vale do Canaã">Vale do Canaã</option>
-          <option value="Av. Vitória">Av. Vitória</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fQuartos">Quartos</label>
-        <select id="fQuartos">
-          <option value="0">Qualquer</option>
-          <option value="1">1 ou mais</option>
-          <option value="2">2 ou mais</option>
-          <option value="3">3 ou mais</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fBanheiros">Banheiros</label>
-        <select id="fBanheiros">
-          <option value="0">Qualquer</option>
-          <option value="1">1 ou mais</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fVagas">Vagas de garagem</label>
-        <select id="fVagas">
-          <option value="0">Qualquer</option>
-          <option value="1">1 ou mais</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fOrdem">Ordenar por</label>
-        <select id="fOrdem">
-          <option value="cod">Código</option>
-          <option value="preco-asc">Menor valor</option>
-          <option value="preco-desc">Maior valor</option>
-          <option value="area-desc">Maior área</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="fValorMin">Valor mínimo (R$)</label>
-        <input type="number" id="fValorMin" min="0" placeholder="Sem mínimo" />
-      </div>
-      <div class="campo">
-        <label for="fValorMax">Valor máximo (R$)</label>
-        <input type="number" id="fValorMax" min="0" placeholder="Sem máximo" />
-      </div>
-      <div class="campo">
-        <label for="fAreaMin">Área mínima (m²)</label>
-        <input type="number" id="fAreaMin" min="0" placeholder="Sem mínimo" />
-      </div>
-      <div class="campo">
-        <label for="fAreaMax">Área máxima (m²)</label>
-        <input type="number" id="fAreaMax" min="0" placeholder="Sem máximo" />
-      </div>
-    </div>
-    <div class="acoes">
-      <button type="button" class="btn-limpar" id="btnLimpar">Limpar filtros</button>
-      <span class="resultado" id="resultado" role="status"></span>
-    </div>
-  </section>
-
-  <section class="grade" id="grade" aria-label="Imóveis anunciados"></section>
-  <div class="vazio" id="vazio">
-    <p class="ui">Nenhum imóvel com esses critérios.</p>
-    <p>Ajuste os filtros ou toque em "Limpar filtros" para ver todos os anúncios.</p>
+  <p class="migalha"><a href="imoveis.html">Imóveis</a> › Página de teste</p>
+  <div class="cab">
+    <h1>Imóvel em teste — galeria de fotos</h1>
+    <p class="padrao">Teste do slide de fotos e do bloco de perguntas da ficha de imóvel. As fotos são de exemplo, só para testar o mecanismo.</p>
   </div>
+
+  <section class="galeria" aria-label="Galeria de fotos do imóvel em teste">
+    <div class="palco">
+      <img id="fotoPrincipal" src="assets/imoveis/teste-slide/foto-01.jpg" alt="Espaço kids do condomínio, com brinquedos e parede colorida" title="Clique para ampliar" />
+      <button class="seta ant" id="btnAnt" aria-label="Foto anterior">‹</button>
+      <button class="seta prox" id="btnProx" aria-label="Próxima foto">›</button>
+      <span class="contador" id="contador">1 / 15</span>
+      <span class="dica">Toque na foto para ampliar</span>
+    </div>
+    <div class="miniaturas" id="miniaturas" aria-label="Miniaturas das fotos"></div>
+  </section>
+
+  <section class="perguntas" aria-label="Perguntas sobre este imóvel">
+    <h2>Ficou alguma dúvida sobre este imóvel?</h2>
+    <p class="sub">Selecione uma ou mais perguntas e envie para a corretora responsável pelo anúncio.</p>
+    <div class="grade" id="gradePerguntas">
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Ainda está disponível?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <span class="txt"><b>Ainda está disponível?</b><span>Confirmar antes de visitar</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Aceita financiamento?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+        <span class="txt"><b>Aceita financiamento?</b><span>Banco e entrada</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Há margem para negociar?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+        <span class="txt"><b>Há margem para negociar?</b><span>Valor e condições</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="O que o condomínio inclui?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/></svg></span>
+        <span class="txt"><b>O que o condomínio inclui?</b><span>Valor e o que está incluso</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Posição solar">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="txt"><b>Posição solar</b><span>Nascente ou poente</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Aceita pets?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="txt"><b>Aceita pets?</b><span>Regras do condomínio</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+    </div>
+    <div class="rodape">
+      <span class="contador-perg" id="contadorPerg">Nenhuma pergunta selecionada</span>
+      <div class="acoes">
+        <a class="btn-perg-wa" id="btnPergWa" href="#" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        <a class="btn-perg-enviar" id="btnPergEnviar" href="#" target="_blank" rel="noopener">Enviar pergunta</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap f-in">
     <img src="assets/logo.png?v=20261223" alt="" />
     <div>
       <b class="ui" style="color:#fff">Observatório Online — A Gazeta Diária</b>
-      <p>Seção de Imóveis: espaço comercial do portal. Os imóveis anunciados pertencem aos seus proprietários e são negociados diretamente com a corretora Maria Cunha, pelo WhatsApp dela; o Observatório apenas organiza e divulga os anúncios recebidos. <a href="index.html">Voltar para a página inicial</a>.</p>
+      <p>Seção de Imóveis: espaço comercial do portal. Os imóveis anunciados pertencem aos seus proprietários e são negociados diretamente com a corretora responsável, pelo WhatsApp dela; o Observatório apenas organiza e divulga os anúncios recebidos. <a href="imoveis.html">Voltar para a lista de imóveis</a>.</p>
     </div>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Slide de fotos do imóvel em teste">
+  <figure>
+    <img class="lb-foto" id="lbImg" src="" alt="" />
+    <figcaption class="lb-contador" id="lbContador"></figcaption>
+  </figure>
+  <div class="lb-miniaturas" id="lbMiniaturas" aria-label="Miniaturas do slide"></div>
+  <button type="button" class="lb-btn lb-fechar" id="lbFechar" aria-label="Fechar slide">×</button>
+  <button type="button" class="lb-btn lb-ant" id="lbAnt" aria-label="Foto anterior">‹</button>
+  <button type="button" class="lb-btn lb-prox" id="lbProx" aria-label="Próxima foto">›</button>
+</div>
+
 <script>
-/* DADOS DOS ANÚNCIOS — extraídos somente do backup oficial da seção
-   (imoveis-pre-ajustes-2026-12-28.html). Campo ausente no backup = null
-   e aparece como "a consultar"/não informado. Nada é inventado.
-   Áreas em m² = cálculo direto das medidas do backup (frente x fundo). */
-var IMOVEIS = [
-  {
-    cod: "001", tipo: "Lote", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Lote 10 x 35 m — Rua da Amizade",
-    foto: "assets/imoveis/01-lote-10x35-rua-da-amizade.jpg",
-    alt: "Foto do lote de 10 por 35 metros na Rua da Amizade, terreno plano com árvores e casas ao fundo.",
-    local: "Rua da Amizade",
-    preco: null, precoTxt: "Preço sob consulta", precoConsulta: true,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: 350, medidas: "10 m x 35 m",
-    detalhes: ["Rua da Amizade — próximo à Av. Vitória e à Assembleia Missão", "Terreno plano · Bem localizado", "Aceita proposta em carro"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Lote%2010%20x%2035%20m%20%E2%80%94%20Rua%20da%20Amizade%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-lote-10x35-rua-da-amizade.html"
-  },
-  {
-    cod: "002", tipo: "Terreno", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Terreno em Canaã dos Carajás",
-    foto: "assets/imoveis/02-terreno-av-canaa.jpg",
-    alt: "Foto do terreno próximo à Avenida Canaã, com vegetação e bananeiras.",
-    local: "Av. Canaã",
-    preco: null, precoTxt: "Preço sob consulta", precoConsulta: true,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: null, medidas: null,
-    detalhes: ["Lote próximo à Avenida Canaã"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Terreno%20pr%C3%B3ximo%20%C3%A0%20Av.%20Cana%C3%A3%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-terreno-av-canaa.html"
-  },
-  {
-    cod: "003", tipo: "Lote", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Lote 12 x 30 m — Mariza Letícia",
-    foto: "assets/imoveis/03-lote-12x30-mariza-leticia.jpg",
-    alt: "Cartão informativo do lote de 12 por 30 metros no bairro Mariza Letícia; anúncio original sem foto do lote.",
-    local: "Mariza Letícia",
-    preco: 25000, precoTxt: "R$ 25 mil", precoConsulta: false,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: 360, medidas: "12 m x 30 m",
-    detalhes: ["Bairro Mariza Letícia · Canaã dos Carajás", "Anúncio sem foto do lote — cartão informativo"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Lote%2012%20x%2030%20m%20%E2%80%94%20Mariza%20Let%C3%ADcia%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-lote-12x30-mariza-leticia.html"
-  },
-  {
-    cod: "004", tipo: "Meio lote", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Meio lote 5 x 25 m — Av. Canaã",
-    foto: "assets/imoveis/04-meio-lote-5x25-av-canaa.jpg",
-    alt: "Foto do meio lote de 5 por 25 metros na Avenida Canaã, entre construções de tijolos.",
-    local: "Av. Canaã",
-    preco: 43000, precoTxt: "R$ 43.000,00", precoConsulta: false,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: 125, medidas: "5 m x 25 m",
-    detalhes: ["Av. Canaã", "Ótima opção para ponto comercial", "Aceita proposta"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Meio%20lote%205%20x%2025%20m%20%E2%80%94%20Av.%20Cana%C3%A3%20%28ponto%20comercial%29%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-meio-lote-5x25-av-canaa.html"
-  },
-  {
-    cod: "005", tipo: "Lote", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Lote 10 x 30 m — frente para a PA-160",
-    foto: "assets/imoveis/05-lote-10x30-pa160.jpg",
-    alt: "Foto da placa da borracharia ao lado do lote de 10 por 30 metros, de frente para a PA-160.",
-    local: "PA-160",
-    preco: null, precoTxt: "Preço sob consulta", precoConsulta: true,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: 300, medidas: "10 m x 30 m",
-    detalhes: ["De frente para a PA-160", "Ao lado da borracharia"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Lote%2010%20x%2030%20m%20%E2%80%94%20frente%20para%20a%20PA-160%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-lote-10x30-pa160.html"
-  },
-  {
-    cod: "006", tipo: "Casa", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Casa no Vale do Canaã — 2 quartos",
-    foto: "assets/imoveis/06-casa-2-quartos-vale-do-canaa.jpg",
-    alt: "Foto da casa de tijolos à venda no Vale do Canaã, com duas janelas e quintal de terra.",
-    local: "Vale do Canaã",
-    preco: null, precoTxt: "Preço sob consulta", precoConsulta: true,
-    quartos: 2, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: 192, medidas: "6 m x 32 m",
-    detalhes: ["2 quartos · Sala com cozinha · Área de serviço", "Toda na cerâmica", "Metragem: 6 m x 32 m", "Agende sua visita"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Casa%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%202%20quartos%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-casa-2-quartos-vale-canaa.html"
-  },
-  {
-    cod: "007", tipo: "Casa", finalidade: "aluguel", selo: "ALUGA-SE",
-    titulo: "Casa no Vale do Canaã — 3 quartos (aluguel)",
-    foto: "assets/imoveis/07-casa-aluguel-3-quartos-vale-do-canaa.jpg",
-    alt: "Montagem de fotos internas da casa para alugar no Vale do Canaã: sala, quartos, banheiro e varanda.",
-    local: "Vale do Canaã",
-    preco: 1200, precoTxt: "Aluguel: R$ 1.200,00/mês", precoConsulta: false,
-    quartos: 3, banheiros: null, banheiroSim: true, vagas: null, garagemSim: true,
-    area: null, medidas: null,
-    detalhes: ["3 quartos · Sala · Cozinha americana", "Banheiro · Área de serviço · Garagem", "Toda forrada na cerâmica · Com poço artesiano"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Casa%20para%20alugar%20no%20Vale%20do%20Cana%C3%A3%20%E2%80%94%203%20quartos%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-casa-3-quartos-vale-canaa.html"
-  },
-  {
-    cod: "008", tipo: "Ponto comercial", finalidade: "venda", selo: "VENDE-SE",
-    titulo: "Casa — Ponto Comercial na Av. Vitória",
-    foto: "assets/imoveis/08-casa-ponto-comercial-av-vitoria.jpg",
-    alt: "Montagem de fotos internas da casa ponto comercial na Avenida Vitória, com salão amplo e varanda.",
-    local: "Av. Vitória",
-    preco: null, precoTxt: "Preço sob consulta", precoConsulta: true,
-    quartos: null, banheiros: null, banheiroSim: false, vagas: null, garagemSim: false,
-    area: null, medidas: null,
-    detalhes: ["Av. Vitória", "Poço artesiano · Lote ao lado"],
-    wa: "https://wa.me/5594992684849?text=Ol%C3%A1%21%20Vi%20o%20im%C3%B3vel%20Casa%20%E2%80%94%20Ponto%20Comercial%20na%20Av.%20Vit%C3%B3ria%20no%20portal%20A%20Gazeta%20Di%C3%A1ria%20e%20quero%20mais%20informa%C3%A7%C3%B5es.",
-    detalheUrl: "imovel-casa-ponto-comercial-av-vitoria.html"
-  }
-];
-
+/* GALERIA + SLIDE — foto principal com miniaturas; clicar na foto abre o
+   slide em tela cheia (setas, contador, miniaturas, teclado). Tudo dentro
+   da própria página, sem sair do portal. */
 (function(){
-  var grade = document.getElementById('grade');
-  var vazio = document.getElementById('vazio');
-  var resultado = document.getElementById('resultado');
-  var campos = {
-    codigo: document.getElementById('fCodigo'),
-    finalidade: document.getElementById('fFinalidade'),
-    tipo: document.getElementById('fTipo'),
-    local: document.getElementById('fLocal'),
-    quartos: document.getElementById('fQuartos'),
-    banheiros: document.getElementById('fBanheiros'),
-    vagas: document.getElementById('fVagas'),
-    ordem: document.getElementById('fOrdem'),
-    valorMin: document.getElementById('fValorMin'),
-    valorMax: document.getElementById('fValorMax'),
-    areaMin: document.getElementById('fAreaMin'),
-    areaMax: document.getElementById('fAreaMax')
-  };
+  var FOTOS=[
+    {src:'assets/imoveis/teste-slide/foto-01.jpg',alt:'Espaço kids do condomínio, com brinquedos e parede colorida'},
+    {src:'assets/imoveis/teste-slide/foto-02.jpg',alt:'Espaço gourmet com mesa e cadeiras'},
+    {src:'assets/imoveis/teste-slide/foto-03.jpg',alt:'Banheiros do salão de festas, incluindo banheiro PCD unissex'},
+    {src:'assets/imoveis/teste-slide/foto-04.jpg',alt:'Cozinha com fogão e pia de granito'},
+    {src:'assets/imoveis/teste-slide/foto-05.jpg',alt:'Salão de festas amplo e vazio'},
+    {src:'assets/imoveis/teste-slide/foto-06.jpg',alt:'Salão amplo com mesas e cadeiras'},
+    {src:'assets/imoveis/teste-slide/foto-07.jpg',alt:'Vista da janela para avenida e cidade'},
+    {src:'assets/imoveis/teste-slide/foto-08.jpg',alt:'Vista da janela para avenida, outro ângulo'},
+    {src:'assets/imoveis/teste-slide/foto-09.jpg',alt:'Cozinha e área de serviço com armários planejados'},
+    {src:'assets/imoveis/teste-slide/foto-10.jpg',alt:'Cozinha planejada com janela ao fundo'},
+    {src:'assets/imoveis/teste-slide/foto-11.jpg',alt:'Banheiro com box de vidro'},
+    {src:'assets/imoveis/teste-slide/foto-12.jpg',alt:'Quarto vazio com janela'},
+    {src:'assets/imoveis/teste-slide/foto-13.jpg',alt:'Quarto vazio com porta de madeira'},
+    {src:'assets/imoveis/teste-slide/foto-14.jpg',alt:'Quarto vazio com janela ampla'},
+    {src:'assets/imoveis/teste-slide/foto-15.jpg',alt:'Sala vazia com janela ampla'}
+  ];
+  var principal=document.getElementById('fotoPrincipal');
+  var contador=document.getElementById('contador');
+  var miniaturas=document.getElementById('miniaturas');
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lbImg');
+  var lbContador=document.getElementById('lbContador');
+  var lbMiniaturas=document.getElementById('lbMiniaturas');
+  var atual=0,i;
 
-  function esc(s){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  function marcarAtivo(container,n){
+    var bs=container.children;
+    for(var j=0;j<bs.length;j++){bs[j].className=(j===n?'ativo':'');}
+    if(bs[n]&&bs[n].scrollIntoView){bs[n].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   }
-  function numVal(el){
-    var v = parseFloat(el.value);
-    return isNaN(v) ? null : v;
+  function mostrar(n){
+    atual=(n+FOTOS.length)%FOTOS.length;
+    principal.src=FOTOS[atual].src;
+    principal.alt=FOTOS[atual].alt;
+    contador.textContent=(atual+1)+' / '+FOTOS.length;
+    marcarAtivo(miniaturas,atual);
+    if(lb.classList.contains('aberto')){
+      lbImg.src=FOTOS[atual].src;
+      lbImg.alt=FOTOS[atual].alt;
+      lbContador.textContent=(atual+1)+' / '+FOTOS.length;
+      marcarAtivo(lbMiniaturas,atual);
+    }
   }
-
-  function chipsDe(p){
-    var c = [];
-    if (p.quartos !== null) c.push(p.quartos + (p.quartos === 1 ? ' quarto' : ' quartos'));
-    if (p.banheiroSim) c.push('Banheiro');
-    if (p.garagemSim) c.push('Garagem');
-    if (p.area !== null) c.push(p.area + ' m²');
-    if (p.medidas) c.push(p.medidas);
-    return c;
-  }
-
-  function cardDe(p){
-    var chips = chipsDe(p).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
-    var dets = p.detalhes.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
-    var acao = p.detalheUrl
-      ? '<a class="btn-detalhe" href="' + esc(p.detalheUrl) + '" data-track="imovel-' + p.cod + '-detalhes">Ver detalhes</a>'
-      : '<p class="em-breve">Página individual em breve no novo modelo</p>';
-    return '<article class="imovel" data-track-view="imovel-' + p.cod + '">'
-      + '<div class="foto"><img src="' + esc(p.foto) + '" alt="' + esc(p.alt) + '" loading="lazy" />'
-      + '<span class="cod">Cód. ' + p.cod + '</span></div>'
-      + '<div class="bd">'
-      + '<span class="tipo">' + p.selo + '</span>'
-      + '<h3>' + esc(p.titulo) + '</h3>'
-      + (chips ? '<ul class="chips">' + chips + '</ul>' : '')
-      + '<ul class="det">' + dets + '</ul>'
-      + '<p class="preco' + (p.precoConsulta ? ' consulta' : '') + '">' + esc(p.precoTxt) + '</p>'
-      + '<div class="botoes">' + acao
-      + '<a class="btn-wa" href="' + p.wa + '" target="_blank" rel="noopener" data-track="imovel-' + p.cod + '-whatsapp">Falar com a corretora no WhatsApp</a>'
-      + '</div></div></article>';
-  }
-
-  function filtrar(){
-    var codTxt = campos.codigo.value.replace(/\D/g, '');
-    var codNum = codTxt === '' ? null : parseInt(codTxt, 10);
-    var fin = campos.finalidade.value;
-    var tipo = campos.tipo.value;
-    var local = campos.local.value;
-    var qMin = parseInt(campos.quartos.value, 10) || 0;
-    var bMin = parseInt(campos.banheiros.value, 10) || 0;
-    var vMin = parseInt(campos.vagas.value, 10) || 0;
-    var valMin = numVal(campos.valorMin), valMax = numVal(campos.valorMax);
-    var areaMin = numVal(campos.areaMin), areaMax = numVal(campos.areaMax);
-    var ordem = campos.ordem.value;
-
-    var lista = IMOVEIS.filter(function(p){
-      if (codNum !== null && parseInt(p.cod, 10) !== codNum) return false;
-      if (fin && p.finalidade !== fin) return false;
-      if (tipo && p.tipo !== tipo) return false;
-      if (local && p.local !== local) return false;
-      if (qMin > 0 && !(p.quartos !== null && p.quartos >= qMin)) return false;
-      if (bMin > 0 && !((p.banheiros !== null && p.banheiros >= bMin) || (bMin === 1 && p.banheiroSim))) return false;
-      if (vMin > 0 && !((p.vagas !== null && p.vagas >= vMin) || (vMin === 1 && p.garagemSim))) return false;
-      if (valMin !== null || valMax !== null) {
-        if (p.preco === null) return false;
-        if (valMin !== null && p.preco < valMin) return false;
-        if (valMax !== null && p.preco > valMax) return false;
-      }
-      if (areaMin !== null || areaMax !== null) {
-        if (p.area === null) return false;
-        if (areaMin !== null && p.area < areaMin) return false;
-        if (areaMax !== null && p.area > areaMax) return false;
-      }
-      return true;
+  function montarMiniaturas(container){
+    FOTOS.forEach(function(f,n){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Ver foto '+(n+1));
+      var im=document.createElement('img');
+      im.src=f.src; im.alt=''; im.loading='lazy';
+      b.appendChild(im);
+      b.addEventListener('click',function(){mostrar(n);});
+      container.appendChild(b);
     });
-
-    lista.sort(function(a, b){
-      if (ordem === 'preco-asc' || ordem === 'preco-desc') {
-        if (a.preco === null && b.preco === null) return 0;
-        if (a.preco === null) return 1;
-        if (b.preco === null) return -1;
-        return ordem === 'preco-asc' ? a.preco - b.preco : b.preco - a.preco;
-      }
-      if (ordem === 'area-desc') {
-        if (a.area === null && b.area === null) return 0;
-        if (a.area === null) return 1;
-        if (b.area === null) return -1;
-        return b.area - a.area;
-      }
-      return parseInt(a.cod, 10) - parseInt(b.cod, 10);
-    });
-
-    grade.innerHTML = lista.map(cardDe).join('');
-    vazio.style.display = lista.length ? 'none' : 'block';
-    grade.style.display = lista.length ? 'grid' : 'none';
-    resultado.textContent = lista.length === 1
-      ? '1 imóvel encontrado'
-      : lista.length + ' imóveis encontrados';
   }
+  montarMiniaturas(miniaturas);
+  montarMiniaturas(lbMiniaturas);
 
-  Object.keys(campos).forEach(function(k){
-    campos[k].addEventListener('input', filtrar);
-    campos[k].addEventListener('change', filtrar);
-  });
-  document.getElementById('btnLimpar').addEventListener('click', function(){
-    campos.codigo.value = ''; campos.finalidade.value = ''; campos.tipo.value = '';
-    campos.local.value = ''; campos.quartos.value = '0'; campos.banheiros.value = '0';
-    campos.vagas.value = '0'; campos.ordem.value = 'cod';
-    campos.valorMin.value = ''; campos.valorMax.value = '';
-    campos.areaMin.value = ''; campos.areaMax.value = '';
-    filtrar();
-  });
+  document.getElementById('btnAnt').addEventListener('click',function(){mostrar(atual-1);});
+  document.getElementById('btnProx').addEventListener('click',function(){mostrar(atual+1);});
 
-  filtrar();
+  function abrir(){
+    lbImg.src=FOTOS[atual].src;
+    lbImg.alt=FOTOS[atual].alt;
+    lbContador.textContent=(atual+1)+' / '+FOTOS.length;
+    marcarAtivo(lbMiniaturas,atual);
+    lb.classList.add('aberto');
+    document.body.style.overflow='hidden';
+  }
+  function fechar(){
+    lb.classList.remove('aberto');
+    document.body.style.overflow='';
+  }
+  principal.addEventListener('click',abrir);
+  document.getElementById('lbFechar').addEventListener('click',fechar);
+  document.getElementById('lbAnt').addEventListener('click',function(){mostrar(atual-1);});
+  document.getElementById('lbProx').addEventListener('click',function(){mostrar(atual+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb){fechar();}});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('aberto'))return;
+    if(e.key==='Escape'){fechar();}
+    else if(e.key==='ArrowLeft'){mostrar(atual-1);}
+    else if(e.key==='ArrowRight'){mostrar(atual+1);}
+  });
+  mostrar(0);
+})();
+
+/* BLOCO DE PERGUNTAS — cartões selecionáveis; os dois botões montam a
+   mensagem com as perguntas marcadas e abrem o WhatsApp da corretora. */
+(function(){
+  var TITULO='Imóvel em teste — galeria de fotos';
+  var WA='5594992684849';
+  var cartoes=document.querySelectorAll('#gradePerguntas .cartao');
+  var contador=document.getElementById('contadorPerg');
+  var btnWa=document.getElementById('btnPergWa');
+  var btnEnviar=document.getElementById('btnPergEnviar');
+  function selecionadas(){
+    var lista=[];
+    cartoes.forEach(function(c){
+      if(c.classList.contains('sel')){lista.push(c.getAttribute('data-pergunta'));}
+    });
+    return lista;
+  }
+  function atualizar(){
+    var lista=selecionadas();
+    if(lista.length===0){contador.textContent='Nenhuma pergunta selecionada';}
+    else if(lista.length===1){contador.textContent='1 pergunta selecionada';}
+    else{contador.textContent=lista.length+' perguntas selecionadas';}
+    var msg;
+    if(lista.length===0){
+      msg='Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e quero mais informações.';
+    }else{
+      msg='Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e tenho estas dúvidas:\n'+lista.map(function(p){return '- '+p;}).join('\n');
+    }
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    btnWa.href=url;
+    btnEnviar.href=url;
+  }
+  cartoes.forEach(function(c){
+    c.addEventListener('click',function(){
+      c.classList.toggle('sel');
+      c.setAttribute('aria-checked',c.classList.contains('sel')?'true':'false');
+      atualizar();
+    });
+  });
+  atualizar();
 })();
 </script>
 </body>
