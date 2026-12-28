@@ -72,6 +72,18 @@
     <button class="btn" type="button" onclick="compartilhar()">Compartilhar esta matéria</button>
   </div>
 <script>
+// TAG DE RASTREABILIDADE v1 (28/12/2026, ordem do dono): cada
+// compartilhamento gera um token curto e unico, gravado no LINK
+// (nunca na pessoa - so agregados, regra LGPD da casa). A abertura
+// de uma pagina com &t= dispara obs_reentrada no GA4, e o novo
+// compartilhamento a partir dela carrega &tp=<token-pai>: cascata.
+function obsNovoToken(){
+  return Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,5);
+}
+function obsTokenPai(){
+  try{var q=new URLSearchParams(window.location.search);return q.get('tp')||q.get('t')||'';}catch(e){return '';}
+}
+var OBS_TOKEN_ATUAL='';
 function urlMarcada(canal){
   var base=window.location.href.split('#')[0].split('?')[0];
   var camp='';
@@ -80,13 +92,36 @@ function urlMarcada(canal){
   var m=oc.match(/portal-(\d{4}-\d{2}-\d{2})-(\d{1,2}h|extra|furo)/);
   if(m){camp=m[1]+'-'+m[2];}
   if(!camp){var m2=oc.match(/(\d{4}-\d{2}-\d{2})/);if(m2)camp=m2[1];}
-  return base+'?utm_source='+canal+'&utm_medium=compartilhamento&utm_campaign='+camp;
+  OBS_TOKEN_ATUAL=obsNovoToken();
+  var u=base+'?utm_source='+canal+'&utm_medium=compartilhamento&utm_campaign='+camp+'&t='+OBS_TOKEN_ATUAL;
+  var pai=obsTokenPai();
+  if(pai){u+='&tp='+encodeURIComponent(pai);}
+  return u;
 }
 function compartilhar(){
   var d={title:document.title,url:urlMarcada('portal')};
+  try{
+    if(typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      var p={slug:slug,canal:'portal',token:OBS_TOKEN_ATUAL};
+      var pai2=obsTokenPai();
+      if(pai2){p.token_pai=pai2;}
+      gtag('event','obs_compartilhamento',p);
+    }
+  }catch(e){}
   if(navigator.share){navigator.share(d).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(d.url);alert('Link copiado: '+d.url);}
 }
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    var t=q.get('t');
+    if(t&&typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      gtag('event','obs_reentrada',{slug:slug,token:t});
+    }
+  }catch(e){}
+})();
 </script>
 <!-- BOTAO-VOLTAR-FLUTUANTE: botao flutuante "Voltar" ao topo (ordem de Giovani, 25/12/2026) -->
 <style>
