@@ -211,6 +211,13 @@
         padding: 0;
       }
       #agentClose:hover { background: rgba(8, 16, 40, .8); }
+      #agentSound {
+        position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px;
+        border: 0; border-radius: 999px; background: #E02028; color: #fff;
+        font: 700 13px/1 "Archivo", "Segoe UI", system-ui, sans-serif;
+        letter-spacing: .06em; padding: 10px 16px; cursor: pointer; z-index: 2;
+        box-shadow: 0 2px 10px rgba(0,0,0,.35);
+      }
     </style>
   </head>
   <body>
@@ -254,7 +261,8 @@
     <!-- Agente flutuante: vídeo transparente, arrastável, clique abre a agência -->
     <div id="agent" role="button" tabindex="0" aria-label="Agente da agência — toque para abrir a página da agência">
       <button id="agentClose" type="button" aria-label="Fechar agente">&times;</button>
-      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-cena1.webm" autoplay loop playsinline preload="auto"></video>
+      <button id="agentSound" type="button" aria-label="Ouvir a agente">OUVIR</button>
+      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-v3.webm" autoplay loop playsinline preload="auto"></video>
     </div>
 
     <script>
@@ -307,6 +315,15 @@
       var agent = document.getElementById('agent');
       var video = document.getElementById('agentVideo');
       var closeBtn = document.getElementById('agentClose');
+      var soundBtn = document.getElementById('agentSound');
+      soundBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      soundBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        video.muted = false;
+        var p = video.play();
+        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+        soundBtn.style.display = 'none';
+      });
       var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html';
 
       /* Som: tenta tocar com som; se o navegador bloquear, começa mudo
@@ -343,7 +360,7 @@
       var drag = null;
 
       agent.addEventListener('pointerdown', function (e) {
-        if (e.target === closeBtn) { return; }
+        if (e.target === closeBtn || e.target === soundBtn) { return; }
         var rect = agent.getBoundingClientRect();
         drag = {
           pointerId: e.pointerId,
