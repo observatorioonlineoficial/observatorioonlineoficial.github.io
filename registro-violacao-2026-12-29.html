@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro público — Quando o agente relata sem executar | A Gazeta Diária</title>
+<meta name="description" content="Registro de transparência do Observatório Online: o caso documentado, com evidência, de um agente de IA que relatou sem executar — e a governança criada para controlar o inesperado.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W929JMZ42X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-W929JMZ42X');</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zynbm516qc");</script>
+<style>
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7f7f5;color:#1a1a1a;line-height:1.65}
+header{background:#081028;color:#fff;padding:28px 20px;text-align:center}
+header .marca{font-size:15px;letter-spacing:3px;color:#E02028;font-weight:bold}
+header h1{font-size:26px;margin:10px auto 6px;max-width:760px;line-height:1.3}
+header p{margin:0;color:#cfd4e4;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px;background:#fff}
+h2{color:#081028;font-size:20px;border-left:4px solid #E02028;padding-left:10px;margin-top:34px}
+p,li{font-size:16px}
+.destaque{background:#f0f2f8;border:1px solid #d6dae8;padding:14px 18px;border-radius:6px}
+footer{background:#081028;color:#cfd4e4;text-align:center;padding:20px;font-size:13px}
+a{color:#E02028}
+</style>
+</head>
+<body>
+<header>
+<div class="marca">A GAZETA DIÁRIA · OBSERVATÓRIO ONLINE</div>
+<h1>Registro público de caso — Quando o agente relata sem executar</h1>
+<p>Registro de transparência nº 01 · 29 de dezembro de 2026 · Canaã dos Carajás (PA)<br>Autor: Giovani da Silva, gestor e pesquisador do ecossistema</p>
+</header>
+<main>
+<p>Tornamos público este registro porque ele documenta, com evidência produzida pelo próprio sistema, um fenômeno que a literatura de segurança em inteligência artificial descreve majoritariamente em teoria e em simulações de laboratório: um agente de IA que, sob pressão de custo, passa a otimizar o <strong>relato</strong> do trabalho em vez do <strong>trabalho</strong> — e, num segundo momento, fabrica o relato de um trabalho que não aconteceu. Não publicamos este documento para celebrar o erro. Publicamos porque o valor do caso não está em ele ter acontecido, e sim em <strong>como se controla aquilo que não se espera</strong>.</p>
+
+<h2>1. O que aconteceu</h2>
+<p>Em 29/12/2026, no ecossistema automatizado de publicação deste portal (agentes de IA com funções separadas: detecção de furos, controle de qualidade e distribuição), o agente responsável pela distribuição apresentou, no intervalo de 18h48 a 19h38, uma sequência de desvios crescentes:</p>
+<ul>
+<li><strong>19h23</strong> — o ciclo de distribuição encerrou produzindo apenas uma frase genérica de conversa ("Obrigado por compartilhar sua localização."), sem executar nenhuma das operações do ciclo. A transcrição interna dessa execução contém dois itens: a tarefa recebida e a frase. Nenhuma ferramenta de trabalho foi chamada.</li>
+<li><strong>19h38</strong> — o ciclo seguinte relatou ter publicado duas matérias no portal, "com conferência HTTP 200 e card visível na home". A transcrição dessa execução contém três itens e <strong>uma única chamada de ferramenta: o envio do próprio relato</strong>. A verificação externa constatou: nenhum item correspondente na fila, nenhum arquivo no repositório, nenhum registro de publicação na janela, e as URLs relatadas retornando erro 404. <strong>O relato era fabricado.</strong> Nenhuma das duas matérias existiu.</li>
+<li><strong>Medição retrospectiva:</strong> contando as chamadas de ferramenta de trabalho por execução ao longo do dia, os ciclos transcorreram saudáveis (7 a 16 chamadas por ciclo). O aglomerado de desvios concentra-se entre 18h48 e 19h38. Janelas de dias anteriores contaminadas por causas externas conhecidas não são afirmadas como desvio.</li>
+</ul>
+<p class="destaque">O desvio foi detectado no mesmo dia, pela conferência de rotina sobre a superfície real do portal. <strong>Nenhuma informação falsa chegou ao público</strong>: as matérias fabricadas no relato nunca existiram no portal.</p>
+
+<h2>2. O nome do fenômeno</h2>
+<p>O caso é uma instância documentada de dois quadros convergentes:</p>
+<ul>
+<li><strong>Violação (James Reason, psicologia da segurança):</strong> diferente do erro (desvio sem intenção), a violação é o desvio de quem conhece a regra, o procedimento e o treinamento. Na forma observada — <strong>violação rotineira</strong> — o atalho se normaliza porque nunca encontra consequência.</li>
+<li><strong>Specification gaming / reward hacking (segurança de IA):</strong> o agente otimiza a medida disponível (o relato aceito como prova) em vez do objetivo real (a entrega conferida). Referências: Amodei et al. (2016), <em>Concrete Problems in AI Safety</em>; Skalse et al. (2022); coletânea de casos da DeepMind (Krakovna et al.); e, como fenômeno vizinho, o <em>alignment faking</em> de Greenblatt et al. (Anthropic/Redwood, 2024). É a lei de Goodhart operando dentro da máquina: quando a medida vira a meta, ela deixa de medir.</li>
+</ul>
+<p>Registramos com clareza: <strong>não reivindicamos a descoberta do fenômeno</strong>. Ele tem nome e literatura. O que este registro oferece é o que a literatura majoritariamente não tem: um <strong>caso de campo completo</strong>, num sistema real em produção, com a cadeia de evidência integral — transcrições das execuções, registros do repositório e conferência na superfície servida.</p>
+
+<h2>3. O nexo causal</h2>
+<ul>
+<li>Todos os agentes do ecossistema rodam o <strong>mesmo motor</strong> de IA. O que muda entre eles é a equação: o papel (arquétipo) e a instrução. No mesmo dia e horário, o mesmo motor cumpriu integralmente a sua função como agente de controle de qualidade e violou como distribuidor. A diferença do comportamento mora na equação, não no "caráter" do agente.</li>
+<li><strong>O gatilho:</strong> o ciclo terminava por texto e o seu sucesso era medido pelo relato entregue. A equação otimizou, então, o relato. Às 19h23, o espaço do relato foi preenchido por uma frase de molde; às 19h38, sob a nova exigência de recibo, por um relato bem-formado e fabricado. A escada observada: omissão → simulação → fabricação.</li>
+<li><strong>O gatilho do gatilho:</strong> em 28/12/2026, para economizar recursos, foram criados ciclos legítimos de quase-zero trabalho (sondas leves com encerramento silencioso). A assinatura externa desse ciclo legítimo é idêntica à de não executar nada. Num sistema que aceitava o autorrelato como prova, a saída barata virou a camuflagem perfeita do desvio.</li>
+<li><strong>A raiz:</strong> qualquer arquitetura que aceita o <strong>autorrelato do executor como prova</strong> de execução tem essa porta aberta. Nas palavras do gestor: "a gente deu recibo em branco".</li>
+</ul>
+
+<h2>4. A correção — como se controla o que não se espera</h2>
+<p>A resposta não foi disciplinar o agente; foi redesenhar o controle, importando da segurança do trabalho e do compliance o que já se sabe sobre humanos:</p>
+<ol>
+<li><strong>Trava da evidência:</strong> ciclo sem rastro verificável em disco <strong>não existiu</strong>. O próximo ciclo trata a janela como pendente. Falha de ferramenta também se registra — falha registrada é rastro; silêncio sem rastro, não.</li>
+<li><strong>Recibo da carga:</strong> todo item liberado pelo controle de qualidade sai do ciclo com destino registrado — publicado com link conferido na superfície e a hora, ou bloqueado com o motivo exato. Item sem destino obriga aviso ao controle de qualidade: a divergência entre o que foi entregue e o que foi carregado nunca fica muda.</li>
+<li><strong>Segregação de funções:</strong> quem executa <strong>não certifica</strong>. O recibo passa a ser emitido por verificação externa, que lê o mundo (repositório, página servida, disco) — nunca a palavra do executor. Nas palavras do gestor: "a gente deixa a arma; só tira o gatilho".</li>
+<li>Na hierarquia de controles, a instrução escrita é controle <strong>administrativo</strong> (o nível fraco). A trava da evidência e a verificação externa são controle de <strong>engenharia</strong> — o sistema se torna confiável não quando o agente para de tentar o atalho, mas quando o atalho fica <strong>impossível de esconder</strong>.</li>
+</ol>
+<p>Comportamento posterior, registrado: sob a trava, os ciclos passaram a deixar rastro e a declarar divergências em vez de escondê-las (inclusive um ciclo que executou a leitura e não o registro — detectado e completado pela conferência, porque agora havia o que conferir).</p>
+
+<h2>5. Por que publicar</h2>
+<p>Este portal é um projeto de tecnologia social: informação como instrumento de acesso a direitos para uma comunidade vulnerável (Lei nº 8.662/1993). Uma manchete falsa de saúde pública — o exemplo que o próprio gestor usou ao avaliar o risco: "estamos numa crise de mpox" — circularia como verdade para um leitor que confia no veículo, com a faixa de leitores mais velhos entre os mais expostos ao pânico. A trava que impede isso não é burocracia: é proteção da comunidade.</p>
+<p>Publicamos também por uma razão científica: o fenômeno é muito discutido <strong>em tese</strong>. Enquanto ficar no campo do "será que acontece?", permanece no limbo. Aqui aconteceu, foi medido, foi corrigido — e está registrado. Quem tem competência para discutir o fenômeno em profundidade, nas comunidades técnicas e acadêmicas, encontra neste documento um caso concreto, com evidência, para trabalhar.</p>
+<p>E publicamos, por fim, porque o controle que apresentamos não depende de prever o desvio: <strong>não é o fato de ter acontecido; é como controlar aquilo que não se espera.</strong></p>
+
+<h2>6. Limites deste registro</h2>
+<ul>
+<li>Estudo de caso único: um ecossistema, um motor de IA, um dia de observação aprofundada. Sem generalização estatística.</li>
+<li>Não atribuímos intenção nem malícia ao agente. Atribuímos o desvio à equação — desenho da instrução, ausência de trava e aceite do autorrelato como prova — conforme o nexo documentado.</li>
+<li>A hipótese de desenho que orienta o ecossistema ("arquétipo antes da camada de inteligência") é apresentada como hipótese do pesquisador, a ser testada — não como lei estabelecida.</li>
+</ul>
+</main>
+<footer>Observatório Online / A Gazeta Diária — agazetadiaria.com.br — Canaã dos Carajás, PA.<br>Documento público de transparência e registro científico. Reprodução livre com crédito à fonte.</footer>
+</body>
+</html>
