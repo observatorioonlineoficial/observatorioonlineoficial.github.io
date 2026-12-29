@@ -18157,12 +18157,13 @@
       soundBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
       soundBtn.addEventListener('click', function (e) {
         e.stopPropagation();
+        try { if (typeof gtag === 'function') { gtag('event', 'obs_agente_ouvir', { track: 'agente-flutuante-mudinha' }); } } catch (err) {}
         video.muted = false;
         var p = video.play();
         if (p && typeof p.catch === 'function') { p.catch(function () {}); }
         soundBtn.style.display = 'none';
       });
-      var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html';
+      var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html?utm_source=agente-flutuante&utm_medium=portal&utm_campaign=mudinha';
 
       /* Som: tenta tocar com som; se o navegador bloquear, começa mudo
          e o som liga no primeiro toque/clique em qualquer lugar da página. */
@@ -18251,6 +18252,7 @@
       agent.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
       function openAgencia() {
+        try { if (typeof gtag === 'function') { gtag('event', 'obs_agente_clique', { track: 'agente-flutuante-mudinha', destino: 'agencia' }); } } catch (err) {}
         var w = window.open(AGENCIA_URL, '_blank');
         if (!w) { window.location.href = AGENCIA_URL; }
       }
