@@ -233,6 +233,10 @@
     <p class="ui">Nenhum imóvel com esses critérios.</p>
     <p>Ajuste os filtros ou toque em "Limpar filtros" para ver todos os anúncios.</p>
   </div>
+
+<div style="text-align:center;margin:26px 0 6px">
+  <button type="button" onclick="compartilhar()" data-track="imoveis-compartilhar" style="background:#081028;color:#fff;border:2px solid #E02028;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:Arial,Helvetica,sans-serif">Compartilhar esta página</button>
+</div>
 </main>
 <footer>
   <div class="wrap f-in">
@@ -484,6 +488,44 @@ var IMOVEIS = [
   });
 
   filtrar();
+})();
+</script>
+
+<script>
+// TAG DE RASTREABILIDADE v1 (28/12/2026, ordem do dono): token no LINK,
+// nunca na pessoa (LGPD). Reentrada com &t= dispara obs_reentrada no GA4.
+function obsNovoToken(){return Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,5);}
+function obsTokenPai(){try{var q=new URLSearchParams(window.location.search);return q.get('tp')||q.get('t')||'';}catch(e){return '';}}
+var OBS_TOKEN_ATUAL='';
+function urlMarcada(canal){
+  var base=window.location.href.split('#')[0].split('?')[0];
+  OBS_TOKEN_ATUAL=obsNovoToken();
+  var u=base+'?utm_source='+canal+'&utm_medium=compartilhamento&utm_campaign=imoveis&t='+OBS_TOKEN_ATUAL;
+  var pai=obsTokenPai(); if(pai){u+='&tp='+encodeURIComponent(pai);}
+  return u;
+}
+function compartilhar(){
+  var d={title:document.title,url:urlMarcada('portal')};
+  try{
+    if(typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      var p={slug:slug,canal:'portal',token:OBS_TOKEN_ATUAL};
+      var pai2=obsTokenPai(); if(pai2){p.token_pai=pai2;}
+      gtag('event','obs_compartilhamento',p);
+    }
+  }catch(e){}
+  if(navigator.share){navigator.share(d).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(d.url);alert('Link copiado: '+d.url);}
+}
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    var t=q.get('t');
+    if(t&&typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      gtag('event','obs_reentrada',{slug:slug,token:t});
+    }
+  }catch(e){}
 })();
 </script>
 </body>
