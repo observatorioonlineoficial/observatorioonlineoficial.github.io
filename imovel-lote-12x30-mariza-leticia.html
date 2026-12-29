@@ -39,6 +39,8 @@
     --navy:#081028; --navy-2:#0d1838; --red:#E02028; --red-dark:#b3121a;
     --ink:#101828; --muted:#5b6b84; --line:#dde4ef; --bg:#f2f5fa;
     --surface:#ffffff; --surface-2:#eef2f9; --sec:#C6D2E2;
+    --lilas:#7c3aed; --lilas-claro:#f3efff; --lilas-borda:#c9bdf0; --lilas-icone:#efe9fb;
+    --verde-wa:#1eb356; --verde-wa-dark:#159a46; --laranja:#f26522; --laranja-dark:#d9531a;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -66,33 +68,94 @@
   .cab .preco-bloco{text-align:right}
   .cab .preco-rot{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
   .cab .preco{margin:2px 0 0;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--navy)}
-  /* GALERIA — carrossel rolável com fotos padronizadas em 4:3 */
+  /* GALERIA — foto principal + miniaturas; clique abre o slide em tela cheia
+     (modelo da pagina de teste, aprovado pelo dono) */
   .galeria{position:relative;margin:20px 0 6px;background:var(--navy);border-radius:14px;overflow:hidden}
-  .galeria .trilha{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .galeria .trilha::-webkit-scrollbar{display:none}
-  .galeria figure{margin:0;flex:0 0 100%;scroll-snap-align:center}
-  .galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block}
+  .galeria .palco{position:relative}
+  .galeria .palco img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;cursor:zoom-in}
   .galeria .contador{position:absolute;right:12px;bottom:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.82rem;border-radius:999px;padding:5px 12px}
-  .galeria .seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .galeria .seta:hover{background:rgba(8,16,40,.92)}
-  .galeria .seta.ant{left:12px}
-  .galeria .seta.prox{right:12px}
-  .galeria .pontos{display:flex;gap:7px;justify-content:center;padding:10px 0 12px;background:var(--navy)}
-  .galeria .pontos button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
-  .galeria .pontos button.ativo{background:var(--red)}
-  .galeria figure{cursor:zoom-in}
-  .galeria .dica{position:absolute;left:12px;top:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 12px;pointer-events:none}
-  /* LIGHTBOX — slide ampliado ao clicar na foto, sem sair da página */
-  .lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,16,40,.95);display:none;align-items:center;justify-content:center}
+  .galeria .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+  .galeria .seta.ant{left:16px}
+  .galeria .seta.prox{right:16px}
+  /* BOTOES DO SLIDE — modelinho de seta azul do dono (28/12/2026): chevron
+     azul royal grande, pilula com o rotulo e circulo branco com o numero
+     da foto de destino na ponta da seta. Bem destacado, facil de tocar. */
+  .chev-nav{display:flex;align-items:center;background:none;border:none;padding:0;cursor:pointer;font-family:"Libre Franklin",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 10px rgba(8,16,40,.45))}
+  .chev-nav .pilula{background:#2E6BE6;color:#fff;font-weight:800;font-size:.95rem;line-height:1;padding:11px 16px;border-radius:999px;white-space:nowrap;position:relative;z-index:1}
+  .chev-nav .chev{position:relative;display:block;flex:0 0 auto;width:54px;height:82px}
+  .chev-nav .chev svg{display:block;width:100%;height:100%}
+  .chev-nav .chev svg path{fill:none;stroke:#2E6BE6;stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+  .chev-nav .num{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#081028;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(8,16,40,.35);z-index:2}
+  .chev-nav.prox .chev{margin-left:-10px}
+  .chev-nav.prox .num{right:-13px}
+  .chev-nav.ant .chev{margin-right:-10px}
+  .chev-nav.ant .chev svg{transform:scaleX(-1)}
+  .chev-nav.ant .num{left:-13px}
+  .chev-nav:hover .pilula{background:#1F56C9}
+  .chev-nav:hover .chev svg path{stroke:#1F56C9}
+  .chev-nav:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+  @media (max-width:640px){
+    .chev-nav .pilula{font-size:.78rem;padding:8px 11px}
+    .chev-nav .chev{width:38px;height:58px}
+    .chev-nav .chev svg path{stroke-width:16}
+    .chev-nav .num{width:29px;height:29px;font-size:.82rem}
+    .chev-nav.prox .num{right:-10px}
+    .chev-nav.ant .num{left:-10px}
+  }
+  .galeria .dica{position:absolute;left:12px;top:12px;background:rgba(8,16,40,.82);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 12px;pointer-events:none;z-index:2}
+  .miniaturas{display:flex;gap:8px;overflow-x:auto;padding:10px;background:var(--navy);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .miniaturas button{flex:0 0 auto;border:3px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;line-height:0}
+  .miniaturas button img{width:96px;height:72px;object-fit:cover;border-radius:5px;display:block;opacity:.65}
+  .miniaturas button.ativo{border-color:var(--red)}
+  .miniaturas button.ativo img{opacity:1}
+  .miniaturas button:hover img{opacity:1}
+  /* LIGHTBOX — slide em tela cheia */
+  .lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,16,40,.96);display:none;flex-direction:column;align-items:center;justify-content:center}
   .lightbox.aberto{display:flex}
   .lightbox figure{margin:0;max-width:94vw;text-align:center}
-  .lightbox img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:10px;background:var(--navy)}
-  .lightbox .lb-contador{margin-top:10px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.9rem}
-  .lightbox .lb-btn{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .lightbox .lb-foto{max-width:94vw;max-height:72vh;object-fit:contain;border-radius:10px;background:var(--navy)}
+  .lightbox .lb-contador{margin-top:10px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.95rem}
+  .lightbox .lb-btn{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(8,16,40,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:2}
   .lightbox .lb-btn:hover{background:rgba(8,16,40,.95)}
   .lightbox .lb-fechar{top:16px;right:16px;width:46px;height:46px;font-size:1.5rem;line-height:1}
-  .lightbox .lb-ant{left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
-  .lightbox .lb-prox{right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.5rem}
+  .lightbox .lb-ant{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:2}
+  .lightbox .lb-prox{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:2}
+  .lb-miniaturas{display:flex;gap:8px;overflow-x:auto;max-width:94vw;padding:14px 4px 4px;scrollbar-width:thin}
+  .lb-miniaturas button{flex:0 0 auto;border:3px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;line-height:0}
+  .lb-miniaturas button img{width:84px;height:63px;object-fit:cover;border-radius:5px;display:block;opacity:.55}
+  .lb-miniaturas button.ativo{border-color:var(--red)}
+  .lb-miniaturas button.ativo img{opacity:1}
+  .lb-miniaturas button:hover img{opacity:1}
+  /* BLOCO DE PERGUNTAS — cartões selecionáveis (modelo do print do dono) */
+  .perguntas{margin:22px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+  .perguntas h2{margin:0;font-size:1.35rem;font-weight:900;color:var(--navy)}
+  .perguntas .sub{margin:6px 0 18px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+  .perguntas .grade{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:760px){.perguntas .grade{grid-template-columns:1fr 1fr}}
+  .cartao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-family:"Libre Franklin",system-ui,sans-serif;transition:background .15s,border-color .15s}
+  .cartao:hover{border-color:var(--lilas-borda)}
+  .cartao:focus-visible{outline:3px solid var(--lilas-borda);outline-offset:2px}
+  .cartao .icone{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--lilas-icone);color:var(--lilas);display:flex;align-items:center;justify-content:center}
+  .cartao .icone svg{width:24px;height:24px}
+  .cartao .txt{min-width:0;flex:1}
+  .cartao .txt b{display:block;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.25}
+  .cartao .txt span{display:block;font-size:.86rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .cartao .marca{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--lilas-borda);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff}
+  .cartao .marca svg{width:15px;height:15px;opacity:0}
+  .cartao.sel{background:var(--lilas-claro);border-color:var(--lilas)}
+  .cartao.sel .marca{background:var(--lilas);border-color:var(--lilas)}
+  .cartao.sel .marca svg{opacity:1}
+  .perguntas .rodape{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+  .perguntas .contador-perg{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.92rem;font-weight:600;color:var(--muted)}
+  .perguntas .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+  .perguntas .acoes a{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.98rem;color:#fff;text-decoration:none;border-radius:10px;padding:13px 20px;text-align:center}
+  .btn-perg-wa{background:var(--verde-wa)}
+  .btn-perg-wa:hover{background:var(--verde-wa-dark)}
+  .btn-perg-enviar{background:var(--laranja)}
+  .btn-perg-enviar:hover{background:var(--laranja-dark)}
+  /* MAPA DA LOCALIZACAO — OpenStreetMap embutido (o visitante nao sai do portal) */
+  .mapa{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .mapa iframe{display:block;width:100%;height:320px;border:0}
   /* RESUMO RÁPIDO */
   .resumo{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin:16px 0 4px}
   @media(min-width:700px){.resumo{grid-template-columns:repeat(4,1fr)}}
@@ -171,14 +234,58 @@
   </div>
 
   <section class="galeria" aria-label="Galeria de fotos do imóvel">
-    <div class="trilha" id="trilha">
-      <figure><img src="assets/imoveis/03-lote-12x30-mariza-leticia.jpg" alt="Cartão informativo do lote de 12 por 30 metros no bairro Mariza Letícia; anúncio original sem foto do lote." /></figure>
+    <div class="palco">
+      <img id="fotoPrincipal" src="assets/imoveis/03-lote-12x30-mariza-leticia.jpg" alt="Cartão informativo do lote de 12 por 30 metros no bairro Mariza Letícia; anúncio original sem foto do lote." title="Clique para ampliar" />
+      <button class="seta ant chev-nav" id="btnAnt" aria-label="Foto anterior"><span class="chev" aria-hidden="true"><svg viewBox="0 0 54 82" focusable="false" aria-hidden="true"><path d="M13 9 L41 41 L13 73"/></svg><span class="num" id="numAnt">01</span></span><span class="pilula">Anterior</span></button>
+      <button class="seta prox chev-nav" id="btnProx" aria-label="Próxima foto"><span class="pilula">Próxima</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 54 82" focusable="false" aria-hidden="true"><path d="M13 9 L41 41 L13 73"/></svg><span class="num" id="numProx">01</span></span></button>
+      <span class="contador" id="contador">1 / 1</span>
+      <span class="dica">Toque na foto para ampliar</span>
     </div>
-    <button class="seta ant" id="btnAnt" aria-label="Foto anterior">‹</button>
-    <button class="seta prox" id="btnProx" aria-label="Próxima foto">›</button>
-    <span class="contador" id="contador">Foto 1 de 1</span>
-    <span class="dica">Toque na foto para ampliar</span>
-    <div class="pontos" id="pontos"></div>
+    <div class="miniaturas" id="miniaturas" aria-label="Miniaturas das fotos"></div>
+  </section>
+
+  <section class="perguntas" aria-label="Perguntas sobre este imóvel">
+    <h2>Ficou alguma dúvida sobre este imóvel?</h2>
+    <p class="sub">Selecione uma ou mais perguntas e envie para a corretora responsável pelo anúncio.</p>
+    <div class="grade" id="gradePerguntas">
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Ainda está disponível?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <span class="txt"><b>Ainda está disponível?</b><span>Confirmar antes de visitar</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Aceita financiamento?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+        <span class="txt"><b>Aceita financiamento?</b><span>Banco e entrada</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Há margem para negociar?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+        <span class="txt"><b>Há margem para negociar?</b><span>Valor e condições</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="O que o condomínio inclui?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/></svg></span>
+        <span class="txt"><b>O que o condomínio inclui?</b><span>Valor e o que está incluso</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Posição solar">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="txt"><b>Posição solar</b><span>Nascente ou poente</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+      <button type="button" class="cartao" role="checkbox" aria-checked="false" data-pergunta="Aceita pets?">
+        <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="txt"><b>Aceita pets?</b><span>Regras do condomínio</span></span>
+        <span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      </button>
+    </div>
+    <div class="rodape">
+      <span class="contador-perg" id="contadorPerg">Nenhuma pergunta selecionada</span>
+      <div class="acoes">
+        <a class="btn-perg-wa" id="btnPergWa" href="#" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        <a class="btn-perg-enviar" id="btnPergEnviar" href="#" target="_blank" rel="noopener">Enviar pergunta</a>
+      </div>
+    </div>
   </section>
 
   <section class="resumo" aria-label="Resumo do imóvel">
@@ -210,6 +317,9 @@
         <h2>Localização</h2>
         <p><b>Bairro Mariza Letícia — Canaã dos Carajás/PA.</b></p>
         <p>O endereço exato e as orientações para visita são passados pela corretora no WhatsApp.</p>
+        <div class="mapa">
+          <iframe title="Mapa da localização — Mariza Letícia, Canaã dos Carajás, PA" src="https://www.openstreetmap.org/export/embed.html?bbox=-49.8744%2C-6.5154%2C-49.8024%2C-6.4794&amp;layer=mapnik&amp;marker=-6.4974%2C-49.8384" loading="lazy"></iframe>
+        </div>
       </section>
     </div>
     <div>
@@ -262,43 +372,6 @@
 </footer>
 <script>
 (function(){
-  var trilha=document.getElementById('trilha');
-  var slides=trilha.children.length;
-  var contador=document.getElementById('contador');
-  var pontos=document.getElementById('pontos');
-  var atual=0,i,btn;
-  function largura(){return trilha.clientWidth;}
-  function irPara(n){
-    atual=(n+slides)%slides;
-    trilha.scrollTo({left:atual*largura(),behavior:'smooth'});
-    atualizar();
-  }
-  function atualizar(){
-    contador.textContent='Foto '+(atual+1)+' de '+slides;
-    var ps=pontos.children;
-    for(var j=0;j<ps.length;j++){ps[j].className=(j===atual?'ativo':'');}
-    document.getElementById('btnAnt').style.display=slides>1?'flex':'none';
-    document.getElementById('btnProx').style.display=slides>1?'flex':'none';
-    pontos.style.display=slides>1?'flex':'none';
-  }
-  for(i=0;i<slides;i++){
-    btn=document.createElement('button');
-    btn.type='button';
-    btn.setAttribute('aria-label','Ir para a foto '+(i+1));
-    (function(n){btn.addEventListener('click',function(){irPara(n);});})(i);
-    pontos.appendChild(btn);
-  }
-  document.getElementById('btnAnt').addEventListener('click',function(){irPara(atual-1);});
-  document.getElementById('btnProx').addEventListener('click',function(){irPara(atual+1);});
-  var t;
-  trilha.addEventListener('scroll',function(){
-    clearTimeout(t);
-    t=setTimeout(function(){
-      var n=Math.round(trilha.scrollLeft/largura());
-      if(n!==atual){atual=Math.max(0,Math.min(slides-1,n));atualizar();}
-    },80);
-  });
-  atualizar();
   var copiar=document.getElementById('btnCopiar');
   copiar.addEventListener('click',function(){
     var url='https://agazetadiaria.com.br/imovel-lote-12x30-mariza-leticia.html';
@@ -326,41 +399,88 @@
   }).join('');
 })();
 </script>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada do imóvel">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Slide de fotos do imóvel">
   <figure>
-    <img id="lbImg" src="" alt="" />
+    <img class="lb-foto" id="lbImg" src="" alt="" />
     <figcaption class="lb-contador" id="lbContador"></figcaption>
   </figure>
-  <button type="button" class="lb-btn lb-fechar" id="lbFechar" aria-label="Fechar foto ampliada">×</button>
-  <button type="button" class="lb-btn lb-ant" id="lbAnt" aria-label="Foto anterior">‹</button>
-  <button type="button" class="lb-btn lb-prox" id="lbProx" aria-label="Próxima foto">›</button>
+  <div class="lb-miniaturas" id="lbMiniaturas" aria-label="Miniaturas do slide"></div>
+  <button type="button" class="lb-btn lb-fechar" id="lbFechar" aria-label="Fechar slide">×</button>
+  <button type="button" class="chev-nav ant lb-ant" id="lbAnt" aria-label="Foto anterior"><span class="chev" aria-hidden="true"><svg viewBox="0 0 54 82" focusable="false" aria-hidden="true"><path d="M13 9 L41 41 L13 73"/></svg><span class="num" id="lbNumAnt">01</span></span><span class="pilula">Anterior</span></button>
+  <button type="button" class="chev-nav prox lb-prox" id="lbProx" aria-label="Próxima foto"><span class="pilula">Próxima</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 54 82" focusable="false" aria-hidden="true"><path d="M13 9 L41 41 L13 73"/></svg><span class="num" id="lbNumProx">01</span></span></button>
 </div>
 <script>
-/* LIGHTBOX — clicar numa foto da galeria abre o slide ampliado na própria
-   página (padrão da ficha de referência): foto grande, anterior/próxima,
-   fechar no X, no fundo ou no Esc. Nada sai do portal. */
+/* GALERIA + SLIDE — foto principal com miniaturas; clicar na foto abre o
+   slide em tela cheia (setas, contador, miniaturas, teclado). Tudo dentro
+   da própria página, sem sair do portal. (Modelo da página de teste.) */
 (function(){
+  var FOTOS=[
+    {src:'assets/imoveis/03-lote-12x30-mariza-leticia.jpg',alt:'Cartão informativo do lote de 12 por 30 metros no bairro Mariza Letícia; anúncio original sem foto do lote.'}
+  ];
+  var principal=document.getElementById('fotoPrincipal');
+  var contador=document.getElementById('contador');
+  var miniaturas=document.getElementById('miniaturas');
   var lb=document.getElementById('lightbox');
   var lbImg=document.getElementById('lbImg');
   var lbContador=document.getElementById('lbContador');
-  var btnAnt=document.getElementById('lbAnt');
-  var btnProx=document.getElementById('lbProx');
-  var figs=document.querySelectorAll('#trilha figure img');
-  var fotos=[],i;
-  for(i=0;i<figs.length;i++){fotos.push({src:figs[i].getAttribute('src'),alt:figs[i].getAttribute('alt')||''});}
-  var atual=0;
-  function mostrar(n){
-    if(!fotos.length)return;
-    atual=(n+fotos.length)%fotos.length;
-    lbImg.src=fotos[atual].src;
-    lbImg.alt=fotos[atual].alt;
-    lbContador.textContent='Foto '+(atual+1)+' de '+fotos.length;
-    var multi=fotos.length>1;
-    btnAnt.style.display=multi?'flex':'none';
-    btnProx.style.display=multi?'flex':'none';
+  var lbMiniaturas=document.getElementById('lbMiniaturas');
+  var numAnt=document.getElementById('numAnt');
+  var numProx=document.getElementById('numProx');
+  var lbNumAnt=document.getElementById('lbNumAnt');
+  var lbNumProx=document.getElementById('lbNumProx');
+  var atual=0,i;
+
+  function dois(n){return (n<10?'0':'')+n;}
+  function atualizarNums(){
+    var a=dois(((atual-1+FOTOS.length)%FOTOS.length)+1);
+    var p=dois(((atual+1)%FOTOS.length)+1);
+    numAnt.textContent=a; lbNumAnt.textContent=a;
+    numProx.textContent=p; lbNumProx.textContent=p;
   }
-  function abrir(n){
-    mostrar(n);
+
+  function marcarAtivo(container,n){
+    var bs=container.children;
+    for(var j=0;j<bs.length;j++){bs[j].className=(j===n?'ativo':'');}
+    if(bs[n]&&bs[n].scrollIntoView){bs[n].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+  }
+  function mostrar(n){
+    atual=(n+FOTOS.length)%FOTOS.length;
+    atualizarNums();
+    principal.src=FOTOS[atual].src;
+    principal.alt=FOTOS[atual].alt;
+    contador.textContent=(atual+1)+' / '+FOTOS.length;
+    marcarAtivo(miniaturas,atual);
+    if(lb.classList.contains('aberto')){
+      lbImg.src=FOTOS[atual].src;
+      lbImg.alt=FOTOS[atual].alt;
+      lbContador.textContent=(atual+1)+' / '+FOTOS.length;
+      marcarAtivo(lbMiniaturas,atual);
+    }
+  }
+  function montarMiniaturas(container){
+    FOTOS.forEach(function(f,n){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Ver foto '+(n+1));
+      var im=document.createElement('img');
+      im.src=f.src; im.alt=''; im.loading='lazy';
+      b.appendChild(im);
+      b.addEventListener('click',function(){mostrar(n);});
+      container.appendChild(b);
+    });
+  }
+  montarMiniaturas(miniaturas);
+  montarMiniaturas(lbMiniaturas);
+
+  document.getElementById('btnAnt').addEventListener('click',function(){mostrar(atual-1);});
+  document.getElementById('btnProx').addEventListener('click',function(){mostrar(atual+1);});
+
+  function abrir(){
+    atualizarNums();
+    lbImg.src=FOTOS[atual].src;
+    lbImg.alt=FOTOS[atual].alt;
+    lbContador.textContent=(atual+1)+' / '+FOTOS.length;
+    marcarAtivo(lbMiniaturas,atual);
     lb.classList.add('aberto');
     document.body.style.overflow='hidden';
   }
@@ -368,15 +488,10 @@
     lb.classList.remove('aberto');
     document.body.style.overflow='';
   }
-  for(i=0;i<figs.length;i++){
-    (function(n){
-      figs[n].addEventListener('click',function(){abrir(n);});
-      figs[n].setAttribute('title','Clique para ampliar');
-    })(i);
-  }
+  principal.addEventListener('click',abrir);
   document.getElementById('lbFechar').addEventListener('click',fechar);
-  btnAnt.addEventListener('click',function(){mostrar(atual-1);});
-  btnProx.addEventListener('click',function(){mostrar(atual+1);});
+  document.getElementById('lbAnt').addEventListener('click',function(){mostrar(atual-1);});
+  document.getElementById('lbProx').addEventListener('click',function(){mostrar(atual+1);});
   lb.addEventListener('click',function(e){if(e.target===lb){fechar();}});
   document.addEventListener('keydown',function(e){
     if(!lb.classList.contains('aberto'))return;
@@ -384,6 +499,58 @@
     else if(e.key==='ArrowLeft'){mostrar(atual-1);}
     else if(e.key==='ArrowRight'){mostrar(atual+1);}
   });
+  if(FOTOS.length<2){
+    /* Ficha com uma foto só: sem setas nem faixa de miniaturas. */
+    document.getElementById('btnAnt').style.display='none';
+    document.getElementById('btnProx').style.display='none';
+    document.getElementById('lbAnt').style.display='none';
+    document.getElementById('lbProx').style.display='none';
+    miniaturas.style.display='none';
+    lbMiniaturas.style.display='none';
+  }
+  mostrar(0);
+})();
+
+/* BLOCO DE PERGUNTAS — cartões selecionáveis; os dois botões montam a
+   mensagem com as perguntas marcadas e abrem o WhatsApp da corretora. */
+(function(){
+  var TITULO='Lote 12 x 30 m — Mariza Letícia';
+  var COD='Imóvel nº 003 — ';
+  var WA='5594992684849';
+  var cartoes=document.querySelectorAll('#gradePerguntas .cartao');
+  var contador=document.getElementById('contadorPerg');
+  var btnWa=document.getElementById('btnPergWa');
+  var btnEnviar=document.getElementById('btnPergEnviar');
+  function selecionadas(){
+    var lista=[];
+    cartoes.forEach(function(c){
+      if(c.classList.contains('sel')){lista.push(c.getAttribute('data-pergunta'));}
+    });
+    return lista;
+  }
+  function atualizar(){
+    var lista=selecionadas();
+    if(lista.length===0){contador.textContent='Nenhuma pergunta selecionada';}
+    else if(lista.length===1){contador.textContent='1 pergunta selecionada';}
+    else{contador.textContent=lista.length+' perguntas selecionadas';}
+    var msg;
+    if(lista.length===0){
+      msg=COD+'Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e quero mais informações.';
+    }else{
+      msg=COD+'Olá! Vi o imóvel "'+TITULO+'" no portal A Gazeta Diária e tenho estas dúvidas:\n'+lista.map(function(p){return '- '+p;}).join('\n');
+    }
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    btnWa.href=url;
+    btnEnviar.href=url;
+  }
+  cartoes.forEach(function(c){
+    c.addEventListener('click',function(){
+      c.classList.toggle('sel');
+      c.setAttribute('aria-checked',c.classList.contains('sel')?'true':'false');
+      atualizar();
+    });
+  });
+  atualizar();
 })();
 </script>
 </body>
