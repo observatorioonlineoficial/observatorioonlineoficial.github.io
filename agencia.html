@@ -336,6 +336,7 @@
     <h2>Pronto para aparecer onde a cidade lê?</h2>
     <p>Chame no WhatsApp oficial e receba a proposta do serviço que combina com o seu negócio.</p>
     <a class="cta" href="https://wa.me/5522992471377?text=Ol%C3%A1!%20Quero%20uma%20proposta%20da%20ag%C3%AAncia%20ProduzAI." target="_blank" rel="noopener" data-track="agencia-whatsapp-rodape">Chamar no WhatsApp — (22) 99247-1377</a>
+    <button class="cta" type="button" onclick="compartilhar()" data-track="agencia-compartilhar" style="margin-left:10px;cursor:pointer">Compartilhar esta página</button>
   </section>
 
 </main>
@@ -350,5 +351,53 @@
   </div>
 </footer>
 
+
+<script>
+// TAG DE RASTREABILIDADE v1 (28/12/2026, ordem do dono): cada
+// compartilhamento gera um token curto e unico, gravado no LINK
+// (nunca na pessoa - so agregados, regra LGPD da casa). A abertura
+// de uma pagina com &t= dispara obs_reentrada no GA4, e o novo
+// compartilhamento a partir dela carrega &tp=<token-pai>: cascata.
+function obsNovoToken(){
+  return Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,5);
+}
+function obsTokenPai(){
+  try{var q=new URLSearchParams(window.location.search);return q.get('tp')||q.get('t')||'';}catch(e){return '';}
+}
+var OBS_TOKEN_ATUAL='';
+function urlMarcada(canal){
+  var base=window.location.href.split('#')[0].split('?')[0];
+  var camp='agencia';
+  OBS_TOKEN_ATUAL=obsNovoToken();
+  var u=base+'?utm_source='+canal+'&utm_medium=compartilhamento&utm_campaign='+camp+'&t='+OBS_TOKEN_ATUAL;
+  var pai=obsTokenPai();
+  if(pai){u+='&tp='+encodeURIComponent(pai);}
+  return u;
+}
+function compartilhar(){
+  var d={title:document.title,url:urlMarcada('portal')};
+  try{
+    if(typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      var p={slug:slug,canal:'portal',token:OBS_TOKEN_ATUAL};
+      var pai2=obsTokenPai();
+      if(pai2){p.token_pai=pai2;}
+      gtag('event','obs_compartilhamento',p);
+    }
+  }catch(e){}
+  if(navigator.share){navigator.share(d).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(d.url);alert('Link copiado: '+d.url);}
+}
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    var t=q.get('t');
+    if(t&&typeof gtag==='function'){
+      var slug=window.location.pathname.split('/').pop().replace(/\.html$/,'');
+      gtag('event','obs_reentrada',{slug:slug,token:t});
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
