@@ -18088,7 +18088,6 @@
 <script>
 (function(){var b=document.getElementById('btnVoltarTopo');if(!b){return;}function v(){b.style.display=(window.scrollY>300)?'inline-flex':'none';}window.addEventListener('scroll',v,{passive:true});v();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
 </script>
-
 <!-- AGENTE FLUTUANTE DA AGENCIA (implantada 29/12/2026 por ordem do dono) -->
 
 <style>
@@ -18143,141 +18142,6 @@
     </div>
 <script>
 /* ---------- Agente flutuante ---------- */
-      #agent {
-        position: fixed;
-        right: 14px;
-        bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        height: 46vh;
-        z-index: 9999;
-        cursor: pointer;
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-        -webkit-tap-highlight-color: transparent;
-        outline: none;
-      }
-      #agent:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 8px; }
-      #agent video {
-        height: 100%;
-        width: auto;
-        display: block;
-        pointer-events: none;
-      }
-      #agentClose {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        width: 38px;
-        height: 38px;
-        min-height: 38px;
-        border: 0;
-        border-radius: 50%;
-        background: rgba(8, 16, 40, .55);
-        color: #fff;
-        font-size: 20px;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        z-index: 2;
-        padding: 0;
-      }
-      #agentClose:hover { background: rgba(8, 16, 40, .8); }
-    </style>
-  </head>
-  <body>
-
-    <div class="testbar">Página de teste — agente flutuante do portal</div>
-
-    <header class="masthead">
-      <h1 class="name">A GAZETA <span class="red">DIÁRIA</span></h1>
-      <p class="tagline">Primeiro a verdade, e a clareza. A elegância é consequência.</p>
-      <div class="rule" aria-hidden="true"></div>
-    </header>
-
-    <nav class="sections" aria-label="Editorias">
-      <ul>
-        <li class="active">Início</li>
-        <li>Canaã dos Carajás</li>
-        <li>Região</li>
-        <li>Política</li>
-        <li>Economia</li>
-        <li>Saúde</li>
-        <li>Esporte</li>
-        <li>Brasil</li>
-      </ul>
-    </nav>
-
-    <main>
-      <article class="featured">
-        <span class="cat">Canaã dos Carajás</span>
-        <h2>Edição do dia reúne os principais assuntos da cidade e da região</h2>
-        <p>Manchete de exemplo da página de teste: aqui entra o texto de abertura da matéria principal do portal, com o resumo do fato e o convite para o leitor continuar acompanhando a cobertura completa ao longo do dia.</p>
-      </article>
-
-      <div class="grid" id="grid"></div>
-    </main>
-
-    <footer>
-      <strong>A GAZETA <span class="red">DIÁRIA</span></strong><br />
-      Página de teste da agente flutuante — conteúdo de exemplo.
-    </footer>
-
-    <!-- Agente flutuante: vídeo transparente, arrastável, clique abre a agência -->
-    <div id="agent" role="button" tabindex="0" aria-label="Agente da agência — toque para abrir a página da agência">
-      <button id="agentClose" type="button" aria-label="Fechar agente">&times;</button>
-      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-cena1.webm" autoplay loop playsinline preload="auto"></video>
-    </div>
-
-    <script>
-      /* ---------- Cards de notícias de exemplo ---------- */
-      var noticias = [
-        ["Canaã dos Carajás", "Feira do produtor movimenta o fim de semana no bairro", "Produtores da região expõem hortaliças, queijos e artesanato. A feira é ponto de encontro das famílias e fortalece a economia local."],
-        ["Região", "Estrada que liga municípios da região recebe manutenção", "Equipes trabalham na recuperação de trechos e na sinalização da via. Motoristas devem redobrar a atenção nos pontos em obra."],
-        ["Política", "Câmara discute projetos em sessão ordinária da semana", "Vereadores analisam propostas nas áreas de saúde, educação e infraestrutura. A pauta completa está disponível para consulta pública."],
-        ["Economia", "Comércio local se prepara para o período de maior movimento", "Lojistas reforçam estoques e equipes de atendimento. A expectativa do setor é de crescimento nas vendas nas próximas semanas."],
-        ["Saúde", "Unidades de saúde ampliam horário de atendimento", "A medida busca reduzir filas e facilitar o acesso da população. Confira os horários e os serviços disponíveis em cada unidade."],
-        ["Esporte", "Time da cidade estreia com vitória no campeonato regional", "A equipe venceu a partida de abertura diante da torcida. O próximo jogo acontece no fim de semana, fora de casa."],
-        ["Brasil", "Tema nacional repercute e entra na pauta do dia", "Assunto em destaque nos principais veículos do país também interessa ao leitor da região. Entenda os pontos principais."],
-        ["Agro", "Produtores rurais acompanham calendário da safra", "O período de plantio mobiliza trabalhadores e fornecedores. Técnicos orientam sobre manejo e previsão do tempo."],
-        ["Infraestrutura", "Bairros recebem nova etapa de pavimentação", "As obras avançam por etapas e incluem drenagem e calçadas. Moradores comemoram a melhoria no acesso às ruas."],
-        ["Educação", "Escolas da rede municipal iniciam novo ciclo de atividades", "Projetos de leitura e esporte fazem parte da programação do semestre. Pais podem acompanhar o calendário nas secretarias."],
-        ["Cultura", "Programação cultural reúne música e teatro na praça", "Artistas locais se apresentam em evento gratuito e aberto ao público. A agenda do mês traz atrações para todas as idades."],
-        ["Canaã dos Carajás", "Mutirão de serviços atende moradores em vários bairros", "Documentos, orientações e atendimentos gratuitos foram oferecidos durante a ação. Novas datas serão divulgadas em breve."],
-        ["Região", "Parauapebas e Marabá entram no roteiro da cobertura", "A redação acompanha os assuntos que ligam as cidades do sudeste do Pará, do minério ao comércio, com atualização diária."],
-        ["Política", "Audiência pública debate orçamento do próximo ano", "A população pode participar e apresentar sugestões. As propostas recebidas entram na análise das comissões da Casa."],
-        ["Economia", "Vagas de emprego abertas na região: veja como se candidatar", "Empresas de vários setores anunciam oportunidades. Os interessados devem observar prazos e requisitos de cada vaga."],
-        ["Saúde", "Campanha de vacinação segue nas unidades do município", "A imunização está disponível para os públicos definidos no calendário. Leve documento e cartão de vacinação."],
-        ["Esporte", "Atletas da região se destacam em competição estadual", "A delegação voltou com medalhas e boas marcas. O resultado anima a preparação para as próximas etapas do calendário."],
-        ["Brasil", "Economia nacional em pauta: o que muda para o bolso", "Especialistas explicam os efeitos das medidas recentes no dia a dia das famílias e no comércio das pequenas cidades."],
-        ["Agro", "Feira agropecuária anuncia data e programação", "Exposição de animais, leilões e palestras técnicas fazem parte do evento, um dos mais tradicionais do calendário regional."],
-        ["Infraestrutura", "Iluminação pública ganha reforço em avenidas da cidade", "A troca por lâmpadas mais eficientes melhora a visibilidade e a segurança de motoristas e pedestres no período noturno."],
-        ["Educação", "Biblioteca municipal lança clube de leitura para jovens", "Encontros semanais discutem obras de autores brasileiros. A participação é gratuita e as inscrições já estão abertas."],
-        ["Cultura", "Coral e grupos folclóricos preparam apresentação especial", "O espetáculo reúne gerações de artistas da cidade e celebra as tradições da região em uma noite de festa."],
-        ["Canaã dos Carajás", "Praça reformada vira ponto de encontro das famílias", "Com nova iluminação e espaço para as crianças, o local recebe moradores no fim da tarde e nos fins de semana."],
-        ["Região", "Rio da região entra no monitoramento do período chuvoso", "Equipes acompanham o nível das águas e orientam comunidades ribeirinhas sobre cuidados durante as chuvas."]
-      ];
-
-      var grid = document.getElementById('grid');
-      noticias.forEach(function (n) {
-        var card = document.createElement('article');
-        card.className = 'card';
-        var cat = document.createElement('span');
-        cat.className = 'cat';
-        cat.textContent = n[0];
-        var h = document.createElement('h3');
-        h.textContent = n[1];
-        var p = document.createElement('p');
-        p.textContent = n[2];
-        card.appendChild(cat);
-        card.appendChild(h);
-        card.appendChild(p);
-        grid.appendChild(card);
-      });
-
-      /* ---------- Agente flutuante ---------- */
       var agent = document.getElementById('agent');
       var video = document.getElementById('agentVideo');
       var closeBtn = document.getElementById('agentClose');
@@ -18400,6 +18264,7 @@
           agent.style.top = top + 'px';
         }
       });
+    
 </script>
 
 </body>
