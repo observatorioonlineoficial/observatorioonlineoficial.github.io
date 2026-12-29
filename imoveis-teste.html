@@ -192,6 +192,13 @@
   .f-in p{margin:6px 0 0;font-size:.92rem;line-height:1.55;max-width:760px}
   .f-in a{color:#fff}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+.localizacao .mapa-leaflet{height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px;z-index:0}
+.btn-rota{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#2E6BE6;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn-rota:active{transform:scale(.98)}
+.rota-info{margin-top:10px;font-weight:600;color:var(--navy)}
+</style>
 </head>
 <body>
 <header class="topo">
@@ -280,9 +287,9 @@
     <h2>Localização</h2>
     <p class="endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Endereço de demonstração — Canaã dos Carajás, PA</p>
     <p class="codigo">Código do imóvel: TESTE-001</p>
-    <div class="mapa">
-      <iframe title="Mapa da localização do imóvel em teste — Canaã dos Carajás, PA" src="https://www.openstreetmap.org/export/embed.html?bbox=-49.8744%2C-6.5154%2C-49.8024%2C-6.4794&amp;layer=mapnik&amp;marker=-6.4974%2C-49.8384" loading="lazy"></iframe>
-    </div>
+    <div id="mapaRota" class="mapa-leaflet" role="img" aria-label="Mapa interativo da localização do imóvel"></div>
+    <button type="button" class="btn-rota" id="btnRota">Como chegar</button>
+    <p class="rota-info" id="rotaInfo" aria-live="polite"></p>
   </section>
     </div>
 
@@ -507,6 +514,40 @@
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
     });
   }
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var destino = [-6.4974, -49.8384];
+  var mapa = L.map('mapaRota').setView(destino, 15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(mapa);
+  L.marker(destino).addTo(mapa).bindPopup('Imóvel').openPopup();
+  var linha = null, marcaEu = null;
+  var info = document.getElementById('rotaInfo');
+  document.getElementById('btnRota').addEventListener('click', function(){
+    if(!navigator.geolocation){ info.textContent = 'Seu aparelho não informou a localização. O mapa segue mostrando onde fica o imóvel.'; return; }
+    info.textContent = 'Buscando sua localização…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var eu = [pos.coords.latitude, pos.coords.longitude];
+      if(marcaEu) mapa.removeLayer(marcaEu);
+      marcaEu = L.marker(eu).addTo(mapa).bindPopup('Você está aqui');
+      var url = 'https://router.project-osrm.org/route/v1/driving/' + eu[1] + ',' + eu[0] + ';' + destino[1] + ',' + destino[0] + '?overview=full&geometries=geojson';
+      fetch(url).then(function(r){ return r.json(); }).then(function(d){
+        if(!d.routes || !d.routes.length){ info.textContent = 'Não consegui traçar a rota agora. Tente de novo em instantes.'; return; }
+        var rota = d.routes[0];
+        var pts = rota.geometry.coordinates.map(function(c){ return [c[1], c[0]]; });
+        if(linha) mapa.removeLayer(linha);
+        linha = L.polyline(pts, {color: '#2E6BE6', weight: 5}).addTo(mapa);
+        mapa.fitBounds(linha.getBounds(), {padding: [30, 30]});
+        var km = (rota.distance/1000).toFixed(1).replace('.', ',');
+        var min = Math.max(1, Math.round(rota.duration/60));
+        info.textContent = 'Distância: ' + km + ' km · cerca de ' + min + ' min de carro até o imóvel.';
+      }).catch(function(){ info.textContent = 'Não consegui traçar a rota agora. Tente de novo em instantes.'; });
+    }, function(){
+      info.textContent = 'Para traçar a rota, ative a localização do seu aparelho. O mapa segue mostrando onde fica o imóvel.';
+    }, {enableHighAccuracy: true, timeout: 12000});
+  });
 })();
 </script>
 </body>
