@@ -53,6 +53,10 @@
   .heroi{padding:42px 0 30px;text-align:left}
   .logo-box{display:inline-block;background:var(--branco);border-radius:12px;padding:14px 20px;margin-bottom:22px}
   .logo-box img{display:block;max-width:300px;width:100%;height:auto}
+  .logo-box video{display:block;max-width:300px;width:100%;height:auto;border-radius:8px;background:#000}
+  .avatar-box{text-align:center;margin:36px 0 8px}
+  .avatar-box p{max-width:720px;margin:0 auto 16px}
+  .avatar-box video{width:100%;max-width:340px;height:auto;border-radius:14px;background:#000}
   .heroi h1{font-size:2.1rem;line-height:1.15;margin-bottom:6px}
   .heroi h1 .destaque{color:var(--vermelho)}
   .heroi .sub{font-size:1.12rem;color:var(--cinza);max-width:760px;margin-bottom:10px}
@@ -96,6 +100,7 @@
   footer{border-top:1px solid var(--borda);margin-top:26px;padding:20px 0 30px;color:var(--cinza);font-size:.9rem;text-align:center}
   footer .logo-box{padding:10px 16px;margin-bottom:12px}
   footer .logo-box img{max-width:220px}
+  footer .logo-box video{max-width:220px}
   @media (max-width:560px){
     .heroi h1{font-size:1.6rem}
     .topo-in{justify-content:center;text-align:center}
@@ -115,13 +120,19 @@
 
   <section class="heroi">
     <div class="logo-box">
-      <img src="assets/logo-produzai.jpg" alt="ProduzAI" width="230" height="230" />
+      <video autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/logo-produzai-animacao.mp4" type="video/mp4" /></video>
     </div>
     <h1>Agência de publicidade do portal<br /><span class="destaque">ProduzAI</span></h1>
     <p class="sub">O portal A Gazeta Diária usa todos os dias os formatos que você vê aqui — anúncio, vídeo com avatar, canal próprio e TV. Agora ele vende esses mesmos serviços para o seu negócio, dentro do próprio portal.</p>
     <p>A ProduzAI é a agência do portal: ela monta e cuida da publicidade do seu negócio onde a cidade já está — lendo as notícias da região.</p>
     <a class="cta" href="https://wa.me/5522992471377?text=Ol%C3%A1!%20Quero%20conhecer%20os%20servi%C3%A7os%20da%20ag%C3%AAncia%20ProduzAI." target="_blank" rel="noopener" data-track="agencia-whatsapp-topo">Falar no WhatsApp — (22) 99247-1377</a>
     <a class="cta secundario" href="#servicos" data-track="agencia-ver-servicos">Ver os serviços</a>
+  </section>
+
+  <section class="avatar-box">
+    <h2>Será que eu sou IA? Será que eu não sou?</h2>
+    <p>Ela é uma influencer criada por inteligência artificial — e vende qualquer coisa. Enquanto você perde horas tentando gravar um vídeo, ela já entregou quatro campanhas em menos de uma hora. É essa a percepção que um avatar da ProduzAI entrega para o seu negócio: apresentar, atender e vender por você.</p>
+    <video controls preload="metadata" playsinline poster="assets/morena-influencer-ia.jpg" data-track="agencia-video-avatar"><source src="assets/morena-influencer-ia.mp4" type="video/mp4" /></video>
   </section>
 
   <section class="secao" id="servicos">
@@ -311,7 +322,7 @@
 <footer>
   <div class="wrap">
     <div class="logo-box">
-      <img src="assets/logo-produzai.jpg" alt="ProduzAI" width="230" height="230" />
+      <video autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/logo-produzai-animacao.mp4" type="video/mp4" /></video>
     </div>
     <div>ProduzAI — agência de publicidade do portal A Gazeta Diária · Observatório Online</div>
     <div>agazetadiaria.com.br · WhatsApp (22) 99247-1377</div>
