@@ -236,6 +236,47 @@
 
 <div style="text-align:center;margin:26px 0 6px">
   <button type="button" onclick="compartilhar()" data-track="imoveis-compartilhar" style="background:#081028;color:#fff;border:2px solid #E02028;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:Arial,Helvetica,sans-serif">Compartilhar esta página</button>
+
+<style>
+.sharepop{display:none;gap:9px;grid-template-columns:repeat(3,1fr);max-width:640px;margin:14px auto 4px;padding:4px}
+.sharepop.show{display:grid}
+.sharepop a{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 6px;border-radius:10px;color:#fff;font:700 15px Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+.sharepop a:hover{filter:brightness(1.12)}
+.sp-wa{background:#22c064}.sp-tg{background:#229ed9}.sp-fb{background:#1877f2}.sp-x{background:#000}
+.sp-bs{background:#0285ff}.sp-in{background:#0a66c2}.sp-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sp-yt{background:#ff0000}.sp-tt{background:#000}.sp-ml{background:#5b6b7a}
+@media(max-width:560px){.sharepop{grid-template-columns:repeat(2,1fr)}}
+</style><div class="sharepop" id="sharepop"><a class="sp-wa" href="#" onclick="return spAbrir('whatsapp',event)">WhatsApp</a><a class="sp-tg" href="#" onclick="return spAbrir('telegram',event)">Telegram</a><a class="sp-fb" href="#" onclick="return spAbrir('facebook',event)">Facebook</a><a class="sp-x" href="#" onclick="return spAbrir('x',event)">X</a><a class="sp-bs" href="#" onclick="return spAbrir('bluesky',event)">Bluesky</a><a class="sp-in" href="#" onclick="return spAbrir('linkedin',event)">LinkedIn</a><a class="sp-ig" href="#" onclick="return spAbrir('instagram',event)">Instagram</a><a class="sp-yt" href="#" onclick="return spAbrir('youtube',event)">YouTube</a><a class="sp-tt" href="#" onclick="return spAbrir('tiktok',event)">TikTok</a><a class="sp-ml" href="#" onclick="return spAbrir('email',event)">E-mail</a></div>
+<script>
+var SHARE_TITULO='Imóveis em Canaã dos Carajás — A Gazeta Diária';
+function spUrl(canal){
+  return urlMarcada(canal);
+}
+function spAbrir(canal, ev){
+  if(ev) ev.preventDefault();
+  var u=spUrl(canal);
+  var t=encodeURIComponent(SHARE_TITULO+' '+u);
+  var ue=encodeURIComponent(u);
+  var dest='';
+  if(canal==='whatsapp') dest='https://wa.me/?text='+t;
+  else if(canal==='telegram') dest='https://t.me/share/url?url='+ue+'&text='+encodeURIComponent(SHARE_TITULO);
+  else if(canal==='facebook') dest='https://www.facebook.com/sharer/sharer.php?u='+ue;
+  else if(canal==='x') dest='https://twitter.com/intent/tweet?url='+ue+'&text='+encodeURIComponent(SHARE_TITULO);
+  else if(canal==='bluesky') dest='https://bsky.app/intent/compose?text='+t;
+  else if(canal==='linkedin') dest='https://www.linkedin.com/sharing/share-offsite/?url='+ue;
+  else if(canal==='email') dest='mailto:?subject='+encodeURIComponent(SHARE_TITULO)+'&body='+t;
+  else {
+    if(navigator.clipboard){navigator.clipboard.writeText(u); alert('Link copiado para colar no '+canal+': '+u);}
+    return false;
+  }
+  window.open(dest,'_blank','noopener,width=640,height=560');
+  return false;
+}
+function compartilhar(){
+  var p=document.getElementById('sharepop');
+  if(p){ p.classList.toggle('show'); if(p.classList.contains('show')) p.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+}
+</script>
 </div>
 </main>
 <footer>
