@@ -19323,9 +19323,13 @@
          de fechar, que fecha em silencio). So marca como falado DEPOIS de
          confirmar que esta tocando desmutada; se o navegador barrar o play
          com som, NAO marca, NAO desarma e o proximo gesto tenta de novo.
-         Terminou de falar, volta ao loop mudo. Sem botao de ouvir. */
+         Terminou de falar, ela PARA e fica quietinha congelada na tela:
+         pausada, sem loop, sem som e SEM retorno (ordem taxativa do dono,
+         30/12/2026 ~11:20: "nao precisa desse retorno em loop; ela esta
+         retornando no loop"). Sem botao de ouvir. */
       var jaFalou = false;
       var tentandoFalar = false;
+      var parouAposFala = false;
       function loopMudo() {
         video.muted = true;
         video.loop = true;
@@ -19356,10 +19360,24 @@
         if (p && typeof p.then === 'function') { p.then(sucesso, falha); }
         else { setTimeout(sucesso, 0); }
       }
+      function pararAposFala() {
+        /* MUDINHA-PARADA-APOS-FALA-2026-12-30 — terminou de falar, ela PARA
+           e fica quietinha na tela: pausada e congelada no quadro inicial
+           limpo (pose neutra, sorriso, mao no bolso), SEM loop, SEM som e
+           SEM retorno. Nenhum caminho religia o movimento depois da fala:
+           gesto novo nao fala de novo (jaFalou trava falarUmaVez) nem volta
+           a gesticular; nao existe timer de retorno. Ela so sai da tela no
+           botao de fechar (x) ou abre a agencia no clique. */
+        parouAposFala = true;
+        video.loop = false;
+        try { video.pause(); } catch (err) {}
+        try { video.currentTime = 0.1; } catch (err) {}
+      }
       video.addEventListener('ended', function () {
         /* so a fala COM SOM chega aqui (o loop mudo nao dispara 'ended'):
-           terminou de falar, volta ao loop mudo e quieto */
-        if (jaFalou && !video.muted) { loopMudo(); }
+           terminou de falar -> PARA e fica quietinha (pararAposFala);
+           NUNCA volta ao loop mudo depois da fala */
+        if (jaFalou) { pararAposFala(); }
       });
       function aoPrimeiroToque(e) {
         if (e && e.target && closeBtn.contains(e.target)) {
@@ -19382,7 +19400,7 @@
       }
       /* leitura de estado para conferencia externa (nao altera o comportamento) */
       window.__mudinhaEstado = function () {
-        return { jaFalou: jaFalou, tentandoFalar: tentandoFalar, muted: video.muted, paused: video.paused, currentTime: video.currentTime };
+        return { jaFalou: jaFalou, tentandoFalar: tentandoFalar, parouAposFala: parouAposFala, versao: 'MUDINHA-PARADA-APOS-FALA-2026-12-30', muted: video.muted, paused: video.paused, loop: video.loop, currentTime: video.currentTime };
       };
       /* abertura: so o loop mudo, sem tentar falar — a fala com som fica
          reservada para o primeiro gesto do visitante na pagina */
