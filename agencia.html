@@ -116,9 +116,41 @@
 
   <section class="heroi">
     <div style="display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px">
-      <video id="video-logo-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/produzai-logo-animacao-2026-12-30.mp4" type="video/mp4" /></video>
+      <div style="position:relative;width:100%;max-width:340px"><video id="video-logo-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca" style="display:block;cursor:pointer"><source src="assets/produzai-logo-animacao-2026-12-30.mp4" type="video/mp4" /></video><button type="button" id="dica-som-logo" aria-label="Ouvir o som da logomarca ProduzAI" style="position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(8,16,40,.85);color:#fff;border:1px solid #22315f;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Toque para ouvir o som</span></button></div>
       <video id="video-laura-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/laura-apresentacao-produzai.jpg" data-track="agencia-video-laura-produzai" aria-label="Laura apresentando a ProduzAI"><source src="assets/laura-apresentacao-produzai.mp4" type="video/mp4" /></video>
     </div>
+    <script>
+    (function(){
+      var v=document.getElementById('video-logo-produzai');
+      var dica=document.getElementById('dica-som-logo');
+      if(!v){return;}
+      var comSom=false;
+      function tocarComSom(){
+        comSom=true;
+        try{
+          v.loop=false;
+          v.muted=false;
+          v.volume=1;
+          v.currentTime=0;
+          var p=v.play();
+          if(p&&p.catch){p.catch(function(){});}
+        }catch(e){}
+        if(dica){dica.style.display='none';}
+      }
+      v.addEventListener('click',tocarComSom);
+      if(dica){dica.addEventListener('click',tocarComSom);}
+      v.addEventListener('ended',function(){
+        if(!comSom){return;}
+        comSom=false;
+        try{
+          v.muted=true;
+          v.loop=true;
+          var p2=v.play();
+          if(p2&&p2.catch){p2.catch(function(){});}
+        }catch(e){}
+      });
+    })();
+    </script>
     <script>
     (function(){
       var v=document.getElementById('video-laura-produzai');
