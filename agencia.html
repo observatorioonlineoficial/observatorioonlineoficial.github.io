@@ -116,7 +116,7 @@
 
   <section class="heroi">
     <div style="display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px">
-      <video controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/logo-produzai-animacao.mp4" type="video/mp4" /></video>
+      <video id="video-logo-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/produzai-logo-animacao-2026-12-30.mp4" type="video/mp4" /></video>
       <video id="video-laura-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/laura-apresentacao-produzai.jpg" data-track="agencia-video-laura-produzai" aria-label="Laura apresentando a ProduzAI"><source src="assets/laura-apresentacao-produzai.mp4" type="video/mp4" /></video>
     </div>
     <script>
@@ -167,6 +167,34 @@
     <video controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/exemplo14.jpg" data-track="agencia-video-exemplo-14" style="margin-top:16px"><source src="assets/exemplo14.mp4" type="video/mp4" /></video>
     <p style="margin-top:28px">E tem o outro lado da ProduzAI: personagens animados e mascotes que vendem por você — vídeos curtos com inteligência artificial, feitos para viralizar e transformar conteúdo em cliente.</p>
     <video controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/exemplo13.jpg" data-track="agencia-video-exemplo-13" style="margin-top:16px"><source src="assets/exemplo13.mp4" type="video/mp4" /></video>
+    <video id="video-produzai-1" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/produzai-video-1.jpg" data-track="agencia-video-produzai-1" style="margin-top:16px"><source src="assets/produzai-video-1.mp4" type="video/mp4" /></video>
+    <p style="margin-top:8px">Produção ProduzAI</p>
+    <video id="video-produzai-2" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/produzai-video-2.jpg" data-track="agencia-video-produzai-2" style="margin-top:16px"><source src="assets/produzai-video-2.mp4" type="video/mp4" /></video>
+    <p style="margin-top:8px">Produção ProduzAI</p>
+    <video id="video-produzai-3" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/produzai-video-3.jpg" data-track="agencia-video-produzai-3" style="margin-top:16px"><source src="assets/produzai-video-3.mp4" type="video/mp4" /></video>
+    <p style="margin-top:8px">Produção ProduzAI</p>
+    <script>
+    (function(){
+      function liga(id,evento,nome){
+        var v=document.getElementById(id);
+        if(!v){return;}
+        var disparou=false;
+        v.addEventListener('play',function(){
+          if(disparou){return;}
+          disparou=true;
+          try{
+            if(typeof gtag==='function'){
+              gtag('event',evento,{video:nome,pagina:'agencia'});
+            }
+          }catch(e){}
+        });
+      }
+      liga('video-logo-produzai','obs_agencia_video_logo','produzai-logo-animacao-2026-12-30');
+      liga('video-produzai-1','obs_agencia_video_1','produzai-video-1');
+      liga('video-produzai-2','obs_agencia_video_2','produzai-video-2');
+      liga('video-produzai-3','obs_agencia_video_3','produzai-video-3');
+    })();
+    </script>
   </section>
 
   <section class="secao" id="servicos">
