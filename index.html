@@ -19211,7 +19211,7 @@
 <!-- Agente flutuante: vídeo transparente, arrastável, clique abre a agência -->
     <div id="agent" role="button" tabindex="0" aria-label="Agente da agência — toque para abrir a página da agência">
       <button id="agentClose" type="button" aria-label="Fechar agente">&times;</button>
-      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-v3.webm" autoplay playsinline preload="auto"></video>
+      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-v3.webm" autoplay muted playsinline preload="auto"></video>
     </div>
 <script>
 /* ---------- Agente flutuante ---------- */
@@ -19220,58 +19220,61 @@
       var closeBtn = document.getElementById('agentClose');
       var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html?utm_source=agente-flutuante&utm_medium=portal&utm_campaign=mudinha';
 
-      /* Fala UMA VEZ e depois silencia (ordem do dono, 30/12/2026):
-         ela fala uma vez só; terminou, o vídeo segue em loop MUDO na tela,
-         quietinha. Sem botão de ouvir e sem repetição da fala. */
+      /* Fala UMA VEZ — COM SOM — e depois silencia (ordem do dono, 30/12/2026):
+         ao abrir, ela fica na tela em loop MUDO, e a rodada muda NAO conta
+         como fala. A fala com som acontece no PRIMEIRO toque do visitante na
+         pagina: desmuta, volta ao inicio e toca com som ate o fim. Terminou,
+         volta ao loop mudo e nenhum toque posterior faz ela falar de novo.
+         Sem botao de ouvir e sem repeticao da fala. */
       var jaFalou = false;
       function loopMudo() {
         video.muted = true;
         video.loop = true;
-        try { video.currentTime = 0; } catch (err) {}
         var p = video.play();
         if (p && typeof p.catch === 'function') { p.catch(function () {}); }
       }
       function falarUmaVez() {
         if (jaFalou) { return; }
         jaFalou = true;
+        desarmarPrimeiroToque();
         video.loop = false;
         video.muted = false;
         try { video.currentTime = 0; } catch (err) {}
         var p = video.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function () {
-            /* navegador barrou a fala: volta ao loop mudo e tenta no 1o toque */
+            /* navegador barrou a fala mesmo no toque: a fala com som NAO
+               aconteceu — volta ao loop mudo e rearma para o proximo toque */
             jaFalou = false;
             loopMudo();
-            armUnmuteOnFirstTouch();
+            armarPrimeiroToque();
           });
         }
       }
       video.addEventListener('ended', function () {
-        /* falou (ou passou muda): daqui em diante, só o loop mudo */
-        loopMudo();
+        /* so a fala COM SOM chega aqui (o loop mudo nao dispara 'ended'):
+           terminou de falar, volta ao loop mudo e quieto */
+        if (jaFalou && !video.muted) { loopMudo(); }
       });
-      function armUnmuteOnFirstTouch() {
-        function unmute() {
-          document.removeEventListener('pointerdown', unmute, true);
-          document.removeEventListener('touchstart', unmute, true);
-          falarUmaVez();
+      function aoPrimeiroToque(e) {
+        /* excecoes: o toque NELA (fechar no x, arrastar ou clicar para ir
+           a agencia) nao dispara a fala — e desarma: a interacao foi com ela */
+        if (e && e.target && agent.contains(e.target)) {
+          desarmarPrimeiroToque();
+          return;
         }
-        document.addEventListener('pointerdown', unmute, true);
-        document.addEventListener('touchstart', unmute, true);
+        falarUmaVez();
       }
-      /* tenta falar direto; se o navegador bloquear o som, ela fica muda
-         em loop e fala uma vez no primeiro toque do visitante na página */
-      video.muted = false;
-      var p0 = video.play();
-      if (p0 && typeof p0.then === 'function') {
-        p0.then(function () { jaFalou = true; }).catch(function () {
-          loopMudo();
-          armUnmuteOnFirstTouch();
-        });
-      } else {
-        jaFalou = true;
+      function armarPrimeiroToque() {
+        document.addEventListener('pointerdown', aoPrimeiroToque, true);
       }
+      function desarmarPrimeiroToque() {
+        document.removeEventListener('pointerdown', aoPrimeiroToque, true);
+      }
+      /* abertura: so o loop mudo, sem tentar falar — a fala com som fica
+         reservada para o primeiro toque do visitante na pagina */
+      loopMudo();
+      armarPrimeiroToque();
 
       /* Arrastar x clique:
          - movimento acima de 8px = arrastar (ela fica onde soltar, sem clique)
