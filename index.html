@@ -19314,13 +19314,18 @@
       var closeBtn = document.getElementById('agentClose');
       var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html?utm_source=agente-flutuante&utm_medium=portal&utm_campaign=mudinha';
 
-      /* Fala UMA VEZ — COM SOM — e depois silencia (ordem do dono, 30/12/2026):
-         ao abrir, ela fica na tela em loop MUDO, e a rodada muda NAO conta
-         como fala. A fala com som acontece no PRIMEIRO toque do visitante na
-         pagina: desmuta, volta ao inicio e toca com som ate o fim. Terminou,
-         volta ao loop mudo e nenhum toque posterior faz ela falar de novo.
-         Sem botao de ouvir e sem repeticao da fala. */
+      /* Fala UMA VEZ — COM SOM — e depois silencia (ordem do dono, 30/12/2026;
+         RECIDIVA corrigida em 30/12/2026 ~11:04): ao abrir, ela fica na tela
+         em loop MUDO, e a rodada muda NAO conta como fala. A fala com som
+         acontece no PRIMEIRO gesto do visitante na pagina (pointerdown,
+         touchstart, click ou tecla — o primeiro que o navegador entregar),
+         em qualquer ponto da pagina, inclusive nela (excecao unica: o botao
+         de fechar, que fecha em silencio). So marca como falado DEPOIS de
+         confirmar que esta tocando desmutada; se o navegador barrar o play
+         com som, NAO marca, NAO desarma e o proximo gesto tenta de novo.
+         Terminou de falar, volta ao loop mudo. Sem botao de ouvir. */
       var jaFalou = false;
+      var tentandoFalar = false;
       function loopMudo() {
         video.muted = true;
         video.loop = true;
@@ -19328,22 +19333,28 @@
         if (p && typeof p.catch === 'function') { p.catch(function () {}); }
       }
       function falarUmaVez() {
-        if (jaFalou) { return; }
-        jaFalou = true;
-        desarmarPrimeiroToque();
+        if (jaFalou || tentandoFalar) { return; }
+        tentandoFalar = true;
         video.loop = false;
         video.muted = false;
-        try { video.currentTime = 0; } catch (err) {}
+        video.volume = 1;
         var p = video.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(function () {
-            /* navegador barrou a fala mesmo no toque: a fala com som NAO
-               aconteceu — volta ao loop mudo e rearma para o proximo toque */
-            jaFalou = false;
+        function sucesso() {
+          tentandoFalar = false;
+          if (!video.muted && !video.paused) {
+            jaFalou = true;
+            desarmarPrimeiroToque();
+            if (video.currentTime > 0.5) { try { video.currentTime = 0; } catch (err) {} }
+          } else {
             loopMudo();
-            armarPrimeiroToque();
-          });
+          }
         }
+        function falha() {
+          tentandoFalar = false;
+          loopMudo();
+        }
+        if (p && typeof p.then === 'function') { p.then(sucesso, falha); }
+        else { setTimeout(sucesso, 0); }
       }
       video.addEventListener('ended', function () {
         /* so a fala COM SOM chega aqui (o loop mudo nao dispara 'ended'):
@@ -19351,9 +19362,7 @@
         if (jaFalou && !video.muted) { loopMudo(); }
       });
       function aoPrimeiroToque(e) {
-        /* excecoes: o toque NELA (fechar no x, arrastar ou clicar para ir
-           a agencia) nao dispara a fala — e desarma: a interacao foi com ela */
-        if (e && e.target && agent.contains(e.target)) {
+        if (e && e.target && closeBtn.contains(e.target)) {
           desarmarPrimeiroToque();
           return;
         }
@@ -19361,12 +19370,22 @@
       }
       function armarPrimeiroToque() {
         document.addEventListener('pointerdown', aoPrimeiroToque, true);
+        document.addEventListener('touchstart', aoPrimeiroToque, true);
+        document.addEventListener('click', aoPrimeiroToque, true);
+        document.addEventListener('keydown', aoPrimeiroToque, true);
       }
       function desarmarPrimeiroToque() {
         document.removeEventListener('pointerdown', aoPrimeiroToque, true);
+        document.removeEventListener('touchstart', aoPrimeiroToque, true);
+        document.removeEventListener('click', aoPrimeiroToque, true);
+        document.removeEventListener('keydown', aoPrimeiroToque, true);
       }
+      /* leitura de estado para conferencia externa (nao altera o comportamento) */
+      window.__mudinhaEstado = function () {
+        return { jaFalou: jaFalou, tentandoFalar: tentandoFalar, muted: video.muted, paused: video.paused, currentTime: video.currentTime };
+      };
       /* abertura: so o loop mudo, sem tentar falar — a fala com som fica
-         reservada para o primeiro toque do visitante na pagina */
+         reservada para o primeiro gesto do visitante na pagina */
       loopMudo();
       armarPrimeiroToque();
 
