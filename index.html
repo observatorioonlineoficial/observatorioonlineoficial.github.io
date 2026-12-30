@@ -19207,63 +19207,71 @@
         padding: 0;
       }
       #agentClose:hover { background: rgba(8, 16, 40, .8); }
-      #agentSound {
-        position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px;
-        border: 0; border-radius: 999px; background: #E02028; color: #fff;
-        font: 700 13px/1 "Archivo", "Segoe UI", system-ui, sans-serif;
-        letter-spacing: .06em; padding: 10px 16px; cursor: pointer; z-index: 2;
-        box-shadow: 0 2px 10px rgba(0,0,0,.35);
-      }
 </style>
 <!-- Agente flutuante: vídeo transparente, arrastável, clique abre a agência -->
     <div id="agent" role="button" tabindex="0" aria-label="Agente da agência — toque para abrir a página da agência">
       <button id="agentClose" type="button" aria-label="Fechar agente">&times;</button>
-      <button id="agentSound" type="button" aria-label="Ouvir a agente">OUVIR</button>
-      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-v3.webm" autoplay loop playsinline preload="auto"></video>
+      <video id="agentVideo" src="https://agazetadiaria.com.br/assets/agente-flutuante-v3.webm" autoplay playsinline preload="auto"></video>
     </div>
 <script>
 /* ---------- Agente flutuante ---------- */
       var agent = document.getElementById('agent');
       var video = document.getElementById('agentVideo');
       var closeBtn = document.getElementById('agentClose');
-      var soundBtn = document.getElementById('agentSound');
-      soundBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-      soundBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        try { if (typeof gtag === 'function') { gtag('event', 'obs_agente_ouvir', { track: 'agente-flutuante-mudinha' }); } } catch (err) {}
-        video.muted = false;
-        var p = video.play();
-        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
-        soundBtn.style.display = 'none';
-      });
       var AGENCIA_URL = 'https://agazetadiaria.com.br/agencia.html?utm_source=agente-flutuante&utm_medium=portal&utm_campaign=mudinha';
 
-      /* Som: tenta tocar com som; se o navegador bloquear, começa mudo
-         e o som liga no primeiro toque/clique em qualquer lugar da página. */
-      function tryPlay(withSound) {
-        video.muted = !withSound;
+      /* Fala UMA VEZ e depois silencia (ordem do dono, 30/12/2026):
+         ela fala uma vez só; terminou, o vídeo segue em loop MUDO na tela,
+         quietinha. Sem botão de ouvir e sem repetição da fala. */
+      var jaFalou = false;
+      function loopMudo() {
+        video.muted = true;
+        video.loop = true;
+        try { video.currentTime = 0; } catch (err) {}
+        var p = video.play();
+        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+      }
+      function falarUmaVez() {
+        if (jaFalou) { return; }
+        jaFalou = true;
+        video.loop = false;
+        video.muted = false;
+        try { video.currentTime = 0; } catch (err) {}
         var p = video.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function () {
-            if (withSound) {
-              tryPlay(false);
-              armUnmuteOnFirstTouch();
-            }
+            /* navegador barrou a fala: volta ao loop mudo e tenta no 1o toque */
+            jaFalou = false;
+            loopMudo();
+            armUnmuteOnFirstTouch();
           });
         }
       }
+      video.addEventListener('ended', function () {
+        /* falou (ou passou muda): daqui em diante, só o loop mudo */
+        loopMudo();
+      });
       function armUnmuteOnFirstTouch() {
         function unmute() {
-          video.muted = false;
-          var p = video.play();
-          if (p && typeof p.catch === 'function') { p.catch(function () {}); }
           document.removeEventListener('pointerdown', unmute, true);
           document.removeEventListener('touchstart', unmute, true);
+          falarUmaVez();
         }
         document.addEventListener('pointerdown', unmute, true);
         document.addEventListener('touchstart', unmute, true);
       }
-      tryPlay(true);
+      /* tenta falar direto; se o navegador bloquear o som, ela fica muda
+         em loop e fala uma vez no primeiro toque do visitante na página */
+      video.muted = false;
+      var p0 = video.play();
+      if (p0 && typeof p0.then === 'function') {
+        p0.then(function () { jaFalou = true; }).catch(function () {
+          loopMudo();
+          armUnmuteOnFirstTouch();
+        });
+      } else {
+        jaFalou = true;
+      }
 
       /* Arrastar x clique:
          - movimento acima de 8px = arrastar (ela fica onde soltar, sem clique)
@@ -19272,7 +19280,7 @@
       var drag = null;
 
       agent.addEventListener('pointerdown', function (e) {
-        if (e.target === closeBtn || e.target === soundBtn) { return; }
+        if (e.target === closeBtn) { return; }
         var rect = agent.getBoundingClientRect();
         drag = {
           pointerId: e.pointerId,
