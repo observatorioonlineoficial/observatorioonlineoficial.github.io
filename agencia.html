@@ -123,9 +123,31 @@
 <main class="wrap">
 
   <section class="heroi">
-    <div class="logo-box">
-      <video controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/logo-produzai-animacao.mp4" type="video/mp4" /></video>
+    <div style="display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px">
+      <div class="logo-box" style="margin:0">
+        <video controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay muted loop playsinline preload="auto" poster="assets/logo-produzai.jpg" aria-label="ProduzAI — animação da logomarca"><source src="assets/logo-produzai-animacao.mp4" type="video/mp4" /></video>
+      </div>
+      <div class="logo-box" style="margin:0;max-width:300px;text-align:center">
+        <p style="color:#081028;font-weight:800;font-size:1.05rem;line-height:1.3;margin-bottom:10px">Empresário, sua marca precisa ser vista</p>
+        <video id="video-laura-produzai" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" controls preload="metadata" playsinline poster="assets/laura-apresentacao-produzai.jpg" data-track="agencia-video-laura-produzai" aria-label="Laura apresentando a ProduzAI"><source src="assets/laura-apresentacao-produzai.mp4" type="video/mp4" /></video>
+      </div>
     </div>
+    <script>
+    (function(){
+      var v=document.getElementById('video-laura-produzai');
+      if(!v){return;}
+      var disparou=false;
+      v.addEventListener('play',function(){
+        if(disparou){return;}
+        disparou=true;
+        try{
+          if(typeof gtag==='function'){
+            gtag('event','obs_video_laura_produzai',{video:'laura-apresentacao-produzai',pagina:'agencia'});
+          }
+        }catch(e){}
+      });
+    })();
+    </script>
     <h1>Agência de publicidade do portal<br /><span class="destaque">ProduzAI</span></h1>
     <p class="sub">O portal A Gazeta Diária usa todos os dias os formatos que você vê aqui — anúncio, vídeo com avatar, canal próprio e TV. Agora ele vende esses mesmos serviços para o seu negócio, dentro do próprio portal.</p>
     <p>A ProduzAI é a agência do portal: ela monta e cuida da publicidade do seu negócio onde a cidade já está — lendo as notícias da região.</p>
