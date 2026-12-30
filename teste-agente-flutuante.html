@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Teste — Agente Flutuante | A Gazeta Diária</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W929JMZ42X"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-W929JMZ42X');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zynbm516qc");
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f4f6; color: #1a1a2e; }
+  header { background: #081028; color: #fff; padding: 18px 16px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 6px 0 0; font-size: 13px; color: #cfd4e4; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  .card { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(8,16,40,.12); }
+  .card h2 { margin: 0 0 8px; font-size: 17px; color: #081028; }
+  .card p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: #333; }
+  .passos { background: #fff8e1; border: 1px solid #e0c96a; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .passos h2 { margin: 0 0 8px; font-size: 16px; }
+  .passos ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Página de teste — Agente Flutuante</h1>
+  <p>Ambiente de teste interno. Esta página não está ligada a nenhuma outra do portal.</p>
+</header>
+<main>
+  <div class="passos">
+    <h2>Como testar</h2>
+    <ol>
+      <li>A agente aparece no canto inferior direito, se mexendo muda (sem som).</li>
+      <li>Toque nela uma vez: ela dá o recado com voz.</li>
+      <li>Quando o recado termina, ela para quietinha — sem som, sem gesto, sem voltar ao loop.</li>
+      <li>Toque nela de novo: nada acontece. Ela só sai no botão × .</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Texto de exemplo 1</h2>
+    <p>Esta página serve apenas para testar o comportamento da agente flutuante na tela do celular, com o mesmo fundo rolando por baixo, como acontece na página principal do portal.</p>
+    <p>Role a página para baixo e para cima: a agente acompanha o canto da tela, sem atrapalhar a leitura do conteúdo.</p>
+  </div>
+  <div class="card">
+    <h2>Texto de exemplo 2</h2>
+    <p>A fala dela roda num arquivo de áudio separado do vídeo. O vídeo é só a imagem se mexendo, sempre mudo. Quem fala é o áudio, disparado pelo toque direto nela.</p>
+    <p>Terminou o áudio, o vídeo congela. Não existe nenhum temporizador para ela voltar a se mexer.</p>
+  </div>
+  <div class="card">
+    <h2>Texto de exemplo 3</h2>
+    <p>Ela não é link. Tocar nela não abre página nenhuma, não leva para lugar nenhum. A única função dela é dar o recado uma vez e aguardar ser fechada.</p>
+    <p>Fim do texto de exemplo. Obrigado pelo teste.</p>
+  </div>
+</main>
+
+<!-- AGENTE FLUTUANTE — VERSÃO DE TESTE (30/12/2026): só fala uma vez; sem link; sem retorno -->
+<style>
+  #agenteTeste { position: fixed; right: 12px; bottom: 12px; width: 150px; z-index: 9999; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #agenteTesteVideo { width: 100%; display: block; pointer-events: none; }
+  #agenteTesteFechar { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; border: none; background: #081028; color: #fff; font-size: 18px; line-height: 28px; text-align: center; cursor: pointer; z-index: 2; padding: 0; }
+</style>
+<div id="agenteTeste" aria-label="Agente virtual">
+  <button id="agenteTesteFechar" type="button" aria-label="Fechar">&times;</button>
+  <video id="agenteTesteVideo" src="assets/agente-flutuante-v3.webm" autoplay muted loop playsinline preload="auto"></video>
+  <audio id="agenteTesteAudio" src="assets/agente-flutuante-voz.m4a" preload="auto"></audio>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('agenteTeste');
+  var video = document.getElementById('agenteTesteVideo');
+  var audio = document.getElementById('agenteTesteAudio');
+  var fechar = document.getElementById('agenteTesteFechar');
+  var falada = false;
+  var falando = false;
+
+  function falar() {
+    if (falada || falando) { return; }
+    falando = true;
+    try { audio.currentTime = 0; } catch (e) {}
+    var p = audio.play();
+    function sucesso() {
+      falada = true;
+      falando = false;
+      video.loop = false;
+      try { video.currentTime = 0; } catch (e) {}
+      var pv = video.play();
+      if (pv && pv.catch) { pv.catch(function () {}); }
+      if (typeof gtag === 'function') { gtag('event', 'obs_agente_ouvir', { origem: 'teste_agente_flutuante' }); }
+    }
+    if (p && p.then) {
+      p.then(sucesso).catch(function () { falando = false; });
+    } else {
+      sucesso();
+    }
+  }
+
+  audio.addEventListener('ended', function () {
+    video.pause();
+  });
+
+  fechar.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+  fechar.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    try { audio.pause(); } catch (e) {}
+    video.pause();
+    box.style.display = 'none';
+  });
+
+  var drag = null;
+  box.addEventListener('pointerdown', function (ev) {
+    var r = box.getBoundingClientRect();
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, l: r.left, t: r.top, moveu: false };
+  });
+  box.addEventListener('pointermove', function (ev) {
+    if (!drag || ev.pointerId !== drag.id) { return; }
+    var dx = ev.clientX - drag.x;
+    var dy = ev.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) {
+      drag.moveu = true;
+      box.style.left = (drag.l + dx) + 'px';
+      box.style.top = (drag.t + dy) + 'px';
+      box.style.right = 'auto';
+      box.style.bottom = 'auto';
+    }
+  });
+  box.addEventListener('pointerup', function (ev) {
+    if (!drag || ev.pointerId !== drag.id) { return; }
+    var foiArrasto = drag.moveu;
+    drag = null;
+    if (!foiArrasto) { falar(); }
+  });
+  box.addEventListener('pointercancel', function () { drag = null; });
+})();
+</script>
+<!-- FIM DA AGENTE DE TESTE -->
+</body>
+</html>
