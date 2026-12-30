@@ -39,9 +39,9 @@ gtag('config', 'G-W929JMZ42X');
   <div class="passos">
     <h2>Como testar</h2>
     <ol>
-      <li>A agente aparece no canto inferior direito, se mexendo muda (sem som).</li>
-      <li>Toque nela uma vez: ela dá o recado com voz.</li>
-      <li>Quando o recado termina, ela para quietinha — sem som, sem gesto, sem voltar ao loop.</li>
+      <li>Ela entra parada no canto inferior direito, quietinha, sem som e sem gesto.</li>
+      <li>Toque nela uma vez: ela fala com som — boca e áudio juntos, no mesmo vídeo.</li>
+      <li>Terminou o recado: ela fica quietinha, parada, sem som e sem gesto.</li>
       <li>Toque nela de novo: nada acontece. Ela só sai no botão × .</li>
     </ol>
   </div>
@@ -52,8 +52,8 @@ gtag('config', 'G-W929JMZ42X');
   </div>
   <div class="card">
     <h2>Texto de exemplo 2</h2>
-    <p>A fala dela roda num arquivo de áudio separado do vídeo. O vídeo é só a imagem se mexendo, sempre mudo. Quem fala é o áudio, disparado pelo toque direto nela.</p>
-    <p>Terminou o áudio, o vídeo congela. Não existe nenhum temporizador para ela voltar a se mexer.</p>
+    <p>A fala dela sai do próprio vídeo, com som: imagem, boca e áudio nasceram juntos no mesmo arquivo, por isso ficam sincronizados. Antes do toque, ela fica parada no primeiro quadro, muda e quieta — não fica gesticulando a fala sem som.</p>
+    <p>Terminou o vídeo, ela congela no último quadro. Não existe nenhum temporizador para ela voltar a se mexer.</p>
   </div>
   <div class="card">
     <h2>Texto de exemplo 3</h2>
@@ -62,83 +62,97 @@ gtag('config', 'G-W929JMZ42X');
   </div>
 </main>
 
-<!-- AGENTE FLUTUANTE — VERSÃO DE TESTE (30/12/2026): só fala uma vez; sem link; sem retorno -->
+<!-- AGENTE FLUTUANTE — VERSÃO DE TESTE v2 (30/12/2026): elemento único com som; entra parada; fala uma vez no toque, boca e áudio juntos; sem link; sem retorno -->
 <style>
-  #agenteTeste { position: fixed; right: 12px; bottom: 12px; width: 150px; z-index: 9999; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #agenteTeste { position: fixed; right: 12px; bottom: 12px; width: 150px; z-index: 9999; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #agenteTesteVideo { width: 100%; display: block; pointer-events: none; }
   #agenteTesteFechar { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; border: none; background: #081028; color: #fff; font-size: 18px; line-height: 28px; text-align: center; cursor: pointer; z-index: 2; padding: 0; }
 </style>
 <div id="agenteTeste" aria-label="Agente virtual">
   <button id="agenteTesteFechar" type="button" aria-label="Fechar">&times;</button>
-  <video id="agenteTesteVideo" src="assets/agente-flutuante-v3.webm" autoplay muted loop playsinline preload="auto"></video>
-  <audio id="agenteTesteAudio" src="assets/agente-flutuante-voz.m4a" preload="auto"></audio>
+  <video id="agenteTesteVideo" src="assets/agente-flutuante-v3.webm" muted playsinline preload="auto"></video>
 </div>
 <script>
 (function () {
   var box = document.getElementById('agenteTeste');
   var video = document.getElementById('agenteTesteVideo');
-  var audio = document.getElementById('agenteTesteAudio');
   var fechar = document.getElementById('agenteTesteFechar');
   var falada = false;
   var falando = false;
+  var ultimoErro = null;
+
+  // Abertura: ela entra PARADA no quadro inicial, muda e quieta. Sem autoplay, sem loop.
+  video.muted = true;
+  video.loop = false;
+  function garantirParadaNoInicio() {
+    video.pause();
+    if (!falada && !falando && video.currentTime !== 0) {
+      try { video.currentTime = 0; } catch (e) {}
+    }
+  }
+  video.addEventListener('loadedmetadata', garantirParadaNoInicio);
+  video.addEventListener('canplay', garantirParadaNoInicio);
 
   function falar() {
     if (falada || falando) { return; }
     falando = true;
-    try { audio.currentTime = 0; } catch (e) {}
-    var p = audio.play();
+    // Ela já está pausada no quadro 0; o play() sai no mesmo gesto do toque,
+    // no próprio elemento de vídeo — áudio e boca sincronizados por construção.
+    if (video.currentTime !== 0) { try { video.currentTime = 0; } catch (e) {} }
+    video.muted = false;
+    video.volume = 1;
+    var p;
+    try {
+      p = video.play();
+    } catch (e) {
+      falando = false;
+      ultimoErro = String(e);
+      if (window.console) { console.error('agenteTeste: play() falhou', e); }
+      return;
+    }
     function sucesso() {
+      // Só marca "já falou" e dispara o evento depois do play confirmado, tocando desmutado.
       falada = true;
       falando = false;
-      video.loop = false;
-      try { video.currentTime = 0; } catch (e) {}
-      var pv = video.play();
-      if (pv && pv.catch) { pv.catch(function () {}); }
       if (typeof gtag === 'function') { gtag('event', 'obs_agente_ouvir', { origem: 'teste_agente_flutuante' }); }
     }
-    if (p && p.then) {
-      p.then(sucesso).catch(function () { falando = false; });
-    } else {
-      sucesso();
+    function falha(err) {
+      // Play barrado: não marca nada — o próximo toque tenta de novo.
+      falando = false;
+      ultimoErro = err ? String(err) : 'play rejeitado';
+      video.muted = true;
+      if (window.console) { console.error('agenteTeste: play() rejeitado', err); }
     }
+    if (p && p.then) { p.then(sucesso).catch(falha); } else { sucesso(); }
   }
 
-  audio.addEventListener('ended', function () {
+  // Fim da fala: congela no último quadro (pose íntegra), quietinha, sem retorno e sem timer.
+  video.addEventListener('ended', function () {
     video.pause();
   });
+
+  // Toque nela = falar (uma vez só). O arrastar foi removido de propósito:
+  // ele disputava o mesmo gesto do toque; a prioridade total é a fala sincronizada.
+  box.addEventListener('pointerdown', function () { falar(); });
 
   fechar.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
   fechar.addEventListener('click', function (ev) {
     ev.stopPropagation();
-    try { audio.pause(); } catch (e) {}
     video.pause();
     box.style.display = 'none';
   });
 
-  var drag = null;
-  box.addEventListener('pointerdown', function (ev) {
-    var r = box.getBoundingClientRect();
-    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, l: r.left, t: r.top, moveu: false };
-  });
-  box.addEventListener('pointermove', function (ev) {
-    if (!drag || ev.pointerId !== drag.id) { return; }
-    var dx = ev.clientX - drag.x;
-    var dy = ev.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 8) {
-      drag.moveu = true;
-      box.style.left = (drag.l + dx) + 'px';
-      box.style.top = (drag.t + dy) + 'px';
-      box.style.right = 'auto';
-      box.style.bottom = 'auto';
-    }
-  });
-  box.addEventListener('pointerup', function (ev) {
-    if (!drag || ev.pointerId !== drag.id) { return; }
-    var foiArrasto = drag.moveu;
-    drag = null;
-    if (!foiArrasto) { falar(); }
-  });
-  box.addEventListener('pointercancel', function () { drag = null; });
+  window.__agenteTesteEstado = function () {
+    return {
+      falou: falada,
+      falando: falando,
+      muted: video.muted,
+      paused: video.paused,
+      loop: video.loop,
+      currentTime: video.currentTime,
+      ultimoErro: ultimoErro
+    };
+  };
 })();
 </script>
 <!-- FIM DA AGENTE DE TESTE -->
