@@ -2496,6 +2496,27 @@
 </style>
 </head>
   <body>
+<!-- CONTAGEM REGRESSIVA VIRADA 2027 (ordem de Giovani, 31/12/2026 19:18) -->
+<div id="contagemVirada" style="background:#081028;color:#fff;text-align:center;padding:10px 8px;font-family:Arial,Helvetica,sans-serif;border-bottom:3px solid #E02028;">
+  <span style="letter-spacing:2px;font-size:13px;color:#D4AF37;font-weight:bold;">CONTAGEM REGRESSIVA PARA A VIRADA</span><br>
+  <span id="contagemViradaTempo" style="font-size:30px;font-weight:bold;color:#fff;">--:--:--</span>
+  <span style="font-size:13px;color:#D4AF37;font-weight:bold;"> PARA 2027</span>
+</div>
+<script>
+(function(){
+  var alvo = new Date('2027-01-01T00:00:00-03:00').getTime();
+  var el = document.getElementById('contagemViradaTempo');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var falta = alvo - Date.now();
+    if (falta <= 0) { el.textContent = 'FELIZ ANO NOVO!'; return; }
+    var s = Math.floor(falta/1000);
+    el.textContent = pad(Math.floor(s/3600)) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+
 
     <header class="masthead">
       <div class="wrap masthead-in">
